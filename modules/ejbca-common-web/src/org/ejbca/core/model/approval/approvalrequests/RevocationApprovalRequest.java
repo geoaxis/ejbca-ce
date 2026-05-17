@@ -22,7 +22,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.TimeZone;
 import jakarta.ejb.EJBException;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.cesecore.certificates.crl.RevokedCertInfo;
@@ -43,7 +44,7 @@ import org.ejbca.core.model.ra.AlreadyRevokedException;
 public class RevocationApprovalRequest extends ApprovalRequest {
 
 	private static final long serialVersionUID = -1L;
-	private static final Logger log = Logger.getLogger(RevocationApprovalRequest.class);
+	private static final Logger log = LogManager.getLogger(RevocationApprovalRequest.class);
 	private static final int LATEST_VERSION = 3;
 
 	private int approvalType = -1;

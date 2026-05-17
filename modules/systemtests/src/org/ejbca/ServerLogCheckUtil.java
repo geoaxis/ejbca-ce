@@ -23,7 +23,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.util.LogRedactionUtils;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
@@ -31,7 +32,7 @@ import org.json.simple.parser.JSONParser;
 
 public class ServerLogCheckUtil {
 
-    private static final Logger log = Logger.getLogger(ServerLogCheckUtil.class);
+    private static final Logger log = LogManager.getLogger(ServerLogCheckUtil.class);
     private static final String[] LOG_LEVELS = {"INFO", "DEBUG", "ERROR", "TRACE", "WARN", "FATAL"};
     public static final String BASE64_LOGGINGS_PATTERN = "MI[EIMH]{1}[a-zA-Z0-9]{12}";
     

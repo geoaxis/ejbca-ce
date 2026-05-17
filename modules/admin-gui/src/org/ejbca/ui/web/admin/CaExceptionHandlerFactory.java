@@ -29,7 +29,8 @@ import jakarta.faces.context.ExternalContext;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.event.ExceptionQueuedEvent;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.AuthenticationFailedException;
 
 /**
@@ -44,7 +45,7 @@ import org.cesecore.authentication.AuthenticationFailedException;
  */
 public class CaExceptionHandlerFactory extends ExceptionHandlerFactory {
 
-    private static final Logger log = Logger.getLogger(CaExceptionHandlerFactory.class);
+    private static final Logger log = LogManager.getLogger(CaExceptionHandlerFactory.class);
     public static final String REQUESTMAP_KEY = "org.ejbca.ui.web.admin.throwables";
     private static final String ERROR_PAGE = "/error.xhtml";
     private static final String LOGIN_PAGE = "/login.xhtml";

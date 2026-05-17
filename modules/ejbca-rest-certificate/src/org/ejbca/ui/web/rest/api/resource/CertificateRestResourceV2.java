@@ -27,7 +27,8 @@ import jakarta.validation.Valid;
 import jakarta.ws.rs.core.Response;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.cesecore.certificates.ca.CADoesntExistsException;
@@ -66,7 +67,7 @@ public class CertificateRestResourceV2 extends BaseRestResource {
     @EJB
     private GlobalConfigurationSessionLocal globalConfigurationSession;
 
-    private static final Logger log = Logger.getLogger(CertificateRestResourceV2.class);
+    private static final Logger log = LogManager.getLogger(CertificateRestResourceV2.class);
 
     @Override
     public Response status() {

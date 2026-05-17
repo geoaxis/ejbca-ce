@@ -20,7 +20,8 @@ import jakarta.ejb.Stateless;
 import jakarta.ejb.TransactionAttribute;
 import jakarta.ejb.TransactionAttributeType;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authorization.AuthorizationSessionLocal;
 import org.cesecore.certificates.ca.CaSessionLocal;
 import org.cesecore.certificates.certificate.CertificateStoreSessionLocal;
@@ -54,7 +55,7 @@ import com.keyfactor.util.keys.token.CryptoToken;
 @TransactionAttribute(TransactionAttributeType.SUPPORTS)
 public class ClearCacheSessionBean implements ClearCacheSessionLocal {
 
-    private static final Logger log = Logger.getLogger(ClearCacheSessionBean.class);
+    private static final Logger log = LogManager.getLogger(ClearCacheSessionBean.class);
     
     @EJB
     private ApprovalProfileSessionLocal approvalprofilesession;

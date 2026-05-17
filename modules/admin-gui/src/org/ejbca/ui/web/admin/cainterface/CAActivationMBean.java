@@ -24,7 +24,8 @@ import java.util.Properties;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Named;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.cesecore.authorization.AuthorizationSessionLocal;
@@ -58,7 +59,7 @@ import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
 @SessionScoped
 public class CAActivationMBean extends BaseManagedBean implements Serializable {
 
-	private static final Logger log = Logger.getLogger(CAActivationMBean.class);
+	private static final Logger log = LogManager.getLogger(CAActivationMBean.class);
 
 	private static final long serialVersionUID = -2660384552215596717L;
 	

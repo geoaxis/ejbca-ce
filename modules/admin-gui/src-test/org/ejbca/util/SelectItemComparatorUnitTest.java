@@ -21,7 +21,8 @@ import java.util.List;
 
 import jakarta.faces.model.SelectItem;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.junit.Test;
 
 /**
@@ -31,7 +32,7 @@ import org.junit.Test;
  */
 public class SelectItemComparatorUnitTest {
     
-    private static final Logger log = Logger.getLogger(SelectItemComparatorUnitTest.class);
+    private static final Logger log = LogManager.getLogger(SelectItemComparatorUnitTest.class);
 
     @Test
     public void testBasic() {

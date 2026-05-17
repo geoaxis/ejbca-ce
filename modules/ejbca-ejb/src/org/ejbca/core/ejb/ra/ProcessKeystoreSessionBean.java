@@ -24,7 +24,8 @@ import jakarta.ejb.Stateless;
 import jakarta.ejb.TransactionAttribute;
 import jakarta.ejb.TransactionAttributeType;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authorization.AuthorizationDeniedException;
@@ -64,7 +65,7 @@ import java.util.Enumeration;
 @Stateless
 public class ProcessKeystoreSessionBean implements ProcessKeystoreSessionLocal, ProcessKeystoreSessionRemote {
     
-    private static final Logger log = Logger.getLogger(ProcessKeystoreSessionBean.class);
+    private static final Logger log = LogManager.getLogger(ProcessKeystoreSessionBean.class);
 
     private static final String CERTIFICATE_TAG = "IMPORTED";
 

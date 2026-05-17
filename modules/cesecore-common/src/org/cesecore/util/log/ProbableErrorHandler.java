@@ -14,82 +14,76 @@
 package org.cesecore.util.log;
 
 import java.io.PrintStream;
+import java.io.Serializable;
 import java.util.Date;
 
-import org.apache.log4j.Appender;
-import org.apache.log4j.Logger;
-import org.apache.log4j.spi.ErrorHandler;
-import org.apache.log4j.spi.LoggingEvent;
+import org.apache.logging.log4j.core.ErrorHandler;
+import org.apache.logging.log4j.core.LogEvent;
+import org.apache.logging.log4j.core.config.Node;
+import org.apache.logging.log4j.core.config.plugins.Plugin;
+import org.apache.logging.log4j.core.config.plugins.PluginFactory;
 
 /**
- * The purpose of this errorhandler is that we can still respond with InternalServer error if and error occurs, but repeated errors will only be
- * logged once.
- * 
- * @version $Id$
+ * Error handler used by file-based audit appenders. The static
+ * {@link #hasFailedSince(Date)} surface is consumed by the OCSP healthcheck
+ * (see {@code OcspResponseGeneratorSessionBean}) to detect that a write to the
+ * audit log has failed since a given point in time. Repeated failures are
+ * deduplicated to avoid filling stderr.
+ *
+ * <p>Wired into a Log4j 2 appender either declaratively in {@code log4j2.xml}
+ * via this plugin's name, or programmatically with
+ * {@code AbstractAppender#setHandler(ErrorHandler)}.
  */
+@Plugin(name = "ProbableErrorHandler", category = Node.CATEGORY, elementType = "errorHandler", printObject = true)
+public class ProbableErrorHandler implements ErrorHandler, Serializable {
 
-public class ProbableErrorHandler implements ErrorHandler {
-    private static Date lastFailure = null;
+    private static final long serialVersionUID = 1L;
 
-    final String WARN_PREFIX = "log4j warning: ";
-    final String ERROR_PREFIX = "log4j error: ";
+    private static final String ERROR_PREFIX = "log4j error: ";
 
-    boolean firstTime = true;
+    private static volatile Date lastFailure = null;
 
-    static PrintStream output = System.err;
-    
-    @Override
-    public void error(String arg0) {
-        if (firstTime) {
-            output.println(ERROR_PREFIX + arg0);
-            firstTime = false;
-        }
-        lastFailure = new Date();
+    private static final PrintStream OUTPUT = System.err;
+
+    private boolean firstTime = true;
+
+    @PluginFactory
+    public static ProbableErrorHandler createHandler() {
+        return new ProbableErrorHandler();
     }
 
     @Override
-    public void error(String arg0, Exception arg1, int arg2) {
-        error(arg0, arg1, arg2, null);
-        lastFailure = new Date();
+    public void error(final String msg) {
+        report(msg, null);
     }
 
     @Override
-    public void error(String arg0, Exception arg1, int arg2, LoggingEvent arg3) {
+    public void error(final String msg, final Throwable t) {
+        report(msg, t);
+    }
+
+    @Override
+    public void error(final String msg, final LogEvent event, final Throwable t) {
+        report(msg, t);
+    }
+
+    private void report(final String msg, final Throwable t) {
         if (firstTime) {
-            output.println(ERROR_PREFIX + arg0);
-            arg1.printStackTrace(output);
+            OUTPUT.println(ERROR_PREFIX + msg);
+            if (t != null) {
+                t.printStackTrace(OUTPUT);
+            }
             firstTime = false;
         }
         lastFailure = new Date();
     }
 
     /**
-     * Returns true if an error writing to the log files have happened since 'date'.
-     * 
      * @param date see if an error happened later than this date
-     * @return true if an error has happened, false if logging works fine.
+     * @return true if a logging failure has been recorded after {@code date},
+     *         false if logging is fine.
      */
-    public static boolean hasFailedSince(Date date) {
-        if (lastFailure != null) {
-            if (lastFailure.after(date)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /** Does not do anything. */
-    @Override
-    public void setLogger(Logger logger) {
-    }
-    
-    /** Does not do anything. */
-    @Override
-    public void setAppender(Appender appender) {
-    }
-
-    /** Does not do anything. */
-    @Override
-    public void setBackupAppender(Appender appender) {
+    public static boolean hasFailedSince(final Date date) {
+        return lastFailure != null && lastFailure.after(date);
     }
 }

@@ -24,7 +24,8 @@ import jakarta.faces.event.ValueChangeListener;
 import jakarta.servlet.http.Part;
 
 import org.apache.commons.io.IOUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.util.ui.DynamicUiModel;
 import org.cesecore.util.ui.DynamicUiProperty;
 
@@ -39,7 +40,7 @@ public class JsfDynamicUiValueChangeListener implements Serializable, ValueChang
     private static final long serialVersionUID = -1L;
 
     /** Class logger. */
-    private static final Logger log = Logger.getLogger(JsfDynamicUiValueChangeListener.class);
+    private static final Logger log = LogManager.getLogger(JsfDynamicUiValueChangeListener.class);
 
     /** DynamicUIProperty reference. */
     private DynamicUiProperty<?> dynamicUiProperty;

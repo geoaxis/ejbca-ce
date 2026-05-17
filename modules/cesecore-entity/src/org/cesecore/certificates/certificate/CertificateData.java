@@ -39,7 +39,8 @@ import com.keyfactor.util.keys.KeyTools;
 
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.Strings;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.certificate.ssh.SshCertificate;
 import org.cesecore.certificates.crl.RevokedCertInfo;
 import org.cesecore.dbprotection.DatabaseProtectionException;
@@ -105,7 +106,7 @@ public class CertificateData extends BaseCertificateData implements Serializable
 
     private static final long serialVersionUID = -8493105317760641442L;
 
-    private static final Logger log = Logger.getLogger(CertificateData.class);
+    private static final Logger log = LogManager.getLogger(CertificateData.class);
 
     private static final int LATEST_PROTECT_VERSON = 7;
 

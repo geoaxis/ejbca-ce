@@ -22,7 +22,8 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpSessionEvent;
 import jakarta.servlet.http.HttpSessionListener;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.audit.enums.EventStatus;
 import org.cesecore.audit.log.SecurityEventsLoggerSessionLocal;
 import org.cesecore.authentication.tokens.AuthenticationToken;
@@ -50,7 +51,7 @@ import com.keyfactor.util.CertTools;
  */
 public class CaHttpSessionListener implements HttpSessionListener {
 
-    private static final Logger log = Logger.getLogger(CaHttpSessionListener.class);
+    private static final Logger log = LogManager.getLogger(CaHttpSessionListener.class);
     private GlobalConfiguration globalConfiguration;
     
     @EJB

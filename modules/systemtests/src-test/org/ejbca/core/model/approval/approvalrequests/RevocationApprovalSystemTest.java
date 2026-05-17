@@ -37,7 +37,8 @@ import com.keyfactor.util.crypto.algorithm.AlgorithmConstants;
 import com.keyfactor.util.keys.KeyTools;
 import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.CaTestUtils;
 import org.cesecore.authentication.tokens.AuthenticationSubject;
 import org.cesecore.authentication.tokens.AuthenticationToken;
@@ -116,7 +117,7 @@ import static org.junit.Assert.fail;
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class RevocationApprovalSystemTest extends CaTestCase {
 
-    private static final Logger log = Logger.getLogger(RevocationApprovalSystemTest.class);
+    private static final Logger log = LogManager.getLogger(RevocationApprovalSystemTest.class);
 
     private static final String P12_FOLDER_NAME = "p12";
 

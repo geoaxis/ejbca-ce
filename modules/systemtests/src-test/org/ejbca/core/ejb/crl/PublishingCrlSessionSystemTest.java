@@ -25,7 +25,8 @@ import java.util.Date;
 import java.util.Iterator;
 import java.util.Set;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1InputStream;
 import org.bouncycastle.asn1.ASN1OctetString;
 import org.bouncycastle.asn1.DERIA5String;
@@ -92,7 +93,7 @@ import static org.junit.Assert.assertTrue;
  */
 public class PublishingCrlSessionSystemTest extends RoleUsingTestCase {
 
-    private final static Logger log = Logger.getLogger(PublishingCrlSessionSystemTest.class);
+    private final static Logger log = LogManager.getLogger(PublishingCrlSessionSystemTest.class);
 
     private static final String X509CADN = "CN=" + PublishingCrlSessionSystemTest.class.getSimpleName();
     private static final String THROWAWAY_CA_CERT_PROFILE = PublishingCrlSessionSystemTest.class.getSimpleName() + "ThrowAwayCa";

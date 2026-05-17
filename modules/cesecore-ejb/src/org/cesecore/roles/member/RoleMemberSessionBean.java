@@ -25,7 +25,8 @@ import jakarta.ejb.TransactionAttribute;
 import jakarta.ejb.TransactionAttributeType;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.audit.enums.EventStatus;
 import org.cesecore.audit.enums.EventType;
 import org.cesecore.audit.enums.EventTypes;
@@ -53,7 +54,7 @@ import org.cesecore.roles.management.RoleSessionLocal;
 @TransactionAttribute(TransactionAttributeType.REQUIRED)
 public class RoleMemberSessionBean implements RoleMemberSessionLocal, RoleMemberSessionRemote {
 
-    private static final Logger log = Logger.getLogger(RoleMemberSessionBean.class);
+    private static final Logger log = LogManager.getLogger(RoleMemberSessionBean.class);
 
     @EJB
     private AuthorizationSessionLocal authorizationSession;

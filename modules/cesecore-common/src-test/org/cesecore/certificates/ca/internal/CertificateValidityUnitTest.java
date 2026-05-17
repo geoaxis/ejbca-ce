@@ -33,7 +33,8 @@ import java.util.GregorianCalendar;
 import java.util.TimeZone;
 
 import org.apache.commons.lang3.time.DateUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.cert.CertIOException;
 import org.bouncycastle.jce.X509KeyUsage;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
@@ -64,7 +65,7 @@ import com.keyfactor.util.keys.KeyTools;
 public class CertificateValidityUnitTest {
 
     /** Class logger */
-    private static final Logger LOG = Logger.getLogger(CertificateValidityUnitTest.class);
+    private static final Logger LOG = LogManager.getLogger(CertificateValidityUnitTest.class);
 
     private static String CA_SUBJECT_DN = "CN=cacert";
    

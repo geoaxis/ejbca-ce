@@ -14,7 +14,8 @@ package org.cesecore.configuration;
 
 import java.util.Map;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public enum LogRedactionConfigurationCache {
     INSTANCE;
@@ -23,7 +24,7 @@ public enum LogRedactionConfigurationCache {
     private static LogRedactionConfiguration REDACT_DEFAULT = new LogRedactionConfiguration(false);
     private static LogRedactionConfiguration REDACT_ENFORCED = null;
 
-    private final Logger LOG = Logger.getLogger(LogRedactionConfigurationCache.class);
+    private final Logger LOG = LogManager.getLogger(LogRedactionConfigurationCache.class);
     
     /** Cache of mappings between profileId and configuration, most cases in EJBs */
     private volatile Map<Integer, LogRedactionConfiguration> idToConfigCache = null;

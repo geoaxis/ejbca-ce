@@ -177,7 +177,7 @@
                encoding="UTF-8" target="${java.target.version}" classpathref="compile-test.classpath">
             <src path="${ejbca-ws.src.dir}"/>
         </javac>
-        <copy file="${log4j.test.file}" tofile="${ejbca-ws.build-test.dir}/log4j.xml" failonerror="true"/>
+        <copy file="${log4j.test.file}" tofile="${ejbca-ws.build-test.dir}/log4j2.xml" failonerror="true"/>
     </target>
 
     <target name="test:system" depends="compile-tests" description="Run system tests for this module">

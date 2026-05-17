@@ -22,7 +22,8 @@ import com.keyfactor.util.StringTools;
 import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.cesecore.certificates.ca.CADoesntExistsException;
@@ -63,7 +64,7 @@ import java.util.Set;
 public class ScpPublisher extends CustomPublisherContainer implements ICustomPublisher, CustomPublisherUiSupport {
 
     private static final long serialVersionUID = 1L;
-    private static Logger log = Logger.getLogger(ScpPublisher.class);
+    private static Logger log = LogManager.getLogger(ScpPublisher.class);
     public static final String ANONYMIZE_CERTIFICATES_PROPERTY_NAME = "anonymize.certificates";
 
     public static final String SIGNING_CA_PROPERTY_NAME = "signing.ca.id";

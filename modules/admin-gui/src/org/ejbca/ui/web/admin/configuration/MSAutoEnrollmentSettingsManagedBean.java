@@ -36,7 +36,8 @@ import jakarta.servlet.http.Part;
 import com.keyfactor.util.StringTools;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.cesecore.certificates.ca.CaSessionLocal;
 import org.cesecore.certificates.certificateprofile.CertificateProfile;
@@ -67,7 +68,7 @@ public class MSAutoEnrollmentSettingsManagedBean extends BaseManagedBean {
     @Inject
     private AutoenrollmentConfigMBean autoenrollmentConfigMBean;
 
-    private static final Logger log = Logger.getLogger(MSAutoEnrollmentSettingsManagedBean.class);
+    private static final Logger log = LogManager.getLogger(MSAutoEnrollmentSettingsManagedBean.class);
     private static final long serialVersionUID = 1L;
 
     public static final String HIDDEN_PWD = "**********";

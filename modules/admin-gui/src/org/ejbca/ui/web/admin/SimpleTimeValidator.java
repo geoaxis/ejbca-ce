@@ -20,7 +20,8 @@ import jakarta.faces.validator.FacesValidator;
 import jakarta.faces.validator.Validator;
 import jakarta.faces.validator.ValidatorException;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.util.SimpleTime;
 import org.cesecore.util.TimeUnitFormat;
 import org.ejbca.ui.web.jsf.configuration.EjbcaJSFHelper;
@@ -33,7 +34,7 @@ import com.keyfactor.util.StringTools;
 @FacesValidator("simpleTimeValidator")
 public class SimpleTimeValidator implements Validator<Object> {
 
-    private static final Logger log = Logger.getLogger(SimpleTimeValidator.class);
+    private static final Logger log = LogManager.getLogger(SimpleTimeValidator.class);
 
     @Override
     public void validate(FacesContext facesContext, UIComponent component, Object object) throws ValidatorException {

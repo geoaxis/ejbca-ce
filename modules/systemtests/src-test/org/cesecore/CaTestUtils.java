@@ -45,7 +45,8 @@ import com.keyfactor.util.keys.token.pkcs11.NoSuchSlotException;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.cert.CertIOException;
 import org.bouncycastle.operator.OperatorCreationException;
 import org.cesecore.authentication.tokens.AuthenticationToken;
@@ -98,7 +99,7 @@ import static org.junit.Assert.assertNotNull;
  */
 public abstract class CaTestUtils {
 
-    private static final Logger log = Logger.getLogger(CaTestUtils.class);
+    private static final Logger log = LogManager.getLogger(CaTestUtils.class);
 
     private static final String RSA_1024 = "RSA1024";
     private static final String EC_256 = "prime256v1";

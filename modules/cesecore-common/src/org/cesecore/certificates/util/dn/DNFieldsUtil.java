@@ -20,7 +20,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import com.keyfactor.util.CeSecoreNameStyle;
 import org.cesecore.util.LogRedactionUtils;
@@ -36,7 +37,7 @@ import org.cesecore.util.LogRedactionUtils;
  */
 public abstract class DNFieldsUtil {
 
-	private static final Logger LOG = Logger.getLogger(DNFieldsUtil.class);
+	private static final Logger LOG = LogManager.getLogger(DNFieldsUtil.class);
 	private static final int EMPTY = -1;
 	private static final String MSG_ERROR_MISSING_EQUAL = "DN field definition is missing the '=': ";
 	private static final String ATTRIBUTE_SEPARATOR = ",";

@@ -23,7 +23,8 @@ import java.security.spec.RSAPublicKeySpec;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.cesecore.certificates.certificate.CertificateConstants;
 import org.junit.After;
@@ -48,7 +49,7 @@ import static org.junit.Assert.assertTrue;
 public class RsaKeyValidatorUnitTest {
 
     /** Class logger. */
-    private static final Logger log = Logger.getLogger(RsaKeyValidatorUnitTest.class);
+    private static final Logger log = LogManager.getLogger(RsaKeyValidatorUnitTest.class);
 
     private static byte[] noRocaCert = Base64
             .decode(("MIIEdDCCA1ygAwIBAgIIVjkVCQFZomowDQYJKoZIhvcNAQEFBQAwNTEWMBQGA1UE"

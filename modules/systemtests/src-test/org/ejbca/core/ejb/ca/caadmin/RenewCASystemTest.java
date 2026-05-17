@@ -25,7 +25,8 @@ import com.keyfactor.util.crypto.algorithm.AlgorithmConstants;
 import com.keyfactor.util.crypto.algorithm.AlgorithmTools;
 import com.keyfactor.util.keys.token.KeyGenParams;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.CaTestUtils;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.UsernamePrincipal;
@@ -65,7 +66,7 @@ import static org.junit.Assert.assertTrue;
  * Tests related to renewing CAs
  */
 public class RenewCASystemTest extends CaTestCase {
-    private static final Logger log = Logger.getLogger(RenewCASystemTest.class);
+    private static final Logger log = LogManager.getLogger(RenewCASystemTest.class);
     private static final AuthenticationToken internalAdmin = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal("RenewCASystemTest"));
 
     private CAAdminSessionRemote caAdminSession = EjbRemoteHelper.INSTANCE.getRemoteSession(CAAdminSessionRemote.class);

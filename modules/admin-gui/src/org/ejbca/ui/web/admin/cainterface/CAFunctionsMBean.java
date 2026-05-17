@@ -22,7 +22,8 @@ import jakarta.inject.Named;
 import jakarta.servlet.http.Part;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.cesecore.authorization.control.StandardRules;
 import org.cesecore.certificates.ca.CAConstants;
@@ -73,7 +74,7 @@ import java.util.stream.Collectors;
 @ViewScoped
 public class CAFunctionsMBean extends BaseManagedBean implements Serializable {
     private static final long serialVersionUID = 1L;
-    private static final Logger log = Logger.getLogger(CAFunctionsMBean.class);
+    private static final Logger log = LogManager.getLogger(CAFunctionsMBean.class);
     /** Don't spend more than 5 minutes on archiving expired certificates here. */
     private static final long MAX_CRL_ARCHIVAL_SECS = 5 * 60;
 

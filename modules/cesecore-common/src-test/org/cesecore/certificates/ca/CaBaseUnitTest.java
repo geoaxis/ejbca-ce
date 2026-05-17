@@ -20,7 +20,8 @@ import java.security.cert.X509Certificate;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.DEROctetString;
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.asn1.x509.Extension;
@@ -47,7 +48,7 @@ import com.keyfactor.util.keys.KeyTools;
  */
 public class CaBaseUnitTest {
     
-    private static Logger log = Logger.getLogger(CaBaseUnitTest.class);
+    private static Logger log = LogManager.getLogger(CaBaseUnitTest.class);
 
     @BeforeClass
     public static void beforeClass() throws Exception {

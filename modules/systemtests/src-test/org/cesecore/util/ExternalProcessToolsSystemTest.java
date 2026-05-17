@@ -28,7 +28,8 @@ import java.util.List;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.collections4.Predicate;
 import org.apache.commons.lang.SystemUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -43,7 +44,7 @@ import com.keyfactor.util.keys.KeyTools;
 public class ExternalProcessToolsSystemTest {
 
     /** Class logger. */
-    private static final Logger log = Logger.getLogger(ExternalProcessToolsSystemTest.class);
+    private static final Logger log = LogManager.getLogger(ExternalProcessToolsSystemTest.class);
 
     @Before
     public void setUp() throws Exception {

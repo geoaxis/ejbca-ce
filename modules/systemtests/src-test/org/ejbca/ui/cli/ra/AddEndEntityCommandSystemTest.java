@@ -13,10 +13,11 @@
 
 package org.ejbca.ui.cli.ra;
 
-import org.apache.log4j.AppenderSkeleton;
 import org.apache.log4j.Logger;
-import org.apache.log4j.spi.LoggingEvent;
-import org.apache.logging.log4j.message.SimpleMessage;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.core.LogEvent;
+import org.apache.logging.log4j.core.appender.AbstractAppender;
+import org.apache.logging.log4j.core.config.Property;
 import org.bouncycastle.jce.X509KeyUsage;
 import org.cesecore.CaTestUtils;
 import org.cesecore.authentication.tokens.AuthenticationToken;
@@ -155,10 +156,10 @@ public class AddEndEntityCommandSystemTest {
 
             // Append our test appender to the commands logger, so we can check the output of the command 
             // after running
-            final TestAppender appender1 = new TestAppender();
-            final Logger logger1 = command1.getLogger();
-            logger1.addAppender(appender1);
-            
+            final TestAppender appender1 = new TestAppender("AddEndEntity-cmd1");
+            appender1.start();
+            ((org.apache.logging.log4j.core.Logger) LogManager.getLogger(command1.getClass())).addAppender(appender1);
+
             command1.execute(INVALIDUSER_PATH_SETPWDPWD_ARGS);
             col = endEntityAccessSession.query(admin, query, caauthstring, eeprofilestr, 0, AccessRulesConstants.CREATE_END_ENTITY);
             assertEquals(1, col.size());
@@ -168,18 +169,14 @@ public class AddEndEntityCommandSystemTest {
             // Password should not have changed
             assertTrue(eeAuthSession.verifyPassword(admin, USER_NAME, "foo123", false));
             assertFalse(eeAuthSession.verifyPassword(admin, USER_NAME, "bar123", false));
-            List<LoggingEvent> log = appender1.getLog();
-            assertEquals("End entity with username '"+USER_NAME_INVALID+"' does not exist.", ((SimpleMessage) log.get(0).getMessage()).getFormattedMessage());
-            
-            // Verify that we had a nice error message that the user did not exist
-            //List<LoggingEvent> log = appender1.getLog();
-            //assertEquals("End entity with username '"+USER_NAME_INVALID+"' does not exist.", log.get(1).getMessage());
+            List<LogEvent> log = appender1.getLog();
+            assertEquals("End entity with username '"+USER_NAME_INVALID+"' does not exist.", log.get(0).getMessage().getFormattedMessage());
 
-            // Append our test appender to the commands logger, so we can check the output of the command 
+            // Append our test appender to the commands logger, so we can check the output of the command
             // after running
-            final TestAppender appender2 = new TestAppender();
-            final Logger logger2 = command2.getLogger();
-            logger2.addAppender(appender2);
+            final TestAppender appender2 = new TestAppender("AddEndEntity-cmd2");
+            appender2.start();
+            ((org.apache.logging.log4j.core.Logger) LogManager.getLogger(command2.getClass())).addAppender(appender2);
             command2.execute(INVALIDUSER_PATH_SETCLEARPWD_ARGS);
             col = endEntityAccessSession.query(admin, query, caauthstring, eeprofilestr, 0, AccessRulesConstants.CREATE_END_ENTITY);
             assertEquals(1, col.size());
@@ -192,7 +189,7 @@ public class AddEndEntityCommandSystemTest {
             
             // Verify that we had a nice error message that the user did not exist
             log = appender2.getLog();
-            assertEquals("End entity with username '"+USER_NAME_INVALID+"' does not exist.", ((SimpleMessage) log.get(0).getMessage()).getFormattedMessage());
+            assertEquals("End entity with username '"+USER_NAME_INVALID+"' does not exist.", log.get(0).getMessage().getFormattedMessage());
         } finally {
             try {
                 eeSession.deleteUser(admin, USER_NAME);
@@ -200,25 +197,20 @@ public class AddEndEntityCommandSystemTest {
         }    
     }
     
-    class TestAppender extends AppenderSkeleton {
-        private final List<LoggingEvent> log = new ArrayList<LoggingEvent>();
+    class TestAppender extends AbstractAppender {
+        private final List<LogEvent> log = new ArrayList<>();
 
-        @Override
-        public boolean requiresLayout() {
-            return false;
+        TestAppender(final String name) {
+            super(name, null, null, true, Property.EMPTY_ARRAY);
         }
 
         @Override
-        protected void append(final LoggingEvent loggingEvent) {
-            log.add(loggingEvent);
+        public void append(final LogEvent loggingEvent) {
+            log.add(loggingEvent.toImmutable());
         }
 
-        @Override
-        public void close() {
-        }
-
-        public List<LoggingEvent> getLog() {
-            return new ArrayList<LoggingEvent>(log);
+        public List<LogEvent> getLog() {
+            return new ArrayList<>(log);
         }
     }
 }

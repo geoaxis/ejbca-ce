@@ -17,14 +17,15 @@ import static org.junit.Assert.assertEquals;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.ejbca.ServerLogCheckUtil.ServerLogRecord;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
 public class ServerLogCheckUtilSystemTest {
     
-    private static final Logger log = Logger.getLogger(ServerLogCheckUtilSystemTest.class);
+    private static final Logger log = LogManager.getLogger(ServerLogCheckUtilSystemTest.class);
     private static final String LOG_SNIPPET = 
               "[0m[0m08:36:12,174 INFO  [org.jboss.as.ejb3] (MSC service thread 1-5) WFLYEJB0493: Jakarta Enterprise Beans subsystem suspension complete\n"
             + "[0m[0m08:36:12,211 INFO  [org.jboss.as.patching] (MSC service thread 1-1) WFLYPAT0050: WildFly Full cumulative patch ID is: base, one-off patches include: none\n"

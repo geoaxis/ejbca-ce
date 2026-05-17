@@ -14,7 +14,8 @@ package org.ejbca.ui.web.rest.api;
 
 import io.swagger.v3.core.converter.ModelConverters;
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.ejbca.config.EjbcaConfiguration;
 
 import org.ejbca.util.swagger.SnakeCaseConverter;
@@ -31,7 +32,7 @@ import java.util.Set;
 @ApplicationPath("/")
 public class RestApiApplication extends Application {
 
-    private static final Logger log = Logger.getLogger(RestApiApplication.class);
+    private static final Logger log = LogManager.getLogger(RestApiApplication.class);
 
     public RestApiApplication() {
         if (!EjbcaConfiguration.getIsInProductionMode()) {

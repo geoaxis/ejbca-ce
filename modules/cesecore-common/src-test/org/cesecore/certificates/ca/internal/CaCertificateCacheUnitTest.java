@@ -25,7 +25,8 @@ import java.util.Collection;
 import java.util.Date;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.certificate.HashID;
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -38,7 +39,7 @@ import com.keyfactor.util.CryptoProviderTools;
  * @version $Id$
  */
 public class CaCertificateCacheUnitTest {
-	private static final Logger log = Logger.getLogger(CaCertificateCacheUnitTest.class);
+	private static final Logger log = LogManager.getLogger(CaCertificateCacheUnitTest.class);
 
 	private static byte[] testroot = Base64
 	        .decode(("MIICPDCCAaWgAwIBAgIIV++ss+Mrw5MwDQYJKoZIhvcNAQEFBQAwLjERMA8GA1UE"+

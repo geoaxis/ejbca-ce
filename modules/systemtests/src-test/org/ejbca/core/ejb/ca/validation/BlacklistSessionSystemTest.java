@@ -24,7 +24,8 @@ import java.security.cert.X509Certificate;
 import java.util.Arrays;
 import java.util.Map;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.RoleUsingTestCase;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.UsernamePrincipal;
@@ -54,7 +55,7 @@ import com.keyfactor.util.keys.KeyTools;
 public class BlacklistSessionSystemTest extends RoleUsingTestCase {
 
     /** Class logger. */
-    private static final Logger log = Logger.getLogger(BlacklistSessionSystemTest.class);
+    private static final Logger log = LogManager.getLogger(BlacklistSessionSystemTest.class);
 
     /** Test user. */
     private static final AuthenticationToken internalAdmin = new TestAlwaysAllowLocalAuthenticationToken(

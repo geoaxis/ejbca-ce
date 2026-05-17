@@ -21,7 +21,8 @@ import com.keyfactor.util.keys.token.CryptoTokenAuthenticationFailedException;
 import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
 import com.keyfactor.util.keys.token.KeyGenParams;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.RoleUsingTestCase;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authorization.control.CryptoTokenRules;
@@ -46,7 +47,7 @@ public class CryptoTokenManagementSessionSystemTest extends RoleUsingTestCase {
 
     private static final CryptoTokenManagementSessionRemote cryptoTokenManagementSession = EjbRemoteHelper.INSTANCE.getRemoteSession(CryptoTokenManagementSessionRemote.class);
     private static final AuthenticationToken alwaysAllowToken = new TestAlwaysAllowLocalAuthenticationToken(CryptoTokenManagementSessionSystemTest.class.getSimpleName());
-    private static final Logger log = Logger.getLogger(CryptoTokenManagementSessionSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CryptoTokenManagementSessionSystemTest.class);
 
     @BeforeClass
     public static void setUpProviderAndCreateCA() throws Exception {

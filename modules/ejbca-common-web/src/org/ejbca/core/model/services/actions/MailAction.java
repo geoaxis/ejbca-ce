@@ -15,7 +15,8 @@ package org.ejbca.core.model.services.actions;
 import java.util.Arrays;
 import java.util.Map;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.ejbca.core.model.services.ActionException;
 import org.ejbca.core.model.services.ActionInfo;
 import org.ejbca.core.model.services.BaseAction;
@@ -28,7 +29,7 @@ import org.ejbca.util.mail.MailSender;
  */
 public class MailAction extends BaseAction {
 
-    private static final Logger log = Logger.getLogger(MailAction.class);
+    private static final Logger log = LogManager.getLogger(MailAction.class);
 
     public static final String PROP_SENDERADDRESS = "action.mail.senderAddress";
     public static final String PROP_RECIEVERADDRESS = "action.mail.recieverAddress";

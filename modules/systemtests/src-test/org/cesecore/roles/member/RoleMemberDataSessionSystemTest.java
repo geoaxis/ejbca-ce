@@ -24,7 +24,8 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.cert.CertIOException;
 import org.bouncycastle.operator.OperatorCreationException;
 import org.cesecore.authentication.AuthenticationFailedException;
@@ -56,7 +57,7 @@ import com.keyfactor.util.keys.KeyTools;
  */
 public class RoleMemberDataSessionSystemTest {
 
-    private static final Logger log = Logger.getLogger(RoleMemberDataSessionSystemTest.class);
+    private static final Logger log = LogManager.getLogger(RoleMemberDataSessionSystemTest.class);
     
     private RoleMemberDataProxySessionRemote roleMemberProxySession = EjbRemoteHelper.INSTANCE.getRemoteSession(RoleMemberDataProxySessionRemote.class, EjbRemoteHelper.MODULE_TEST);
     private RoleSessionRemote roleSession = EjbRemoteHelper.INSTANCE.getRemoteSession(RoleSessionRemote.class);

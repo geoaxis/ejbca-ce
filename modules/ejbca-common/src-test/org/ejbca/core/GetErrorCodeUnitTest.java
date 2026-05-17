@@ -23,7 +23,8 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.configuration.LogRedactionConfigurationCache;
 import org.cesecore.util.LogRedactionUtils;
 import org.ejbca.core.model.approval.ApprovalException;
@@ -40,7 +41,7 @@ import org.ejbca.core.model.ra.AlreadyRevokedException;
  */
 public class GetErrorCodeUnitTest {
     
-    private static final Logger log = Logger.getLogger(GetErrorCodeUnitTest.class);
+    private static final Logger log = LogManager.getLogger(GetErrorCodeUnitTest.class);
 
 	@Test
     public void testEjbcaExceptionDefaultConstructor() {

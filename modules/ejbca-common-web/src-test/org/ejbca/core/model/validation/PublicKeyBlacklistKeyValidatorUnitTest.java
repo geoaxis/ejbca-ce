@@ -26,7 +26,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.keys.validation.ValidatorBase;
 import org.ejbca.core.ejb.ca.validation.BlacklistData;
 import org.junit.BeforeClass;
@@ -44,7 +45,7 @@ import com.keyfactor.util.keys.KeyTools;
 public class PublicKeyBlacklistKeyValidatorUnitTest {
 
     /** Class logger. */
-    private static final Logger log = Logger.getLogger(PublicKeyBlacklistKeyValidatorUnitTest.class);
+    private static final Logger log = LogManager.getLogger(PublicKeyBlacklistKeyValidatorUnitTest.class);
 
     @BeforeClass
     public static void setClassUp() throws Exception {

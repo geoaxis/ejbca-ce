@@ -37,7 +37,8 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.cmp.CMPCertificate;
 import org.bouncycastle.asn1.cmp.CMPObjectIdentifiers;
@@ -98,7 +99,7 @@ public class CmpServlet extends HttpServlet {
     public static final int CACHE_VALIDITY = 5000;
     public static final int CACHE_TIMEOUT = 5000;
     private static final long serialVersionUID = 1L;
-    private static final Logger log = Logger.getLogger(CmpServlet.class);
+    private static final Logger log = LogManager.getLogger(CmpServlet.class);
     private static final InternalEjbcaResources intres = InternalEjbcaResources.getInstance();
     
     /** Only intended to check if Peer connected instance is authorized to CMP at all. */

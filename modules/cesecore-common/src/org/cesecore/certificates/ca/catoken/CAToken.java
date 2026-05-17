@@ -23,7 +23,8 @@ import java.util.HashMap;
 import java.util.Properties;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.ca.CAInfo;
 import org.cesecore.internal.UpgradeableDataHashMap;
 
@@ -50,7 +51,7 @@ public class CAToken extends UpgradeableDataHashMap {
     private static final long serialVersionUID = -459748276141898509L;
 
     /** Log4j instance */
-    private static final Logger log = Logger.getLogger(CAToken.class);
+    private static final Logger log = LogManager.getLogger(CAToken.class);
 
 
     /** Latest version of the UpgradeableHashMap, this determines if we need to auto-upgrade any data. */

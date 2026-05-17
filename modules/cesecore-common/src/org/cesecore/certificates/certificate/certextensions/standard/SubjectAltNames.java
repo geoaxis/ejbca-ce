@@ -14,7 +14,8 @@ package org.cesecore.certificates.certificate.certextensions.standard;
 
 import java.security.PublicKey;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.x509.Extension;
 import org.bouncycastle.asn1.x509.GeneralNames;
@@ -33,7 +34,7 @@ import com.keyfactor.util.certificate.DnComponents;
  */
 public class SubjectAltNames extends StandardCertificateExtension {
     private static final long serialVersionUID = 1L;
-    private static final Logger log = Logger.getLogger(SubjectAltNames.class);
+    private static final Logger log = LogManager.getLogger(SubjectAltNames.class);
 
     @Override
 	public void init(final CertificateProfile certProf) {

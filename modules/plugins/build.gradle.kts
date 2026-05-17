@@ -17,7 +17,7 @@ dependencies {
     compileOnly(libs.commons.lang)
     compileOnly(libs.jsch)
     compileOnly(libs.json.simple)
-    compileOnly(libs.log4j.v12.api)
+    compileOnly(libs.log4j.api)
     compileOnly(libs.x509.common.util)
     testCompileOnly(project(":modules:systemtests:common"))
     testImplementation(project(":modules:cesecore-entity"))

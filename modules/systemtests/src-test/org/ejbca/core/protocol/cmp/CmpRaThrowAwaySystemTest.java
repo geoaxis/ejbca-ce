@@ -29,7 +29,8 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.Random;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.ASN1Encoding;
 import org.bouncycastle.asn1.ASN1GeneralizedTime;
@@ -94,7 +95,7 @@ import com.keyfactor.util.string.StringConfigurationCache;
 @RunWith(Parameterized.class)
 public class CmpRaThrowAwaySystemTest extends CmpTestCase {
 
-    private static final Logger LOG = Logger.getLogger(CmpRaThrowAwaySystemTest.class);
+    private static final Logger LOG = LogManager.getLogger(CmpRaThrowAwaySystemTest.class);
     private static final Random RND = RandomHelper.getInstance(CesecoreConfiguration.getCaSerialNumberAlgorithm());
     
     @Parameters(name = "{0}")

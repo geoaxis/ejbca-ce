@@ -27,7 +27,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.UsernamePrincipal;
 import org.cesecore.authentication.tokens.X509CertificateAuthenticationTokenMetaData;
@@ -82,7 +83,7 @@ import com.keyfactor.util.keys.token.pkcs11.NoSuchSlotException;
  */
 public class InitCASystemTest extends CaTestCase {
 
-    private static final Logger log = Logger.getLogger(CAsSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CAsSystemTest.class);
     private static final AuthenticationToken admin = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal("InitCASystemTest"));
 
     private final CAAdminSessionRemote caAdminSession = EjbRemoteHelper.INSTANCE.getRemoteSession(CAAdminSessionRemote.class);

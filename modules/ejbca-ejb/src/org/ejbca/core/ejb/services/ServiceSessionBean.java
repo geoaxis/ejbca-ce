@@ -14,7 +14,8 @@
 package org.ejbca.core.ejb.services;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.audit.enums.EventStatus;
 import org.cesecore.audit.log.InternalSecurityEventsLoggerSessionLocal;
 import org.cesecore.audit.log.SecurityEventsLoggerSessionLocal;
@@ -101,7 +102,7 @@ import java.util.Map;
 @TransactionAttribute(TransactionAttributeType.REQUIRED)
 public class ServiceSessionBean implements ServiceSessionLocal, ServiceSessionRemote {
 
-    private static final Logger log = Logger.getLogger(ServiceSessionBean.class);
+    private static final Logger log = LogManager.getLogger(ServiceSessionBean.class);
 
     /**
      * Constant indicating the Id of the "service loader" service. Used in a clustered environment to periodically load available services

@@ -23,7 +23,8 @@ import java.util.Arrays;
 
 import org.apache.commons.lang.ArrayUtils;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.keys.token.PKCS11TestUtils;
 import org.junit.Before;
 import org.junit.BeforeClass;
@@ -39,7 +40,7 @@ import com.keyfactor.util.keys.token.pkcs11.Pkcs11SlotLabelType;
  */
 public class Pkcs11WrapperUnitTest {
 
-    private static final Logger log = Logger.getLogger(Pkcs11WrapperUnitTest.class);
+    private static final Logger log = LogManager.getLogger(Pkcs11WrapperUnitTest.class);
 
     @BeforeClass
     public static void beforeClass() {

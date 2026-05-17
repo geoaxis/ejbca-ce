@@ -26,7 +26,8 @@ import javax.naming.InvalidNameException;
 import javax.naming.ldap.Rdn;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.endentity.EndEntityInformation;
 import org.cesecore.certificates.endentity.EndEntityType;
 import org.cesecore.certificates.endentity.EndEntityTypes;
@@ -44,7 +45,7 @@ import com.keyfactor.util.certificate.DnComponents;
 public class EndEntityInformationFiller {
 
     /** For log purpose. */
-    private static final Logger log = Logger.getLogger(EndEntityInformationFiller.class.getName());
+    private static final Logger log = LogManager.getLogger(EndEntityInformationFiller.class.getName());
     public static final String SUBJECT_DN = "subject DN";
     public static final String SUBJECT_ALTERNATIVE_NAME = "subject alternative name";
     private static final int AVERAGE_RDN_PER_FIELD = 16;

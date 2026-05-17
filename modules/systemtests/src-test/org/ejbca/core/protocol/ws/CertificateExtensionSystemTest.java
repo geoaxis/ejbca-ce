@@ -31,7 +31,8 @@ import java.util.Random;
 
 import jakarta.xml.ws.soap.SOAPFaultException;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1OctetString;
 import org.bouncycastle.asn1.ASN1Primitive;
 import org.bouncycastle.asn1.ASN1Sequence;
@@ -86,7 +87,7 @@ import com.keyfactor.util.keys.KeyTools;
  */
 public class CertificateExtensionSystemTest extends CommonEjbcaWs {
 
-    private static final Logger log = Logger.getLogger(CertificateExtensionSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CertificateExtensionSystemTest.class);
     private static final String WS_ADMIN_ROLENAME = "CertificateExtensionSystemTest";
     private static final String TEST_CERTIFICATE_PROFILE = "certExtensionTestCertificateProfile";
     private static final String TEST_USER = "certExtension";

@@ -23,7 +23,8 @@ import java.util.Objects;
 
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang3.tuple.MutablePair;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.cesecore.authorization.AuthorizationSessionLocal;
 import org.cesecore.certificates.ca.CADoesntExistsException;
@@ -75,7 +76,7 @@ public class EditEndEntityMBean extends EndEntityBaseManagedBean implements Seri
 
     private static final long serialVersionUID = 1L;
 
-    private static final Logger log = Logger.getLogger(EditEndEntityMBean.class);
+    private static final Logger log = LogManager.getLogger(EditEndEntityMBean.class);
 
     private static final String USER_PARAMETER = "username";
 

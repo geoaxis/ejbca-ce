@@ -18,7 +18,8 @@ import java.security.NoSuchAlgorithmException;
 import java.security.NoSuchProviderException;
 import java.security.PublicKey;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.certificate.request.PKCS10RequestMessage;
 import org.cesecore.certificates.certificate.request.RequestMessage;
 import org.cesecore.certificates.certificate.request.RequestMessageUtils;
@@ -35,7 +36,7 @@ import org.cesecore.certificates.endentity.ExtendedInformation;
 public class RequestAndPublicKeySelector {
 
 	/** Class logger. */
-    private static final Logger log = Logger.getLogger(RequestAndPublicKeySelector.class);
+    private static final Logger log = LogManager.getLogger(RequestAndPublicKeySelector.class);
     
     private PublicKey publicKey;
     private RequestMessage requestMessage;

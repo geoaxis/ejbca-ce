@@ -56,7 +56,8 @@ import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClientBuilder;
 import org.apache.http.impl.conn.PoolingHttpClientConnectionManager;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.X509CertificateAuthenticationTokenMetaData;
 import org.cesecore.authorization.AuthorizationDeniedException;
@@ -96,7 +97,7 @@ import com.keyfactor.util.keys.KeyTools;
  */
 public final class WebTestUtils {
 
-    private static final Logger log = Logger.getLogger(WebTestUtils.class);
+    private static final Logger log = LogManager.getLogger(WebTestUtils.class);
     
     public final static String USER_AGENT = "EJBCA-Test/1.0";
     public final static int DEFAULT_TIMEOUT = 30000;

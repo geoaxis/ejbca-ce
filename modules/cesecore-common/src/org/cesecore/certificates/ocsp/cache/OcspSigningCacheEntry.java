@@ -14,7 +14,8 @@ package org.cesecore.certificates.ocsp.cache;
 
 import com.keyfactor.util.CertTools;
 import com.keyfactor.util.SHA1DigestCalculator;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.cert.ocsp.CertificateID;
 import org.bouncycastle.cert.ocsp.OCSPException;
 import org.bouncycastle.cert.ocsp.RespID;
@@ -40,7 +41,7 @@ import java.util.Set;
  */
 public class OcspSigningCacheEntry {
 
-    private static final Logger log = Logger.getLogger(OcspSigningCacheEntry.class);
+    private static final Logger log = LogManager.getLogger(OcspSigningCacheEntry.class);
     
     private final List<CertificateID> certificateID;
     private final List<X509Certificate> caCertificateChain;

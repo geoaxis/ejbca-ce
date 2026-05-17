@@ -26,7 +26,8 @@ import java.net.URL;
 import java.security.cert.X509Certificate;
 import java.util.Date;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.SystemTestsConfiguration;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.certificates.ca.X509CA;
@@ -60,7 +61,7 @@ import com.keyfactor.util.crypto.algorithm.AlgorithmConstants;
  */
 public class WebEjbcaHealthCheckSystemTest extends WebHealthTestAbstract {
 
-    private static final Logger log = Logger.getLogger(WebEjbcaHealthCheckSystemTest.class);
+    private static final Logger log = LogManager.getLogger(WebEjbcaHealthCheckSystemTest.class);
 
     private static final String CA_DN = "CN=WebEjbcaHealthCheckSystemTestCA";
     private static final String SIGNER_DN = "CN=WebEjbcaHealthCheckSystemTestOcspSigner";

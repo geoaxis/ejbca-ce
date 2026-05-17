@@ -36,7 +36,8 @@ import com.keyfactor.util.crypto.algorithm.AlgorithmConstants;
 import com.keyfactor.util.keys.KeyTools;
 import com.keyfactor.util.string.StringConfigurationCache;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1Encoding;
 import org.bouncycastle.asn1.ASN1OutputStream;
 import org.bouncycastle.asn1.cmp.CMPCertificate;
@@ -107,7 +108,7 @@ import static org.junit.Assert.assertTrue;
  */
 public class CrmfRAPbeRequestSystemTest extends CmpTestCase {
 
-    private static final Logger log = Logger.getLogger(CrmfRAPbeRequestSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CrmfRAPbeRequestSystemTest.class);
 
     private static final String P12_FOLDER_NAME = "p12";
 

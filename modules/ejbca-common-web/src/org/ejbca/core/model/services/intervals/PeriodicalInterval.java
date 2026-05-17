@@ -14,7 +14,8 @@ package org.ejbca.core.model.services.intervals;
 
 import jakarta.ejb.EJBException;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.ejbca.core.model.services.BaseInterval;
 
 /**
@@ -25,7 +26,7 @@ import org.ejbca.core.model.services.BaseInterval;
  */
 public class PeriodicalInterval extends BaseInterval {
 	
-	private static final Logger log = Logger.getLogger(PeriodicalInterval.class);
+	private static final Logger log = LogManager.getLogger(PeriodicalInterval.class);
 	public static final String PROP_UNIT  = "interval.periodical.unit";
 	public static final String PROP_VALUE = "interval.periodical.value";
 

@@ -14,14 +14,15 @@
  
 package org.ejbca.ra;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.junit.Test;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 public class RaRequestPreviewUnitTest {
-    private static final Logger log = Logger.getLogger(RaRequestPreviewUnitTest.class);
+    private static final Logger log = LogManager.getLogger(RaRequestPreviewUnitTest.class);
 
     @Test
     public void testIsAltNameContainsValueFromCnEmptyString() {

@@ -12,7 +12,8 @@
  *************************************************************************/
 package org.cesecore.certificates.util.cert;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.nist.NISTObjectIdentifiers;
 import org.bouncycastle.asn1.oiw.OIWObjectIdentifiers;
@@ -35,7 +36,7 @@ public final class CertificateUtils {
 	private CertificateUtils() {
 	}
 
-	private static final Logger log = Logger.getLogger(CertificateUtils.class);
+	private static final Logger log = LogManager.getLogger(CertificateUtils.class);
 
 	/** @return the CertificateID's based on the provided certificate */
 	public static List<CertificateID> getIdFromCertificate(final X509Certificate certificate) {

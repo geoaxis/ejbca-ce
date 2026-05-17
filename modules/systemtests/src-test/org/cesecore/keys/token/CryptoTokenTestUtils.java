@@ -22,7 +22,8 @@ import com.keyfactor.util.keys.token.KeyGenParams;
 import com.keyfactor.util.keys.token.pkcs11.NoSuchSlotException;
 import com.keyfactor.util.keys.token.pkcs11.Pkcs11SlotLabelType;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.jce.X509KeyUsage;
 import org.cesecore.CaTestUtils;
 import org.cesecore.SystemTestsConfiguration;
@@ -45,7 +46,7 @@ import org.cesecore.util.EjbRemoteHelper;
  */
 public class CryptoTokenTestUtils {
 
-    private static final Logger log = Logger.getLogger(CryptoTokenTestUtils.class);
+    private static final Logger log = LogManager.getLogger(CryptoTokenTestUtils.class);
 
     private static final AuthenticationToken alwaysAllowToken = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal(
             CryptoTokenTestUtils.class.getSimpleName()));

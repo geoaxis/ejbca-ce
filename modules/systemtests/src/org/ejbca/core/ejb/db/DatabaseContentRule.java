@@ -12,7 +12,8 @@
  *************************************************************************/
 package org.ejbca.core.ejb.db;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.SystemTestsConfiguration;
 import org.cesecore.util.EjbRemoteHelper;
 import org.junit.rules.TestWatcher;
@@ -20,7 +21,7 @@ import org.junit.runner.Description;
 
 public class DatabaseContentRule extends TestWatcher {
 
-    private static final Logger log = Logger.getLogger(DatabaseContentRule.class);
+    private static final Logger log = LogManager.getLogger(DatabaseContentRule.class);
     private static final DatabaseSessionRemote databaseSessionRemote = EjbRemoteHelper.INSTANCE.getRemoteSession(DatabaseSessionRemote.class, EjbRemoteHelper.MODULE_TEST);
 
     DatabaseContent databaseContent = null;

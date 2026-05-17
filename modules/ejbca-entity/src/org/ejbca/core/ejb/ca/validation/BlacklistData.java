@@ -26,7 +26,8 @@ import jakarta.persistence.Query;
 import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.dbprotection.DatabaseProtectionException;
 import org.cesecore.dbprotection.ProtectedData;
 import org.cesecore.dbprotection.ProtectionStringBuilder;
@@ -49,7 +50,7 @@ public class BlacklistData extends ProtectedData implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /** Class logger. */
-    private static final Logger log = Logger.getLogger(BlacklistData.class);
+    private static final Logger log = LogManager.getLogger(BlacklistData.class);
 
     // data fields.
     private int id;

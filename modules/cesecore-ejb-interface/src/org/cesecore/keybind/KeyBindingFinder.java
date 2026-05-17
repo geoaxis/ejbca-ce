@@ -19,7 +19,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.ca.CAInfo;
 import org.cesecore.certificates.ca.CaSessionLocal;
 import org.cesecore.certificates.certificate.CertificateStoreSessionLocal;
@@ -37,7 +38,7 @@ import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
  * Gives a way to find keys and certs given a binding ID using EJBs.
  */
 public class KeyBindingFinder implements KeyAndCertFinder {
-    private static final Logger log = Logger.getLogger(KeyAndCertFinder.class);
+    private static final Logger log = LogManager.getLogger(KeyAndCertFinder.class);
     private final InternalKeyBindingMgmtSessionLocal internalKeyBindings;
     private final CertificateStoreSessionLocal certificateStoreSession;
     private final CryptoTokenManagementSessionLocal cryptoTokenSession;

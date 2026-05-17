@@ -65,7 +65,8 @@ import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
 
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1BitString;
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.ASN1EncodableVector;
@@ -209,7 +210,7 @@ import static org.junit.Assert.fail;
  */
 public abstract class CmpTestCase extends CaTestCase {
 
-    private static final Logger log = Logger.getLogger(CmpTestCase.class);
+    private static final Logger log = LogManager.getLogger(CmpTestCase.class);
 
     private static final String resourceCmp = "publicweb/cmp";
     private static final int PORT_NUMBER = 5587;

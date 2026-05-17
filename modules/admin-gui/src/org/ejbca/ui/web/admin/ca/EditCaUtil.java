@@ -20,7 +20,8 @@ import jakarta.faces.FacesException;
 import jakarta.faces.context.FacesContext;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificate.ca.its.region.CircularRegion;
 import org.cesecore.certificate.ca.its.region.IdentifiedRegionCountryRegions;
 import org.cesecore.certificate.ca.its.region.IdentifiedRegions;
@@ -35,7 +36,7 @@ import org.cesecore.certificate.ca.its.region.RectangularRegions;
  */
 public final class EditCaUtil {
     
-    private static final Logger log = Logger.getLogger(EditCaUtil.class);
+    private static final Logger log = LogManager.getLogger(EditCaUtil.class);
 
     public static final String MANAGE_CA_NAV = "managecas";
     public static final String EDIT_CA_NAV = "editcapage";

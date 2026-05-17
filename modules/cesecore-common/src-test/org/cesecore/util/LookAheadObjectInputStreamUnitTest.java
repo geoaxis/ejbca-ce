@@ -28,7 +28,8 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AlwaysAllowLocalAuthenticationToken;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.UsernamePrincipal;
@@ -42,7 +43,7 @@ import org.junit.Test;
  */
 public class LookAheadObjectInputStreamUnitTest {
 
-    private static final Logger log = Logger.getLogger(LookAheadObjectInputStreamUnitTest.class);
+    private static final Logger log = LogManager.getLogger(LookAheadObjectInputStreamUnitTest.class);
 
     @Before
     public void setup() throws Exception {}

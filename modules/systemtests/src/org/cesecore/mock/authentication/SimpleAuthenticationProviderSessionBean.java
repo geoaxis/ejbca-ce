@@ -22,7 +22,8 @@ import java.util.Set;
 import javax.security.auth.x500.X500Principal;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.cert.CertIOException;
 import org.bouncycastle.operator.OperatorCreationException;
 import org.cesecore.authentication.tokens.AuthenticationSubject;
@@ -50,7 +51,7 @@ import jakarta.ejb.TransactionAttributeType;
 @TransactionAttribute(TransactionAttributeType.REQUIRED)
 public class SimpleAuthenticationProviderSessionBean implements SimpleAuthenticationProviderSessionRemote, SimpleAuthenticationProviderSessionLocal {
 
-    private static final Logger log = Logger.getLogger(SimpleAuthenticationProviderSessionBean.class);
+    private static final Logger log = LogManager.getLogger(SimpleAuthenticationProviderSessionBean.class);
 
     private static final long serialVersionUID = -5788194519235705323L;
 

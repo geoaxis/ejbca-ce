@@ -19,7 +19,8 @@ import java.util.Iterator;
 import java.util.Properties;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.internal.UpgradeableDataHashMap;
 import org.ejbca.core.model.services.workers.EmailSendingWorkerConstants;
 import org.ejbca.core.model.services.workers.PreCertificateMaintenanceWorkerConstants;
@@ -33,7 +34,7 @@ import org.ejbca.core.model.services.workers.PreCertificateMaintenanceWorkerCons
 public class ServiceConfiguration extends UpgradeableDataHashMap implements Serializable, Cloneable {
 
     private static final long serialVersionUID = -3094484762673017432L;
-    private static final Logger log = Logger.getLogger(ServiceConfiguration.class);
+    private static final Logger log = LogManager.getLogger(ServiceConfiguration.class);
     
 	private static final float LATEST_VERSION = 7;
 	

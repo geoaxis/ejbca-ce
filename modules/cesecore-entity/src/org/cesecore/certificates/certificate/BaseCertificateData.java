@@ -22,7 +22,8 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.Transient;
 
 import org.apache.commons.lang.ClassUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.crl.RevokedCertInfo;
 import org.cesecore.certificates.endentity.EndEntityConstants;
 import org.cesecore.dbprotection.ProtectedData;
@@ -36,7 +37,7 @@ import com.keyfactor.util.CertTools;
  */
 public abstract class BaseCertificateData extends ProtectedData {
 
-    private static final Logger log = Logger.getLogger(BaseCertificateData.class);
+    private static final Logger log = LogManager.getLogger(BaseCertificateData.class);
 
     /**
      * The certificate itself

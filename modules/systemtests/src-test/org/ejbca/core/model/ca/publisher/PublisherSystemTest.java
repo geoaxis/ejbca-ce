@@ -14,7 +14,8 @@
 package org.ejbca.core.model.ca.publisher;
 
 import com.keyfactor.util.certificate.DnComponents;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.RoleUsingTestCase;
 import org.cesecore.audit.AuditLogEntry;
 import org.cesecore.audit.impl.integrityprotected.IntegrityProtectedDevice;
@@ -112,7 +113,7 @@ public class PublisherSystemTest extends RoleUsingTestCase {
 	private final static String orgName = "TESTDUMMYCUSTOM";
 	private final static String newName = "TESTNEWDUMMYCUSTOM";
 
-	private static final Logger log = Logger.getLogger(PublisherSystemTest.class);
+	private static final Logger log = LogManager.getLogger(PublisherSystemTest.class);
 	private static final AuthenticationToken internalAdmin = new TestAlwaysAllowLocalAuthenticationToken("PublisherTest");
 	private static final String commonname = PublisherSystemTest.class.getCanonicalName();
 	private static final Set<String> publisherNames = new HashSet<String>();

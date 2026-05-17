@@ -25,7 +25,8 @@ import java.util.stream.Collectors;
 
 import javax.net.ssl.X509TrustManager;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.x509.KeyPurposeId;
 import org.cesecore.certificates.pinning.TrustEntry;
 import org.cesecore.util.LogRedactionUtils;
@@ -36,7 +37,7 @@ import com.keyfactor.util.certificate.DnComponents;
 
 
 public class ClientX509TrustManager implements X509TrustManager {
-    private final Logger log = Logger.getLogger(ClientX509TrustManager.class);
+    private final Logger log = LogManager.getLogger(ClientX509TrustManager.class);
     private final List<TrustEntry> trustEntries;
     private List<X509Certificate> encounteredServerCertificateChain;
     

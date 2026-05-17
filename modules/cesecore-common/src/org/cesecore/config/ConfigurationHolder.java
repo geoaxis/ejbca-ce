@@ -47,7 +47,8 @@ import org.apache.commons.configuration2.ex.ConfigurationException;
 import org.apache.commons.configuration2.reloading.ReloadingController;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.concurrent.BasicThreadFactory;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import com.keyfactor.util.crypto.provider.CryptoProviderConfigurationCache;
 import com.keyfactor.util.string.StringConfigurationCache;
@@ -63,7 +64,7 @@ import com.keyfactor.util.string.StringConfigurationCache;
  */
 public final class ConfigurationHolder {
 
-    private static final Logger log = Logger.getLogger(ConfigurationHolder.class);
+    private static final Logger log = LogManager.getLogger(ConfigurationHolder.class);
 
     private static volatile CompositeConfiguration defaultValues;
 

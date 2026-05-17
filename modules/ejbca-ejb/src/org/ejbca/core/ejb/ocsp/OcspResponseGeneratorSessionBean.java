@@ -65,7 +65,8 @@ import java.util.concurrent.TimeoutException;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.ASN1GeneralizedTime;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
@@ -214,7 +215,7 @@ public class OcspResponseGeneratorSessionBean implements OcspResponseGeneratorSe
     /** Timer identifiers */
     private static final int TIMERID_OCSPSIGNINGCACHE = 1;
 
-    private static final Logger log = Logger.getLogger(OcspResponseGeneratorSessionBean.class);
+    private static final Logger log = LogManager.getLogger(OcspResponseGeneratorSessionBean.class);
 
     private static final InternalResources intres = InternalResources.getInstance();
         

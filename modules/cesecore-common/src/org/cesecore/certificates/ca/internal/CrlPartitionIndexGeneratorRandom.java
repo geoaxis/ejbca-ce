@@ -14,7 +14,8 @@ package org.cesecore.certificates.ca.internal;
 
 import java.security.SecureRandom;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.ca.X509CAInfo;
 import org.cesecore.certificates.certificate.CertificateConstants;
 import org.cesecore.config.CesecoreConfiguration;
@@ -38,7 +39,7 @@ public enum CrlPartitionIndexGeneratorRandom {
             random = RandomHelper.getInstance(algorithm);
         } catch (IllegalStateException e) {
             initializationFailure = e;
-            Logger.getLogger(CrlPartitionIndexGeneratorRandom.class).error("Could not initialize random generator", e);
+            LogManager.getLogger(CrlPartitionIndexGeneratorRandom.class).error("Could not initialize random generator", e);
         }
     }
 

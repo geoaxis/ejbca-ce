@@ -18,7 +18,8 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.regex.Pattern;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.util.LogRedactionUtils;
 import org.ejbca.core.model.InternalEjbcaResources;
 import org.ejbca.util.TCPTool;
@@ -32,7 +33,7 @@ import com.novell.ldap.LDAPSearchResults;
 public class LdapSearchPublisher extends LdapPublisher {
 	
 	private static final long serialVersionUID = -4593116897226605008L;
-    private static final Logger log = Logger.getLogger(LdapSearchPublisher.class);
+    private static final Logger log = LogManager.getLogger(LdapSearchPublisher.class);
     /** Internal localization of logs and errors */
     private static final InternalEjbcaResources intres = InternalEjbcaResources.getInstance();
 	

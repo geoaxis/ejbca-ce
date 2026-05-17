@@ -37,7 +37,8 @@ import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.cesecore.authorization.AuthorizationSessionLocal;
@@ -770,7 +771,7 @@ public class ScepConfigMBean extends BaseManagedBean implements Serializable {
     private CertificateCreateSessionLocal certificateCreateSession;
 
     private static final long serialVersionUID = 2L;
-    private static final Logger log = Logger.getLogger(ScepConfigMBean.class);
+    private static final Logger log = LogManager.getLogger(ScepConfigMBean.class);
     private ScepAliasGuiInfo currentAlias = null;
     private String selectedAlias;
     private ScepConfiguration scepConfig;

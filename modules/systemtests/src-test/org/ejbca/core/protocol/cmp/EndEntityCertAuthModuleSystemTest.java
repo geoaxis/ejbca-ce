@@ -37,7 +37,8 @@ import java.util.Set;
 import javax.security.auth.x500.X500Principal;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1Encoding;
 import org.bouncycastle.asn1.ASN1InputStream;
 import org.bouncycastle.asn1.ASN1OutputStream;
@@ -115,7 +116,7 @@ import com.keyfactor.util.string.StringConfigurationCache;
  */
 public class EndEntityCertAuthModuleSystemTest extends CmpTestCase {
 
-    private static final Logger log = Logger.getLogger(EndEntityCertAuthModuleSystemTest.class);
+    private static final Logger log = LogManager.getLogger(EndEntityCertAuthModuleSystemTest.class);
     
     private final static String RA1_ALIAS = "EECertAuthModTestRA1ConfAlias";
     private final static String RA2_ALIAS = "EECertAuthModTestRA2ConfAlias";

@@ -22,7 +22,8 @@ import java.util.Collection;
 import java.util.List;
 
 import com.nimbusds.jose.jwk.KeyType;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import com.keyfactor.util.CertTools;
 import com.keyfactor.util.keys.KeyTools;
@@ -36,7 +37,7 @@ import org.cesecore.authentication.oauth.OAuthPublicKey;
  */
 public class OAuthTools {
 
-    private static final Logger log = Logger.getLogger(KeyTools.class);
+    private static final Logger log = LogManager.getLogger(KeyTools.class);
 
     /** Like {@link KeyTools.getBytesFromPublicKeyFile}, but allows certificates and JWK keys also <code>{"kid":</code>... */
     public static byte[] getBytesFromOauthKey(final byte[] bytes) throws CertificateParsingException {

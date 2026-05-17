@@ -69,7 +69,8 @@ import org.apache.commons.collections4.MapUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.ASN1EncodableVector;
 import org.bouncycastle.asn1.ASN1IA5String;
@@ -183,7 +184,7 @@ public class X509CAImpl extends CABase implements Serializable, X509CA {
 
     private static final long serialVersionUID = -2882572653108530258L;
 
-    private static final Logger log = Logger.getLogger(X509CAImpl.class);
+    private static final Logger log = LogManager.getLogger(X509CAImpl.class);
 
     /** Internal localization of logs and errors */
     private static final InternalResources intres = InternalResources.getInstance();

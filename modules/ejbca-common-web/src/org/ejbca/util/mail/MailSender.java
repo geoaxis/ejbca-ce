@@ -17,7 +17,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.concurrent.Executors;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.ejbca.config.MailConfiguration;
 import org.ejbca.core.ejb.ServiceLocator;
 import org.ejbca.core.ejb.ServiceLocatorException;
@@ -37,7 +38,7 @@ import jakarta.mail.internet.MimeMultipart;
  */
 public class MailSender {
 
-	private static final Logger log = Logger.getLogger(MailSender.class);
+	private static final Logger log = LogManager.getLogger(MailSender.class);
 
 	private static final int TIMEOUT_PERIOD = 15000;
 

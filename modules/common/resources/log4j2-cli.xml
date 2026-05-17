@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Appenders>
+        <Console name="console" target="SYSTEM_OUT">
+            <ThresholdFilter level="INFO" onMatch="ACCEPT" onMismatch="DENY"/>
+            <PatternLayout pattern="%m%n"/>
+        </Console>
+        <Console name="debug-console" target="SYSTEM_OUT">
+            <ThresholdFilter level="TRACE" onMatch="ACCEPT" onMismatch="DENY"/>
+            <PatternLayout pattern="%d %-5p [%c] %m%n"/>
+        </Console>
+    </Appenders>
+    <Loggers>
+        <!-- Limit the JBoss EAP/Wildfly EJB remoting output -->
+        <Logger name="org.xnio" level="WARN" additivity="false"/>
+        <Logger name="org.jboss" level="ERROR" additivity="false"/>
+        <Logger name="org.wildfly" level="WARN" additivity="false"/>
+        <Logger name="org.apache.commons.beanutils" level="ERROR"/>
+        <Logger name="org.ejbca" level="TRACE" additivity="false">
+            <!-- Change this to 'debug-console' for full debug info -->
+            <AppenderRef ref="console"/>
+        </Logger>
+        <Logger name="org.cesecore" level="TRACE" additivity="false">
+            <!-- Change this to 'debug-console' for full debug info -->
+            <AppenderRef ref="console"/>
+        </Logger>
+        <Logger name="org.ejbca.config.EjbcaConfigurationHolder" level="WARN" additivity="false">
+            <AppenderRef ref="console"/>
+        </Logger>
+        <Logger name="org.cesecore.config.ConfigurationHolder" level="WARN" additivity="false">
+            <AppenderRef ref="console"/>
+        </Logger>
+        <Root level="INFO">
+            <AppenderRef ref="console"/>
+        </Root>
+    </Loggers>
+</Configuration>

@@ -37,7 +37,8 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import org.apache.commons.lang.ArrayUtils;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.audit.log.SecurityEventsLoggerSessionLocal;
 import org.cesecore.dbprotection.DatabaseProtectionException;
 import org.cesecore.keys.token.CryptoTokenManagementSessionLocal;
@@ -146,7 +147,7 @@ public class HealthCheckServlet extends HttpServlet {
         }
     }
 
-    private static final Logger log = Logger.getLogger(HealthCheckServlet.class);
+    private static final Logger log = LogManager.getLogger(HealthCheckServlet.class);
     private static final long serialVersionUID = 1L;
 
     /** Internal localization of logs and errors */

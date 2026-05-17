@@ -23,7 +23,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 
 import org.apache.commons.lang3.reflect.MethodUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.util.SecureXMLDecoder;
 import org.junit.Test;
 
@@ -32,7 +33,7 @@ import org.junit.Test;
  */
 public class SecureXMLDecoderEjbcaUnitTest {
 
-    private static final Logger log = Logger.getLogger(SecureXMLDecoderEjbcaUnitTest.class);
+    private static final Logger log = LogManager.getLogger(SecureXMLDecoderEjbcaUnitTest.class);
 
     private Object deserializeObject(final String xml) throws IOException {
         Object result = null;

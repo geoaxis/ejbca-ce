@@ -14,7 +14,8 @@ package org.ejbca.ra;
 
 import com.keyfactor.util.certificate.DnComponents;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.cesecore.certificates.ca.CADoesntExistsException;
 import org.cesecore.certificates.ca.CAInfo;
@@ -80,7 +81,7 @@ import java.util.stream.Stream;
 public class RaEndEntityBean implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    private static final Logger log = Logger.getLogger(RaEndEntityBean.class);
+    private static final Logger log = LogManager.getLogger(RaEndEntityBean.class);
     private static final String MISSING_PERMITTED_NAME_CONSTRAINTS = "enroll_name_constraint_permitted_required";
     private static final String MISSING_EXCLUDED_NAME_CONSTRAINTS = "enroll_name_constraint_excluded_required";
     private static final String MISSING_CABF_ORGANIZATION_IDENTIFIER = "editendentity_cabf_organizationidentifier_required";

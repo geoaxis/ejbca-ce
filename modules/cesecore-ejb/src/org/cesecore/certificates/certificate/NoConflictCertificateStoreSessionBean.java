@@ -30,7 +30,8 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 
 import org.apache.commons.collections4.CollectionUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.util.encoders.Hex;
 import org.cesecore.audit.enums.EventStatus;
 import org.cesecore.audit.enums.EventTypes;
@@ -70,7 +71,7 @@ import com.keyfactor.util.certificate.DnComponents;
 @TransactionAttribute(TransactionAttributeType.SUPPORTS)
 public class NoConflictCertificateStoreSessionBean implements NoConflictCertificateStoreSessionRemote, NoConflictCertificateStoreSessionLocal {
 
-    private final static Logger log = Logger.getLogger(NoConflictCertificateStoreSessionBean.class);
+    private final static Logger log = LogManager.getLogger(NoConflictCertificateStoreSessionBean.class);
     
     /** Internal localization of logs and errors */
     private static final InternalResources intres = InternalResources.getInstance();

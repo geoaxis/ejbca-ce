@@ -23,7 +23,8 @@ import java.util.Calendar;
 import java.util.Locale;
 import java.util.TimeZone;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.UsernamePrincipal;
 import org.cesecore.certificates.ca.CaSessionRemote;
@@ -46,7 +47,7 @@ import com.keyfactor.util.CertTools;
 public class CaRenewCACommandSystemTest extends CaTestCase {
     
 	/** Logger for this class. */
-	private static final Logger LOG = Logger.getLogger(CaRenewCACommandSystemTest.class);
+	private static final Logger LOG = LogManager.getLogger(CaRenewCACommandSystemTest.class);
 	
 	private static final AuthenticationToken internalAdmin = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal("CaRenewCACommandSystemTest"));
     

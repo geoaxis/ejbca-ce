@@ -35,7 +35,8 @@ import java.security.spec.AlgorithmParameterSpec;
 import java.security.spec.ECGenParameterSpec;
 import java.util.Properties;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1Primitive;
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.asn1.x509.SubjectAltPublicKeyInfo;
@@ -117,7 +118,7 @@ import jakarta.ws.rs.core.Response;
  */
 public class CertificateRestResourceHybridSystemTest extends RestResourceSystemTestBase {
 
-    private static final Logger log = Logger.getLogger(CertificateRestResourceHybridSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CertificateRestResourceHybridSystemTest.class);
 
     private static final AuthenticationToken alwaysAllowToken = new TestAlwaysAllowLocalAuthenticationToken(
             new UsernamePrincipal("CertificateRestResourceHybridSystemTest"));

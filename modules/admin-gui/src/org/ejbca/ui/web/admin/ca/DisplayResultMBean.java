@@ -22,7 +22,8 @@ import jakarta.inject.Named;
 import jakarta.servlet.http.HttpServletRequest;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authorization.control.StandardRules;
 import org.cesecore.certificates.ca.CAInfo;
 import org.ejbca.config.GlobalConfiguration;
@@ -41,7 +42,7 @@ import org.ejbca.ui.web.admin.cainterface.CAInterfaceBean;
 public class DisplayResultMBean extends BaseManagedBean implements Serializable {
 
     private static final long serialVersionUID = 1L;
-    private static final Logger log = Logger.getLogger(DisplayResultMBean.class);
+    private static final Logger log = LogManager.getLogger(DisplayResultMBean.class);
 
     private GlobalConfiguration globalconfiguration;
     private String headline;

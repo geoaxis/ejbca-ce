@@ -26,7 +26,8 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.cert.CertIOException;
 import org.bouncycastle.operator.OperatorCreationException;
 import org.cesecore.certificates.certificate.CertificateConstants;
@@ -54,7 +55,7 @@ import sun.reflect.ReflectionFactory;
  */
 public class CertSafePublisherUnitTest {
 
-    private static final Logger log = Logger.getLogger(CertSafePublisherUnitTest.class);
+    private static final Logger log = LogManager.getLogger(CertSafePublisherUnitTest.class);
 
     @BeforeClass
     public static void beforeClass() {

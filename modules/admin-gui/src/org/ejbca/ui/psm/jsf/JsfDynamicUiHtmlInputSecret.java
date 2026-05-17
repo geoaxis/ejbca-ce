@@ -15,7 +15,8 @@ package org.ejbca.ui.psm.jsf;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.util.ui.DynamicUiComponent;
 import org.cesecore.util.ui.DynamicUiProperty;
 
@@ -28,7 +29,7 @@ import jakarta.faces.component.html.HtmlInputSecret;
 public class JsfDynamicUiHtmlInputSecret extends HtmlInputSecret implements DynamicUiComponent, PropertyChangeListener {
 
     /** Class logger. */
-    private static final Logger log = Logger.getLogger(JsfDynamicUiHtmlInputSecret.class);
+    private static final Logger log = LogManager.getLogger(JsfDynamicUiHtmlInputSecret.class);
 
     /** DynamicUIProperty reference. */
     private DynamicUiProperty<?> dynamicUiProperty;

@@ -13,7 +13,8 @@
 
 package org.ejbca.core.ejb.ca.auth;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.UsernamePrincipal;
 import org.cesecore.authorization.AuthorizationDeniedException;
@@ -65,7 +66,7 @@ import static org.junit.Assert.fail;
  * @version $Id$
  */
 public class AuthenticationSessionSystemTest extends CaTestCase {
-    private static final Logger log = Logger.getLogger(AuthenticationSessionSystemTest.class);
+    private static final Logger log = LogManager.getLogger(AuthenticationSessionSystemTest.class);
     private static final AuthenticationToken internalAdmin = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal("AuthenticationSessionSystemTest"));
     private int caid = getTestCAId();
 

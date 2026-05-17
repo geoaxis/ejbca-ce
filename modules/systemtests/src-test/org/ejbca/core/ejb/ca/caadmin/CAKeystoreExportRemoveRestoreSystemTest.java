@@ -20,7 +20,8 @@ import static org.junit.Assert.fail;
 
 import java.util.Date;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.CaTestUtils;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.UsernamePrincipal;
@@ -54,7 +55,7 @@ import com.keyfactor.util.crypto.algorithm.AlgorithmConstants;
  */
 public class CAKeystoreExportRemoveRestoreSystemTest {
 
-    private static final Logger log = Logger.getLogger(CAKeystoreExportRemoveRestoreSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CAKeystoreExportRemoveRestoreSystemTest.class);
 
     private CryptoTokenManagementSessionRemote cryptoTokenManagementSession = EjbRemoteHelper.INSTANCE.getRemoteSession(CryptoTokenManagementSessionRemote.class);
     private CAAdminSessionRemote caAdminSession = EjbRemoteHelper.INSTANCE.getRemoteSession(CAAdminSessionRemote.class);

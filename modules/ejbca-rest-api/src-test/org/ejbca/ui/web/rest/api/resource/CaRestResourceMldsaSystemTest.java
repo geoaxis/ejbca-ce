@@ -16,7 +16,8 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Random;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.jce.X509KeyUsage;
 import org.cesecore.CaTestUtils;
 import org.cesecore.certificates.ca.X509CA;
@@ -36,7 +37,7 @@ import com.keyfactor.util.crypto.algorithm.AlgorithmConstants;
 
 public class CaRestResourceMldsaSystemTest extends RestResourceSystemTestBase {
 
-    private static final Logger log = Logger.getLogger(CaRestResourceMldsaSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CaRestResourceMldsaSystemTest.class);
     
     private static final String TEST_ISSUER_MLDSA44 = "CN=CaRestResourceSystemTestMLSDA44-" + new Random().nextInt();
     private static String CRL_FILENAME = "CaRestResourceSystemTestCrlFile-" + new Random().nextInt();

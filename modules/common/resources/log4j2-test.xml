@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Appenders>
+        <Console name="console" target="SYSTEM_OUT">
+            <ThresholdFilter level="TRACE" onMatch="ACCEPT" onMismatch="DENY"/>
+            <PatternLayout pattern="%d %-5p [%c] %m%n"/>
+        </Console>
+    </Appenders>
+    <Loggers>
+        <!-- Use full DEBUG for all EJBCA classes -->
+        <Logger name="org.ejbca" level="TRACE" additivity="false">
+            <AppenderRef ref="console"/>
+        </Logger>
+        <Logger name="org.cesecore" level="TRACE" additivity="false">
+            <AppenderRef ref="console"/>
+        </Logger>
+        <Root level="INFO">
+            <AppenderRef ref="console"/>
+        </Root>
+    </Loggers>
+</Configuration>

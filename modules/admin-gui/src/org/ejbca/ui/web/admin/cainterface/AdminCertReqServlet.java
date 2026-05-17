@@ -24,7 +24,8 @@ import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.cesecore.certificates.certificate.certextensions.CertificateExtensionException;
@@ -111,7 +112,7 @@ import com.keyfactor.util.certificate.DnComponents;
 public class AdminCertReqServlet extends BaseAdminServlet {
 
     private static final long serialVersionUID = 1L;
-    private final static Logger log = Logger.getLogger(AdminCertReqServlet.class);
+    private final static Logger log = LogManager.getLogger(AdminCertReqServlet.class);
 
     private final static byte[] BEGIN_CERT = "-----BEGIN CERTIFICATE-----".getBytes();
     private final static int BEGIN_CERT_LENGTH = BEGIN_CERT.length;

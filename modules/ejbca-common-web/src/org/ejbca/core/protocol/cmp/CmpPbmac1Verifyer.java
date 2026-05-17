@@ -17,7 +17,8 @@ import java.math.BigInteger;
 import java.security.NoSuchAlgorithmException;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.cmp.PKIHeader;
 import org.bouncycastle.asn1.cmp.PKIMessage;
@@ -38,7 +39,7 @@ import org.ejbca.core.model.InternalEjbcaResources;
  * 
  */
 public class CmpPbmac1Verifyer implements CmpMessageProtectionVerifyer {
-    private static final Logger log = Logger.getLogger(CmpPbmac1Verifyer.class);
+    private static final Logger log = LogManager.getLogger(CmpPbmac1Verifyer.class);
     /** Internal localization of logs and errors */
     private static final InternalEjbcaResources intres = InternalEjbcaResources.getInstance();
 

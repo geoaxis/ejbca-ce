@@ -16,7 +16,8 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.AuthenticationFailedException;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.ejbca.core.model.ra.raadmin.EndEntityProfileValidationException;
@@ -39,7 +40,7 @@ import jakarta.inject.Named;
 public class CaErrorBean extends BaseManagedBean implements Serializable {
 
     private static final long serialVersionUID = 1L;
-    private static final Logger log = Logger.getLogger(CaErrorBean.class);
+    private static final Logger log = LogManager.getLogger(CaErrorBean.class);
     
     private EjbcaWebBean ejbcaWebBean;
     

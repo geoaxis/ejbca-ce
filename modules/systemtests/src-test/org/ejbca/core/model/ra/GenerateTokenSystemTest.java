@@ -12,7 +12,8 @@
  *************************************************************************/
 package org.ejbca.core.model.ra;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1InputStream;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.ASN1OctetString;
@@ -117,7 +118,7 @@ import static org.junit.Assert.assertNotNull;
  */
 public class GenerateTokenSystemTest extends CaTestCase {
 
-    private static final Logger log = Logger.getLogger(GenerateTokenSystemTest.class);
+    private static final Logger log = LogManager.getLogger(GenerateTokenSystemTest.class);
 
     private static final AuthenticationToken internalAdmin = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal("GenerateTokenSystemTest"));
     private static final EndEntityManagementSessionRemote endEntityManagementSession = EjbRemoteHelper.INSTANCE

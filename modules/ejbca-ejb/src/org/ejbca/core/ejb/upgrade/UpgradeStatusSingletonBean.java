@@ -16,7 +16,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import org.apache.log4j.Level;
+import org.apache.logging.log4j.Level;
 
 import jakarta.ejb.ConcurrencyManagement;
 import jakarta.ejb.ConcurrencyManagementType;
@@ -43,7 +43,7 @@ public class UpgradeStatusSingletonBean implements UpgradeStatusSingletonLocal {
         @Override
         public boolean add(final UpgradeLogEvent loggingEvent) {
             // Hard code a filter so we only keep DEBUG and above here in the in-memory buffer
-            if (!loggingEvent.getLevel().isGreaterOrEqual(Level.DEBUG)) {
+            if (!loggingEvent.getLevel().isMoreSpecificThan(Level.DEBUG)) {
                 return false;
             }
             final boolean added = super.add(loggingEvent);

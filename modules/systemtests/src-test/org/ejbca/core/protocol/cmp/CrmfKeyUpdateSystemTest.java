@@ -49,7 +49,8 @@ import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
 import com.keyfactor.util.string.StringConfigurationCache;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1Encoding;
 import org.bouncycastle.asn1.ASN1InputStream;
 import org.bouncycastle.asn1.ASN1OutputStream;
@@ -143,7 +144,7 @@ import static org.junit.Assert.fail;
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class CrmfKeyUpdateSystemTest extends CmpTestCase {
 
-    private static final Logger log = Logger.getLogger(CrmfKeyUpdateSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CrmfKeyUpdateSystemTest.class);
 
     private static final String RENEWAL_USERNAME = "certRenewalUser";
     private static final X500Name RENEWAL_USER_DN = new X500Name("CN="+RENEWAL_USERNAME+",O=PrimeKey Solutions AB,C=SE");

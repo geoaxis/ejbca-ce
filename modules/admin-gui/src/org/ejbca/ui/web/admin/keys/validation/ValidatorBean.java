@@ -27,7 +27,8 @@ import java.util.Set;
 
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.cesecore.authorization.control.StandardRules;
 import org.cesecore.certificates.certificate.CertificateConstants;
@@ -90,7 +91,7 @@ public class ValidatorBean extends BaseManagedBean implements Serializable {
     private static final long serialVersionUID = -2889613238729145716L;
 
     /** Class logger. */
-    private static final Logger log = Logger.getLogger(ValidatorBean.class);
+    private static final Logger log = LogManager.getLogger(ValidatorBean.class);
 
     @EJB
     private GlobalConfigurationSessionLocal configurationSession;

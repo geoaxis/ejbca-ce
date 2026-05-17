@@ -24,7 +24,8 @@ import jakarta.ejb.TransactionAttributeType;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.cmp.PKIBody;
 import org.bouncycastle.asn1.cmp.PKIHeader;
 import org.bouncycastle.asn1.cmp.PKIMessage;
@@ -73,7 +74,7 @@ import org.ejbca.core.protocol.NoSuchAliasException;
 @Stateless
 public class CmpMessageDispatcherSessionBean implements CmpMessageDispatcherSessionLocal, CmpMessageDispatcherSessionRemote {
 
-    private static final Logger log = Logger.getLogger(CmpMessageDispatcherSessionBean.class);
+    private static final Logger log = LogManager.getLogger(CmpMessageDispatcherSessionBean.class);
     /** Internal localization of logs and errors */
     private static final InternalEjbcaResources intres = InternalEjbcaResources.getInstance();
 

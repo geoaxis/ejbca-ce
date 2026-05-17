@@ -37,7 +37,8 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.UsernamePrincipal;
 import org.cesecore.authorization.AuthorizationDeniedException;
@@ -75,7 +76,7 @@ import com.keyfactor.util.keys.KeyTools;
  * Testing of CertStoreServlet
  */
 public class CertStoreServletSystemTest extends CaTestCase {
-    private static final Logger log = Logger.getLogger(CertStoreServletSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CertStoreServletSystemTest.class);
     
     private static final InternalCertificateStoreSessionRemote internalCertificateStoreSession = EjbRemoteHelper.INSTANCE.getRemoteSession(
             InternalCertificateStoreSessionRemote.class, EjbRemoteHelper.MODULE_TEST);

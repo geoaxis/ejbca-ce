@@ -19,7 +19,8 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.lang.ArrayUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.cert.ocsp.CertificateID;
 import org.bouncycastle.util.encoders.Hex;
 
@@ -31,7 +32,7 @@ import org.bouncycastle.util.encoders.Hex;
 public enum OcspDataConfigCache {
     INSTANCE;
 
-    private final static Logger log = Logger.getLogger(OcspDataConfigCache.class);
+    private final static Logger log = LogManager.getLogger(OcspDataConfigCache.class);
 
     private Map<Integer, OcspDataConfigCacheEntry> cache = new HashMap<>();
     private Map<Integer, OcspDataConfigCacheEntry> staging = new HashMap<>();

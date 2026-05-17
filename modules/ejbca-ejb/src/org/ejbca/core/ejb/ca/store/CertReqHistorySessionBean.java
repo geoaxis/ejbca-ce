@@ -19,7 +19,8 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.certificate.CertificateDataSessionLocal;
 import org.cesecore.certificates.certificate.CertificateInfo;
 import org.cesecore.certificates.endentity.EndEntityInformation;
@@ -49,7 +50,7 @@ import jakarta.persistence.TypedQuery;
 @TransactionAttribute(TransactionAttributeType.SUPPORTS)
 public class CertReqHistorySessionBean implements CertReqHistorySessionRemote, CertReqHistorySessionLocal {
 
-    private final static Logger log = Logger.getLogger(CertReqHistorySessionBean.class);
+    private final static Logger log = LogManager.getLogger(CertReqHistorySessionBean.class);
     /** Internal localization of logs and errors */
     private static final InternalEjbcaResources intres = InternalEjbcaResources.getInstance();
     

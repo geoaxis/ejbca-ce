@@ -25,7 +25,8 @@ import jakarta.ejb.EJBException;
 import jakarta.faces.application.Application;
 import jakarta.faces.context.FacesContext;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.PublicAccessAuthenticationToken;
 import org.cesecore.authentication.tokens.UsernamePrincipal;
@@ -54,7 +55,7 @@ import com.keyfactor.util.certificate.DnComponents;
 public class ApprovalDataVOView implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	private static final Logger log = Logger.getLogger(ApprovalDataVOView.class);
+	private static final Logger log = LogManager.getLogger(ApprovalDataVOView.class);
 	private final EjbLocalHelper ejbLocalHelper = new EjbLocalHelper();
     private ApprovalDataVO data;
 

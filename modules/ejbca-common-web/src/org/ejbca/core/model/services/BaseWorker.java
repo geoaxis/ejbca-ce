@@ -18,7 +18,8 @@ import java.util.List;
 import java.util.Properties;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.certificates.ca.CAConstants;
 import org.cesecore.certificates.ca.CaSessionLocal;
@@ -31,7 +32,7 @@ import org.ejbca.core.model.services.intervals.DummyInterval;
  */
 public abstract class BaseWorker implements IWorker {
     
-	private static final Logger log = Logger.getLogger(BaseWorker.class);
+	private static final Logger log = LogManager.getLogger(BaseWorker.class);
 
     protected Properties properties = null;
     protected String serviceName = null;

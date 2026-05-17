@@ -16,7 +16,8 @@ import static java.util.stream.Collectors.toList;
 import static org.cesecore.authorization.control.StandardRules.SYSTEMCONFIGURATION_VIEW;
 
 import org.apache.commons.lang.time.FastDateFormat;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.cesecore.authorization.AuthorizationSessionLocal;
@@ -53,7 +54,7 @@ import java.util.TimeZone;
 @TransactionAttribute(TransactionAttributeType.SUPPORTS)
 public class CertificateDataSessionBean extends BaseCertificateDataSessionBean implements CertificateDataSessionLocal, CertificateDataSessionRemote {
 
-    private static final Logger log = Logger.getLogger(CertificateDataSessionBean.class);
+    private static final Logger log = LogManager.getLogger(CertificateDataSessionBean.class);
 
     /** A SELECT query that fetches certificate metadata, but not the actual certificates themselves */
     private static final String SELECT_QUERY_FOR_CERTIFICATEINFO_SUBSET = "SELECT a.fingerprint as fingerprint, a.issuerDN as issuerDN, a.subjectDN as subjectDN, a.cAFingerprint as cAFingerprint, a.status as status, a.type as type, a.serialNumber as serialNumber, "

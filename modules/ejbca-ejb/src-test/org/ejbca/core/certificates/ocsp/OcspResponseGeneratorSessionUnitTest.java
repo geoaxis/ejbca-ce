@@ -39,7 +39,8 @@ import java.util.Random;
 import jakarta.ejb.Timer;
 import jakarta.ejb.TimerService;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.DEROctetString;
 import org.bouncycastle.asn1.nist.NISTObjectIdentifiers;
@@ -271,7 +272,7 @@ public class OcspResponseGeneratorSessionUnitTest {
     private static final int CRYPTOTOKEN_ID = 1111;
     private static final String OCSP_SIGN_KEY_ALIAS = "ocspSignKey";
 
-    private static final Logger log = Logger.getLogger(OcspResponseGeneratorSessionUnitTest.class);
+    private static final Logger log = LogManager.getLogger(OcspResponseGeneratorSessionUnitTest.class);
 
     private TestOcspResponseGeneratorSessionBean ocspResponseGeneratorSession = new TestOcspResponseGeneratorSessionBean();
     private TransactionLogger transactionLogger = EasyMock.createNiceMock(TransactionLogger.class);

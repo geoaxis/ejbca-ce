@@ -22,7 +22,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.Response.Status;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.ejbca.core.ejb.services.ServiceDataSessionLocal;
 import org.ejbca.core.ejb.services.ServiceSessionLocal;
@@ -44,7 +45,7 @@ public class SystemRestResource extends BaseRestResource {
     @EJB
     private ServiceDataSessionLocal serviceDataSession;
     
-    private static final Logger log = Logger.getLogger(SystemRestResource.class);
+    private static final Logger log = LogManager.getLogger(SystemRestResource.class);
 
     public Response runServiceWorker(
             final HttpServletRequest requestContext,

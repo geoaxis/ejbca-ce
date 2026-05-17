@@ -30,7 +30,8 @@ import jakarta.servlet.http.Part;
 
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.cesecore.authorization.control.StandardRules;
 import org.ejbca.core.ejb.ca.caadmin.CAAdminSessionLocal;
@@ -49,7 +50,7 @@ import org.ejbca.ui.web.admin.BaseManagedBean;
 public class ImportCaMBean extends BaseManagedBean implements Serializable {
 
     private static final long serialVersionUID = 1L;
-    private static final Logger log = Logger.getLogger(ImportCaMBean.class);
+    private static final Logger log = LogManager.getLogger(ImportCaMBean.class);
 
     @EJB
     private CAAdminSessionLocal caAdminSession;

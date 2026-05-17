@@ -56,7 +56,8 @@ import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
 
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang.ArrayUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.ASN1EncodableVector;
 import org.bouncycastle.asn1.ASN1GeneralizedTime;
@@ -186,7 +187,7 @@ public class ProtocolOcspHttpSystemTest extends ProtocolOcspTestBase {
 
     public static final String DEFAULT_SUPERADMIN_CN = "SuperAdmin";
 
-    private static final Logger log = Logger.getLogger(ProtocolOcspHttpSystemTest.class);
+    private static final Logger log = LogManager.getLogger(ProtocolOcspHttpSystemTest.class);
 
     private static final InternalEjbcaResources intres = InternalEjbcaResources.getInstance();
 

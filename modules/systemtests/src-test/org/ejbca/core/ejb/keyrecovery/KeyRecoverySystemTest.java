@@ -31,7 +31,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.Random;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.cesecore.CaTestUtils;
 import org.cesecore.audit.AuditLogEntry;
@@ -118,7 +119,7 @@ import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
  * Tests the key recovery modules.
  */
 public class KeyRecoverySystemTest extends CaTestCase {
-    private static final Logger log = Logger.getLogger(KeyRecoverySystemTest.class);
+    private static final Logger log = LogManager.getLogger(KeyRecoverySystemTest.class);
     private static final AuthenticationToken internalAdmin = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal("KeyRecoverySystemTest"));
     private static final String user = genRandomUserName();
 

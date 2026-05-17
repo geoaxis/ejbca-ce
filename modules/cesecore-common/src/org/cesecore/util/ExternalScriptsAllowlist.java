@@ -21,7 +21,8 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import com.keyfactor.util.StringTools;
 
@@ -31,7 +32,7 @@ import com.keyfactor.util.StringTools;
 public class ExternalScriptsAllowlist {
     
     /** Class logger. */
-    private static final Logger log = Logger.getLogger(ExternalScriptsAllowlist.class);
+    private static final Logger log = LogManager.getLogger(ExternalScriptsAllowlist.class);
 
     private final List<File> scripts;
     private final boolean isEnabled;

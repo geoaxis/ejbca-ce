@@ -32,7 +32,8 @@ import java.util.Set;
 
 import javax.crypto.spec.SecretKeySpec;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.DERNull;
 import org.bouncycastle.asn1.DEROctetString;
@@ -81,7 +82,7 @@ public class CryptoTools {
     
     public static final String BCRYPT_PREFIX = "$2a$";
     
-    private static final Logger log = Logger.getLogger(CryptoTools.class);
+    private static final Logger log = LogManager.getLogger(CryptoTools.class);
 
     /**
      * Creates the hashed password using the bcrypt algorithm, http://www.mindrot.org/projects/jBCrypt/

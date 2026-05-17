@@ -40,7 +40,8 @@ import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
 import org.apache.commons.lang3.BooleanUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ocsp.OCSPObjectIdentifiers;
 import org.bouncycastle.asn1.x509.Extension;
 import org.bouncycastle.asn1.x509.KeyPurposeId;
@@ -65,7 +66,7 @@ import org.cesecore.util.ValidityDate;
  * So LinkedHashMap/LinkedHashSet must be used instead of HashMap/HashSet.
  */
 public class CertificateProfile extends UpgradeableDataHashMap implements Serializable, Cloneable {
-    private static final Logger log = Logger.getLogger(CertificateProfile.class);
+    private static final Logger log = LogManager.getLogger(CertificateProfile.class);
     /** Internal localization of logs and errors */
     private static final InternalResources intres = InternalResources.getInstance();
 

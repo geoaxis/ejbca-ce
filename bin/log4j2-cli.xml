@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Appenders>
+        <!-- No timestamp in CLI output: the output may be consumed by scripts. -->
+        <Console name="A1" target="SYSTEM_OUT">
+            <PatternLayout pattern="%m%n"/>
+        </Console>
+    </Appenders>
+    <Loggers>
+        <Logger name="org.apache.commons.beanutils" level="ERROR"/>
+        <Logger name="org.jboss" level="WARN"/>
+        <Logger name="org.wildfly" level="WARN"/>
+        <Logger name="org.xnio" level="WARN"/>
+        <Logger name="com.keyfactor" level="INFO"/>
+        <Logger name="org.cesecore" level="INFO"/>
+        <!-- Suppress "Allow external re-configuration: ..." message -->
+        <Logger name="org.cesecore.config.ConfigurationHolder" level="WARN"/>
+        <Logger name="org.ejbca.config.EjbcaConfigurationHolder" level="WARN"/>
+        <Logger name="org.ejbca" level="INFO"/>
+        <Root level="INFO">
+            <AppenderRef ref="A1"/>
+        </Root>
+    </Loggers>
+</Configuration>

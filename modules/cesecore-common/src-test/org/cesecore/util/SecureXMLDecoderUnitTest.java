@@ -12,7 +12,8 @@
  *************************************************************************/
 package org.cesecore.util;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.certificateprofile.CertificatePolicy;
 import org.cesecore.certificates.certificateprofile.PKIDisclosureStatement;
 import org.junit.Test;
@@ -54,7 +55,7 @@ import static org.junit.Assert.fail;
  */
 public class SecureXMLDecoderUnitTest {
 
-    private static final Logger log = Logger.getLogger(SecureXMLDecoderUnitTest.class);
+    private static final Logger log = LogManager.getLogger(SecureXMLDecoderUnitTest.class);
     
     @Test
     public void testElementaryTypes() throws IOException {

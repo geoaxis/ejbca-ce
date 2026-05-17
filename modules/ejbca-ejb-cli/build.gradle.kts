@@ -20,6 +20,7 @@ dependencies {
     compileOnly(libs.bundles.cryptotokens)
     compileOnly(libs.jakartaee.api)
     compileOnly(libs.keyfactor.commons.cli)
+    compileOnly(libs.log4j.api)
     compileOnly(libs.log4j.v12.api)
     compileOnly(libs.nimbus.jose.jwt)
     compileOnly(libs.x509.common.util)

@@ -37,7 +37,8 @@ import jakarta.ws.rs.core.Response.Status;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.math.IntRange;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.cesecore.certificates.ca.CADoesntExistsException;
@@ -77,7 +78,7 @@ import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
 @TransactionAttribute(TransactionAttributeType.SUPPORTS)
 public class CaRestResource extends BaseRestResource {
 
-    private static final Logger log = Logger.getLogger(CaRestResource.class);
+    private static final Logger log = LogManager.getLogger(CaRestResource.class);
     
     @EJB
     private RaMasterApiProxyBeanLocal raMasterApiProxy;

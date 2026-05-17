@@ -19,7 +19,8 @@ import java.security.KeyPair;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -36,7 +37,7 @@ import com.keyfactor.util.keys.KeyTools;
 public class EccKeyValidatorUnitTest {
 
     /** Class logger. */
-    private static final Logger log = Logger.getLogger(EccKeyValidatorUnitTest.class);
+    private static final Logger log = LogManager.getLogger(EccKeyValidatorUnitTest.class);
 
     @Before
     public void setUp() throws Exception {

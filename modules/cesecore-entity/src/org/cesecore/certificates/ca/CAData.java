@@ -28,7 +28,8 @@ import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.dbprotection.DatabaseProtectionException;
 import org.cesecore.dbprotection.ProtectedData;
 import org.cesecore.dbprotection.ProtectionStringBuilder;
@@ -48,7 +49,7 @@ import com.keyfactor.util.CertTools;
 public class CAData extends ProtectedData implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	private static final Logger log = Logger.getLogger(CAData.class);
+	private static final Logger log = LogManager.getLogger(CAData.class);
 
 	private Integer cAId;
 	private String name;

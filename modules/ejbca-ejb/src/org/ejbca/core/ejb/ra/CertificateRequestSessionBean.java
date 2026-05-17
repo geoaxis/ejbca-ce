@@ -44,7 +44,8 @@ import com.keyfactor.util.EJBTools;
 import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.operator.OperatorCreationException;
 import org.bouncycastle.util.Properties;
 import org.cesecore.authentication.tokens.AuthenticationToken;
@@ -111,7 +112,7 @@ import org.ejbca.cvc.exception.ParseException;
 @TransactionAttribute(TransactionAttributeType.REQUIRED)
 public class CertificateRequestSessionBean implements CertificateRequestSessionRemote, CertificateRequestSessionLocal {
 
-    private static final Logger log = Logger.getLogger(CertificateRequestSessionBean.class);
+    private static final Logger log = LogManager.getLogger(CertificateRequestSessionBean.class);
 
     /** Internal localization of logs and errors */
     private static final InternalEjbcaResources intres = InternalEjbcaResources.getInstance();

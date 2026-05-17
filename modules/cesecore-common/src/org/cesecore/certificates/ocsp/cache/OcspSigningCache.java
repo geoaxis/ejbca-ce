@@ -25,7 +25,8 @@ import com.keyfactor.util.CertTools;
 
 import org.apache.commons.lang.ArrayUtils;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.cert.ocsp.CertificateID;
 import org.bouncycastle.util.encoders.Hex;
 import org.cesecore.util.LogRedactionUtils;
@@ -40,7 +41,7 @@ public enum OcspSigningCache {
     private Map<Integer, OcspSigningCacheEntry> staging = new HashMap<>();
     private OcspSigningCacheEntry defaultResponderCacheEntry = null;
     private final ReentrantLock lock = new ReentrantLock(false);
-    private final static Logger log = Logger.getLogger(OcspSigningCache.class);
+    private final static Logger log = LogManager.getLogger(OcspSigningCache.class);
     /** Flag to detect and log non-existence of a default responder once. */
     private boolean logDefaultHasRunOnce = false;
 

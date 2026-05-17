@@ -15,7 +15,8 @@
 package org.ejbca.core.protocol.config;
 
 import org.apache.http.HttpResponse;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.SystemTestsConfiguration;
 import org.cesecore.WebTestUtils;
 import org.cesecore.authentication.tokens.AuthenticationToken;
@@ -49,7 +50,7 @@ import static org.junit.Assert.assertNotNull;
  */
 public class ProtocolConfigSystemTest {
 
-    private static final Logger log = Logger.getLogger(ProtocolConfigSystemTest.class);
+    private static final Logger log = LogManager.getLogger(ProtocolConfigSystemTest.class);
     private static final String EXPECTED_403_REASON = "Forbidden";
     private static final String EXPECTED_WS_MESSAGE = "Web Services not enabled";
     

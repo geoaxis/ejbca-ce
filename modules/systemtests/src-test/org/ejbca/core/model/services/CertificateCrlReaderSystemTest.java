@@ -26,7 +26,8 @@ import java.util.List;
 import java.util.Properties;
 
 import org.apache.commons.io.FileUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.cert.X509CRLHolder;
 import org.bouncycastle.jce.X509KeyUsage;
 import org.cesecore.CaTestUtils;
@@ -88,7 +89,7 @@ import com.keyfactor.util.keys.token.CryptoToken;
  */
 public class CertificateCrlReaderSystemTest {
 
-    private static final Logger log = Logger.getLogger(CertificateCrlReaderSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CertificateCrlReaderSystemTest.class);
 
     private static final AuthenticationToken ADMIN_AUTHENTICATION_TOKEN = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal("UserPasswordExpireSystemTest"));
     private static final String ISSUER_DN = "CN=certificateCrlReaderSystemTest";

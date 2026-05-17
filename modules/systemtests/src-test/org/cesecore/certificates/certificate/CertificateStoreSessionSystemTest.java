@@ -37,7 +37,8 @@ import java.util.List;
 
 import jakarta.ejb.EJBTransactionRolledbackException;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.x509.Extension;
 import org.bouncycastle.asn1.x509.ExtensionsGenerator;
 import org.bouncycastle.asn1.x509.GeneralNames;
@@ -86,7 +87,7 @@ import com.keyfactor.util.keys.KeyTools;
  */
 public class CertificateStoreSessionSystemTest extends RoleUsingTestCase {
 
-    private static final Logger log = Logger.getLogger(CertificateStoreSessionSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CertificateStoreSessionSystemTest.class);
     private static KeyPair keys;
 
     private static final String USERNAME = "CertificateStoreSessionSystemTest";

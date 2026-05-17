@@ -20,7 +20,8 @@ import java.io.ByteArrayOutputStream;
 import java.security.cert.X509Certificate;
 import java.util.Collection;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1Encoding;
 import org.bouncycastle.asn1.ASN1OutputStream;
 import org.bouncycastle.asn1.cmp.PKIMessage;
@@ -55,7 +56,7 @@ import com.keyfactor.util.string.StringConfigurationCache;
 @RunWith(Parameterized.class)
 public class CmpConfirmMessageSystemTest extends CmpTestCase {
 
-    private static final Logger log = Logger.getLogger(CmpConfirmMessageSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CmpConfirmMessageSystemTest.class);
 
     private static final String user = "TestUser";
     private static final X500Name userDN = new X500Name("CN=" + user + ", O=PrimeKey Solutions AB, C=SE");

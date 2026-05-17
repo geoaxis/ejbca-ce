@@ -18,7 +18,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Helper class for handling user friendly format of time intervals.
@@ -75,7 +76,7 @@ public class SimpleTime {
 	    ITS_SECONDS_FACTOR.put(TYPE_HOURS, SECONDS_PER_HOUR_IEEE);
 	}
 	
-    private static final Logger log = Logger.getLogger(SimpleTime.class);
+    private static final Logger log = LogManager.getLogger(SimpleTime.class);
     
     private static final TimeUnitFormat ITS_FORMAT_INSTANCE = new TimeUnitFormat(
             Arrays.asList(TYPE_YEARS, TYPE_SIXTY_HOURS, TYPE_HOURS), ITS_SECONDS_FACTOR);

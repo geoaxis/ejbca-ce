@@ -24,7 +24,8 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.certificate.ssh.SshEndEntityProfileFields;
 import org.cesecore.certificates.util.dn.DNFieldsUtil;
 import org.cesecore.util.Base64GetHashMap;
@@ -41,7 +42,7 @@ import com.keyfactor.util.StringTools;
  */
 public class EndEntityInformation implements Serializable {
 
-    private static final Logger log = Logger.getLogger(EndEntityInformation.class);
+    private static final Logger log = LogManager.getLogger(EndEntityInformation.class);
 
     public static final String VALID_USERNAME_REGEX = "[^\\u0041-\\u005a\\u0061-\\u007a\\u00a1-\\ud7ff\\ue000-\\uffff_ 0-9@\\&\\+\\.\\*\\,\\-:\\/\\'\\=\\(\\)\\|.]";
 

@@ -30,7 +30,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.SystemTestsConfiguration;
 import org.cesecore.audit.AuditLogEntry;
 import org.cesecore.audit.enums.EventTypes;
@@ -64,7 +65,7 @@ import com.keyfactor.util.certificate.DnComponents;
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class EnableGlobalPiiDataRedactionSystemTest {
     
-    private static final Logger log = Logger.getLogger(EnableGlobalPiiDataRedactionSystemTest.class);
+    private static final Logger log = LogManager.getLogger(EnableGlobalPiiDataRedactionSystemTest.class);
         
     protected static final GlobalConfigurationSessionRemote globalConfigurationSession = EjbRemoteHelper.INSTANCE.getRemoteSession(GlobalConfigurationSessionRemote.class);   
     private static final AuthenticationToken admin = new TestAlwaysAllowLocalAuthenticationToken("EnableGlobalPiiDataRedactionSystemTest");

@@ -39,7 +39,8 @@ import java.util.Set;
 
 import jakarta.ejb.EJBException;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1InputStream;
 import org.bouncycastle.asn1.ASN1OctetString;
 import org.bouncycastle.asn1.x509.AuthorityKeyIdentifier;
@@ -106,7 +107,7 @@ import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
  */
 public class CrlCreateSessionSystemTest {
 
-    private static final Logger log = Logger.getLogger(CrlCreateSessionSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CrlCreateSessionSystemTest.class);
 
     private final CaSessionRemote caSession = EjbRemoteHelper.INSTANCE.getRemoteSession(CaSessionRemote.class);
     private final CaTestSessionRemote caTestSessionRemote = EjbRemoteHelper.INSTANCE.getRemoteSession(CaTestSessionRemote.class, EjbRemoteHelper.MODULE_TEST);

@@ -24,7 +24,8 @@ import java.security.cert.X509Certificate;
 import java.util.Collection;
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1Encoding;
 import org.bouncycastle.asn1.ASN1OutputStream;
 import org.bouncycastle.asn1.cmp.PKIMessage;
@@ -62,7 +63,7 @@ import com.keyfactor.util.keys.KeyTools;
 @RunWith(Parameterized.class)
 public class CmpResponseMessageSystemTest extends CmpTestCase {
 
-    private static final Logger log = Logger.getLogger(CmpResponseMessageSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CmpResponseMessageSystemTest.class);
 
     @Parameters(name = "{0}")
     public static Collection<CryptoTokenRunner> runners() {

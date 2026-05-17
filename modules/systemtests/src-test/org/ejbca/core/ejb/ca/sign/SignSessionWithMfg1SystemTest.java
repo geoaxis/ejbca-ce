@@ -23,7 +23,8 @@ import java.security.cert.Certificate;
 import java.security.cert.X509Certificate;
 import java.security.interfaces.RSAPublicKey;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1Encoding;
 import org.bouncycastle.asn1.ASN1OutputStream;
 import org.bouncycastle.asn1.DERSet;
@@ -60,7 +61,7 @@ import com.keyfactor.util.keys.KeyTools;
  */
 public class SignSessionWithMfg1SystemTest extends SignSessionCommon {
 
-    private static final Logger log = Logger.getLogger(SignSessionWithMfg1SystemTest.class);
+    private static final Logger log = LogManager.getLogger(SignSessionWithMfg1SystemTest.class);
 
     private static final AuthenticationToken internalAdmin = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal("Mfg1SignSessionTest"));
 

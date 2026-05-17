@@ -20,7 +20,8 @@ import java.io.InputStream;
 import java.io.Serializable;
 import java.util.Properties;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Class managing internal localization of texts such as notification messages
@@ -33,7 +34,7 @@ import org.apache.log4j.Logger;
  */
 public class InternalResources implements Serializable {
 
-    private static final Logger log = Logger.getLogger(InternalResources.class);
+    private static final Logger log = LogManager.getLogger(InternalResources.class);
 
     /**
      * Determines if a de-serialized file is compatible with this class.

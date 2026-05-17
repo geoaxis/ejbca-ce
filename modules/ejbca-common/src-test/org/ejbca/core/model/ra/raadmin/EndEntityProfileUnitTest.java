@@ -17,7 +17,8 @@ import java.util.Map;
 
 import com.keyfactor.util.certificate.DnComponents;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.certificateprofile.CertificateProfile;
 import org.cesecore.certificates.certificateprofile.CertificateProfileConstants;
 import org.cesecore.certificates.crl.RevokedCertInfo;
@@ -38,7 +39,7 @@ import static org.junit.Assert.fail;
  */
 public class EndEntityProfileUnitTest {
 
-    private static final Logger log = Logger.getLogger(EndEntityProfileUnitTest.class);
+    private static final Logger log = LogManager.getLogger(EndEntityProfileUnitTest.class);
 
     /** Dummy certificate profile */
     private static final CertificateProfile certProfile = new CertificateProfile(CertificateProfileConstants.CERTPROFILE_FIXED_ENDUSER);

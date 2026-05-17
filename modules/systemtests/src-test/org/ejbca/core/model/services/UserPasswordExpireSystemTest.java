@@ -15,7 +15,8 @@ package org.ejbca.core.model.services;
 
 import java.util.Properties;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.UsernamePrincipal;
 import org.cesecore.certificates.certificateprofile.CertificateProfileConstants;
@@ -45,7 +46,7 @@ import static org.junit.Assert.assertNotNull;
  */
 public class UserPasswordExpireSystemTest extends CaTestCase {
 
-    private static final Logger log = Logger.getLogger(UserPasswordExpireSystemTest.class);
+    private static final Logger log = LogManager.getLogger(UserPasswordExpireSystemTest.class);
     private static final AuthenticationToken admin = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal("UserPasswordExpireSystemTest"));
     private int caid = getTestCAId();
 

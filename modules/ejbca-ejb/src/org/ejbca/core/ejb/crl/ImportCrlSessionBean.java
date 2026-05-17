@@ -31,7 +31,8 @@ import jakarta.ejb.Stateless;
 import jakarta.ejb.TransactionAttribute;
 import jakarta.ejb.TransactionAttributeType;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1GeneralizedTime;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authorization.AuthorizationDeniedException;
@@ -57,7 +58,7 @@ import com.keyfactor.util.certificate.DnComponents;
 @TransactionAttribute(TransactionAttributeType.SUPPORTS)
 public class ImportCrlSessionBean implements ImportCrlSessionLocal, ImportCrlSessionRemote {
 
-    private static final Logger log = Logger.getLogger(ImportCrlSessionBean.class);
+    private static final Logger log = LogManager.getLogger(ImportCrlSessionBean.class);
 
     @EJB
     private CertificateStoreSessionLocal certStoreSession;

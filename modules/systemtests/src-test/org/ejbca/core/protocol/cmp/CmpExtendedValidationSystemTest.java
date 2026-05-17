@@ -38,7 +38,8 @@ import com.keyfactor.util.crypto.algorithm.SignatureParameter;
 import com.keyfactor.util.keys.KeyTools;
 import com.keyfactor.util.string.StringConfigurationCache;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.cmp.PKIBody;
 import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 import org.bouncycastle.asn1.cmp.PKIMessage;
@@ -91,7 +92,7 @@ import static org.junit.Assert.assertTrue;
  */
 public class CmpExtendedValidationSystemTest extends CmpTestCase {
 
-    private static final Logger log = Logger.getLogger(CmpExtendedValidationSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CmpExtendedValidationSystemTest.class);
 
     private static final String ISSUER_CA_NAME = "CmpExternalValidationTestCA";
     private static final String ISSUER_CA_1_NAME = "CmpExternalValidationTestCA1";

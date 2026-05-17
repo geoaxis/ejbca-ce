@@ -22,7 +22,8 @@ import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.EntityTransaction;
 import jakarta.persistence.Persistence;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.util.Arrays;
 import org.cesecore.authorization.rules.AccessRuleData;
 import org.cesecore.authorization.rules.AccessRuleState;
@@ -77,7 +78,7 @@ import static org.junit.Assert.assertTrue;
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class DatabaseSchemaSystemTest {
 
-    private static final Logger LOG = Logger.getLogger(DatabaseSchemaSystemTest.class);
+    private static final Logger LOG = LogManager.getLogger(DatabaseSchemaSystemTest.class);
 
     private static String VARCHAR_80B;
     private static String VARCHAR_250B;

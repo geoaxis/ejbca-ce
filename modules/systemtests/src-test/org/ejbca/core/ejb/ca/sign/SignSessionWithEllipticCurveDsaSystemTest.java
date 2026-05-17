@@ -28,7 +28,8 @@ import com.keyfactor.util.certificate.SimpleCertGenerator;
 import com.keyfactor.util.crypto.algorithm.AlgorithmConstants;
 import com.keyfactor.util.keys.KeyTools;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1Encoding;
 import org.bouncycastle.asn1.ASN1Integer;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
@@ -79,7 +80,7 @@ import static org.junit.Assert.fail;
  */
 public class SignSessionWithEllipticCurveDsaSystemTest extends SignSessionCommon {
 
-    private static final Logger log = Logger.getLogger(SignSessionWithEllipticCurveDsaSystemTest.class);
+    private static final Logger log = LogManager.getLogger(SignSessionWithEllipticCurveDsaSystemTest.class);
 
     private static final AuthenticationToken internalAdmin = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal(
             "EllipticCurveDsaSignSessionTest"));

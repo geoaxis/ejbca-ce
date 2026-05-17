@@ -18,7 +18,8 @@ import java.net.URLDecoder;
 import java.security.cert.X509Certificate;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.cert.ocsp.OCSPResp;
 import org.bouncycastle.cert.ocsp.OCSPRespBuilder;
 import org.cesecore.certificates.ocsp.cache.OcspConfigurationCache;
@@ -60,7 +61,7 @@ import jakarta.servlet.http.HttpServletResponse;
 public class OCSPServlet extends HttpServlet {
 
     private static final long serialVersionUID = 8081630219584820112L;
-    private static final Logger log = Logger.getLogger(OCSPServlet.class);
+    private static final Logger log = LogManager.getLogger(OCSPServlet.class);
     private static final InternalEjbcaResources intres = InternalEjbcaResources.getInstance();
     
     private final String sessionID = GUIDGenerator.generateGUID(this);

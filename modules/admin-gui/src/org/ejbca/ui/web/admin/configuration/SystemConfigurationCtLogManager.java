@@ -24,7 +24,8 @@ import jakarta.servlet.http.Part;
 
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.certificatetransparency.CTLogInfo;
 import org.cesecore.certificates.certificatetransparency.CtLogManager;
 
@@ -39,7 +40,7 @@ import com.keyfactor.util.keys.KeyTools;
 public class SystemConfigurationCtLogManager extends CtLogManager {
     private static final String EDIT_CT_LOG = "editCTLog";
     private static final String CT_LOG_SAVED = "saved";
-    private static final Logger log = Logger.getLogger(SystemConfigurationCtLogManager.class);
+    private static final Logger log = LogManager.getLogger(SystemConfigurationCtLogManager.class);
     private final SystemConfigurationHelper systemConfigurationHelper;
     private final CtLogEditor ctLogEditor;
 

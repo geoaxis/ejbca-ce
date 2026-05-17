@@ -44,7 +44,8 @@ import com.keyfactor.util.keys.token.pkcs11.Pkcs11SlotLabelType;
 import org.apache.commons.lang.math.NumberUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.accounts.AccountBindingException;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authorization.AuthorizationDeniedException;
@@ -867,7 +868,7 @@ public class CryptoTokenMBean extends BaseManagedBean implements Serializable {
     }
 
     private static final long serialVersionUID = 1L;
-    private static final Logger log = Logger.getLogger(CryptoTokenMBean.class);
+    private static final Logger log = LogManager.getLogger(CryptoTokenMBean.class);
 
     private ListDataModel<CryptoTokenGuiInfo> cryptoTokenGuiList = null;
     private List<KeyPairGuiInfo> keyPairGuiInfos = new ArrayList<>();

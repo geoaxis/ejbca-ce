@@ -21,7 +21,8 @@ import java.util.Date;
 
 import java.util.regex.Pattern;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.ejbca.cvc.AlgorithmUtil;
 import org.ejbca.cvc.AuthorizationRole;
 import org.ejbca.cvc.CVCAuthorizationTemplate;
@@ -44,7 +45,7 @@ import com.keyfactor.util.certificate.DnComponents;
  */
 public class CvCertificateUtility implements CertificateImplementation {
 
-    private static final Logger log = Logger.getLogger(CvCertificateUtility.class);
+    private static final Logger log = LogManager.getLogger(CvCertificateUtility.class);
 
     private static final Pattern ESCAPE_FIELD_REGEX = Pattern.compile("(?<!\\\\)([=+])");
 

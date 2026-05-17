@@ -22,7 +22,8 @@ import java.security.cert.Certificate;
 import java.util.List;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AlwaysAllowLocalAuthenticationToken;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.UsernamePrincipal;
@@ -54,7 +55,7 @@ import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
  */
 public class BaseCmpMessageHandler {
 
-	private static Logger LOG = Logger.getLogger(BaseCmpMessageHandler.class);
+	private static Logger LOG = LogManager.getLogger(BaseCmpMessageHandler.class);
     /** Internal localization of logs and errors */
     private static final InternalResources INTRES = InternalResources.getInstance();
 

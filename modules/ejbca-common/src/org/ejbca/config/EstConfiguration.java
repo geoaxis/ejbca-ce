@@ -14,7 +14,8 @@
 package org.ejbca.config;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.cmc.CMCObjectIdentifiers;
 import org.cesecore.certificates.certificateprofile.CertificateProfileConstants;
@@ -42,7 +43,7 @@ import java.util.Set;
 public class EstConfiguration extends ConfigurationBase implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    private static final Logger log = Logger.getLogger(EstConfiguration.class);
+    private static final Logger log = LogManager.getLogger(EstConfiguration.class);
 
     // Possible operation modes
     public static final String OPERATION_MODE_RA = "ra";

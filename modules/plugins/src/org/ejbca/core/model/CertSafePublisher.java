@@ -40,7 +40,8 @@ import javax.net.ssl.TrustManager;
 import javax.net.ssl.X509KeyManager;
 import javax.net.ssl.X509TrustManager;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AlwaysAllowLocalAuthenticationToken;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.UsernamePrincipal;
@@ -84,7 +85,7 @@ import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
 public class CertSafePublisher extends CustomPublisherUiBase implements ICustomPublisher {
 
     private static final long serialVersionUID = 1L;
-    private static Logger log = Logger.getLogger(CertSafePublisher.class);
+    private static Logger log = LogManager.getLogger(CertSafePublisher.class);
 
     /** The URL to the HTTPS server. Should be in the format https://HOST:PORT/RELATIVEURL */
     public static final String certSafeUrlPropertyName = "certsafe.url";

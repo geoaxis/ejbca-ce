@@ -22,7 +22,8 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.audit.AuditLogEntry;
 import org.cesecore.audit.impl.integrityprotected.AuditRecordData;
 import org.cesecore.audit.impl.integrityprotected.IntegrityProtectedDevice;
@@ -38,7 +39,7 @@ import org.cesecore.config.CesecoreConfiguration;
 @TransactionAttribute(TransactionAttributeType.SUPPORTS)
 public class EjbcaAuditorTestSessionBean implements EjbcaAuditorTestSessionRemote {
 
-    private static final Logger LOG = Logger.getLogger(EjbcaAuditorTestSessionBean.class);
+    private static final Logger LOG = LogManager.getLogger(EjbcaAuditorTestSessionBean.class);
     
     @PersistenceContext(unitName = CesecoreConfiguration.PERSISTENCE_UNIT)
     private EntityManager entityManager;

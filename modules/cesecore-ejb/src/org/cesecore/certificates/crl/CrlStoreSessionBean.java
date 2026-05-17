@@ -28,7 +28,8 @@ import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.audit.enums.EventStatus;
 import org.cesecore.audit.enums.EventTypes;
 import org.cesecore.audit.enums.ModuleTypes;
@@ -55,7 +56,7 @@ import com.keyfactor.util.certificate.DnComponents;
 @TransactionAttribute(TransactionAttributeType.REQUIRED)
 public class CrlStoreSessionBean implements CrlStoreSessionLocal, CrlStoreSessionRemote {
 
-    private static final Logger log = Logger.getLogger(CrlStoreSessionBean.class);
+    private static final Logger log = LogManager.getLogger(CrlStoreSessionBean.class);
 
     private static final String CRL_DELETION_SEARCH_QUERY = "SELECT new org.cesecore.certificates.crl.CrlMetadataHolderDto("
             + "a.fingerprint, a.issuerDN, a.crlNumber, a.deltaCRLIndicator, a.nextUpdate) "

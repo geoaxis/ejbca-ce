@@ -18,7 +18,8 @@ import static org.junit.Assert.assertFalse;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -27,7 +28,7 @@ import org.junit.Test;
  */
 public class SameRequestRateLimiterUnitTest {
 
-    private static final Logger log = Logger.getLogger(SameRequestRateLimiterUnitTest.class);
+    private static final Logger log = LogManager.getLogger(SameRequestRateLimiterUnitTest.class);
 
     private int nextValue = 0;
     SameRequestRateLimiter<Integer> srrl = null;

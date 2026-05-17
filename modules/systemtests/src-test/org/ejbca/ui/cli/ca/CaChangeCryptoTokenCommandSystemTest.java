@@ -19,7 +19,8 @@ import static org.junit.Assert.assertNotNull;
 import java.io.File;
 import java.io.FileWriter;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.UsernamePrincipal;
 import org.cesecore.certificates.ca.CAInfo;
@@ -45,7 +46,7 @@ import com.keyfactor.util.CryptoProviderTools;
  * @version $Id$
  */
 public class CaChangeCryptoTokenCommandSystemTest {
-    private final static Logger log = Logger.getLogger(CaChangeCryptoTokenCommandSystemTest.class);
+    private final static Logger log = LogManager.getLogger(CaChangeCryptoTokenCommandSystemTest.class);
 
     private static final String CA_NAME = "1327changecryptotoken";
     private static final String CRYPTOTOKEN_BASENAME = "1327newcryptotoken";

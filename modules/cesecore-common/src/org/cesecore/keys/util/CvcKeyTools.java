@@ -19,7 +19,8 @@ import java.security.PublicKey;
 import java.security.spec.ECParameterSpec;
 import java.security.spec.InvalidKeySpecException;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.jcajce.provider.asymmetric.util.EC5Util;
 import org.bouncycastle.jce.ECNamedCurveTable;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
@@ -33,7 +34,7 @@ import org.ejbca.cvc.PublicKeyEC;
 public class CvcKeyTools {
 
     
-    private static final Logger log = Logger.getLogger(CvcKeyTools.class);
+    private static final Logger log = LogManager.getLogger(CvcKeyTools.class);
 
     
     private CvcKeyTools() {

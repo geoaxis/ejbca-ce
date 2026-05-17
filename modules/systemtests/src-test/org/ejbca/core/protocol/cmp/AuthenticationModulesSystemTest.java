@@ -14,7 +14,8 @@
 package org.ejbca.core.protocol.cmp;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1InputStream;
 import org.bouncycastle.asn1.ASN1Primitive;
 import org.bouncycastle.asn1.DEROctetString;
@@ -144,7 +145,7 @@ import static org.junit.Assert.assertTrue;
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class AuthenticationModulesSystemTest extends CmpTestCase {
 
-    private static final Logger log = Logger.getLogger(AuthenticationModulesSystemTest.class);
+    private static final Logger log = LogManager.getLogger(AuthenticationModulesSystemTest.class);
 
     private static final String USERNAME = "authModuleTestUser";
     private static final X500Name USER_DN = new X500Name("CN=" + USERNAME + ",O=PrimeKey Solutions AB,C=SE,UID=foo123");

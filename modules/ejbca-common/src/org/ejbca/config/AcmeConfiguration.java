@@ -28,7 +28,8 @@ import java.util.stream.Stream;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.http.conn.ssl.TrustStrategy;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.accounts.AccountBindingException;
 import org.cesecore.certificates.endentity.EndEntityConstants;
 import org.cesecore.internal.InternalResources;
@@ -48,7 +49,7 @@ public class AcmeConfiguration extends UpgradeableDataHashMap implements Seriali
     /**
      * Class logger.
      */
-    private static final Logger log = Logger.getLogger(AcmeConfiguration.class);
+    private static final Logger log = LogManager.getLogger(AcmeConfiguration.class);
 
     private static final long serialVersionUID = 1L;
 

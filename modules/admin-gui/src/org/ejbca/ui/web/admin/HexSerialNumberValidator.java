@@ -23,7 +23,8 @@ import jakarta.faces.validator.FacesValidator;
 import jakarta.faces.validator.Validator;
 import jakarta.faces.validator.ValidatorException;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.X509CertificateAuthenticationTokenMetaData;
 import org.cesecore.authorization.user.matchvalues.X500PrincipalAccessMatchValue;
 import org.ejbca.ui.web.jsf.configuration.EjbcaJSFHelper;
@@ -34,7 +35,7 @@ import org.ejbca.ui.web.jsf.configuration.EjbcaJSFHelper;
  */
 @FacesValidator("hexSerialNumberValidator")
 public class HexSerialNumberValidator implements Validator<Object> {
-	private static final Logger log = Logger.getLogger(HexSerialNumberValidator.class);
+	private static final Logger log = LogManager.getLogger(HexSerialNumberValidator.class);
 
 	@Override
 	public void validate(FacesContext facesContext, UIComponent textField, Object object) throws ValidatorException {

@@ -15,7 +15,8 @@
 package org.ejbca.ra;
 
 import com.keyfactor.util.crypto.algorithm.AlgorithmTools;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.certificate.request.PKCS10RequestMessage;
 import org.cesecore.certificates.certificate.request.RequestMessage;
 import org.cesecore.certificates.certificate.request.RequestMessageUtils;
@@ -30,7 +31,7 @@ import java.security.NoSuchProviderException;
 import java.security.PublicKey;
 
 public class RaCsrTools {
-    private static final Logger log = Logger.getLogger(RaCsrTools.class);
+    private static final Logger log = LogManager.getLogger(RaCsrTools.class);
 
     public static void validateCsr(Object value, EnrollWithRequestIdBean bean, RaLocaleBean raLocaleBean,
                                      final CertificateProfile certificateProfile, String usernameOrId, boolean isUsername) throws ValidatorException {

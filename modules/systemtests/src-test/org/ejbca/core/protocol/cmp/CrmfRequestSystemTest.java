@@ -38,7 +38,8 @@ import com.keyfactor.util.crypto.algorithm.SignatureParameter;
 import com.keyfactor.util.keys.KeyTools;
 import com.keyfactor.util.string.StringConfigurationCache;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.ASN1Integer;
 import org.bouncycastle.asn1.ASN1Primitive;
@@ -141,7 +142,7 @@ import static org.junit.Assert.fail;
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class CrmfRequestSystemTest extends CmpTestCase {
 
-    private static final Logger log = Logger.getLogger(CrmfRequestSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CrmfRequestSystemTest.class);
 
     private static final String USER = "abc123rry" + new Random().nextLong();
     private final static X500Name USER_DN = new X500Name("CN=" + USER + ", O=PrimeKey Solutions AB, C=SE");

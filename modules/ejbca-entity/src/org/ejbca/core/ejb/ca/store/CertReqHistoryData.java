@@ -25,7 +25,8 @@ import java.nio.charset.StandardCharsets;
 import java.security.cert.Certificate;
 import java.util.Date;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.endentity.EndEntityInformation;
 import org.cesecore.certificates.endentity.ExtendedInformation;
 import org.cesecore.dbprotection.DatabaseProtectionException;
@@ -61,7 +62,7 @@ import jakarta.persistence.Transient;
 public class CertReqHistoryData extends ProtectedData implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	private static final Logger log = Logger.getLogger(CertReqHistoryData.class);
+	private static final Logger log = LogManager.getLogger(CertReqHistoryData.class);
 
 	private String issuerDN;
 	private String fingerprint;

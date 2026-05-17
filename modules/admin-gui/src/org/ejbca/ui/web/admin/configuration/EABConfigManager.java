@@ -31,7 +31,8 @@ import jakarta.servlet.http.Part;
 import org.apache.commons.collections4.MapUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.util.encoders.Hex;
 import org.ejbca.core.EjbcaException;
 
@@ -41,7 +42,7 @@ import com.keyfactor.util.StringTools;
  * This class is used to manage EAB configs in EJBCA's system configuration.
  */
 public class EABConfigManager {
-    private static final Logger log = Logger.getLogger(EABConfigManager.class);
+    private static final Logger log = LogManager.getLogger(EABConfigManager.class);
 
     private final SystemConfigurationHelper systemConfigurationHelper;
     private Part eabCSVFile = null;

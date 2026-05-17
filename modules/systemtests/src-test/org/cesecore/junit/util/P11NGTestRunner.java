@@ -16,12 +16,13 @@ import java.lang.reflect.InvocationTargetException;
 import java.security.Provider;
 import java.security.Security;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.SystemTestsConfiguration;
 
 public class P11NGTestRunner extends HardtokenTestRunnerBase {
 
-    private static final Logger log = Logger.getLogger(P11NGTestRunner.class);
+    private static final Logger log = LogManager.getLogger(P11NGTestRunner.class);
     
     private static final String P11NG_TOKEN_CLASSNAME = "org.cesecore.keys.token.p11ng.cryptotoken.Pkcs11NgCryptoToken";
     

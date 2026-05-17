@@ -37,7 +37,8 @@ import jakarta.servlet.http.Part;
 
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.cesecore.authorization.control.StandardRules;
 import org.cesecore.certificates.ca.CaSessionLocal;
@@ -70,7 +71,7 @@ import com.keyfactor.util.StringTools;
 @SessionScoped
 public class CertProfilesBean extends BaseManagedBean implements Serializable {
     private static final long serialVersionUID = 1L;
-    private static final Logger log = Logger.getLogger(CertProfilesBean.class);
+    private static final Logger log = LogManager.getLogger(CertProfilesBean.class);
     
     // This restriction in certificate profile naming can be removed when the current running version no longer has
     // to be able to run side by side (share the db) with an EJBCA 6.1.x or earlier

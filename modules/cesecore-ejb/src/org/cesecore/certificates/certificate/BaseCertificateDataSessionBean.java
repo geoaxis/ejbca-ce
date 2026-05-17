@@ -20,7 +20,8 @@ import java.util.List;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.crl.RevokedCertInfo;
 import org.cesecore.config.CesecoreConfiguration;
 import org.cesecore.util.ValueExtractor;
@@ -30,7 +31,7 @@ import org.cesecore.util.ValueExtractor;
  */
 public abstract class BaseCertificateDataSessionBean {
 
-    private static final Logger log = Logger.getLogger(CertificateDataSessionBean.class);
+    private static final Logger log = LogManager.getLogger(CertificateDataSessionBean.class);
     
     /** Returns the entity manager to use. */
     protected abstract EntityManager getEntityManager();

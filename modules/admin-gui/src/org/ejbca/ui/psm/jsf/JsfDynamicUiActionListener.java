@@ -21,7 +21,8 @@ import jakarta.faces.event.AbortProcessingException;
 import jakarta.faces.event.ActionEvent;
 import jakarta.faces.event.ActionListener;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.util.ui.DynamicUiActionCallback;
 import org.cesecore.util.ui.DynamicUiCallbackException;
 import org.cesecore.util.ui.DynamicUiModel;
@@ -42,7 +43,7 @@ public class JsfDynamicUiActionListener implements Serializable, ActionListener 
     private static final long serialVersionUID = -1L;
 
 	/** Class logger. */
-    private static final Logger log = Logger.getLogger(JsfDynamicUiActionListener.class);
+    private static final Logger log = LogManager.getLogger(JsfDynamicUiActionListener.class);
 
     /** DynamicUIProperty reference. */
     private DynamicUiProperty<?> dynamicUiProperty;

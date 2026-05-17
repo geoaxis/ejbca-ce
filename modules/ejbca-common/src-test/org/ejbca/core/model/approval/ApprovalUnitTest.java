@@ -28,7 +28,8 @@ import java.util.Date;
 
 import jakarta.ejb.EJBException;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.X509CertificateAuthenticationToken;
 import org.junit.BeforeClass;
@@ -46,7 +47,7 @@ import com.keyfactor.util.CryptoProviderTools;
 
 public class ApprovalUnitTest {
     
-    private static final Logger log = Logger.getLogger(ApprovalUnitTest.class);
+    private static final Logger log = LogManager.getLogger(ApprovalUnitTest.class);
 	
     private static byte[] testcertenc = Base64.decode(("MIIDATCCAmqgAwIBAgIIczEoghAwc3EwDQYJKoZIhvcNAQEFBQAwLzEPMA0GA1UE"
             + "AxMGVGVzdENBMQ8wDQYDVQQKEwZBbmFUb20xCzAJBgNVBAYTAlNFMB4XDTAzMDky"

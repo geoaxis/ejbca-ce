@@ -18,7 +18,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.certificateprofile.CertificateProfile;
 import org.ejbca.config.WebConfiguration;
 
@@ -29,7 +30,7 @@ import com.keyfactor.util.crypto.algorithm.AlgorithmTools;
 import jakarta.faces.model.SelectItem;
 
 public class RaAvailableAlgorithmsTool {
-    private static final Logger log = Logger.getLogger(RaAvailableAlgorithmsTool.class);
+    private static final Logger log = LogManager.getLogger(RaAvailableAlgorithmsTool.class);
 
     public static List<SelectItem> getAvailableAlgorithmSelectItems(final CertificateProfile certificateProfile, final String noChoiceMessage){
         final List<SelectItem> availableAlgorithmSelectItems = new ArrayList<>();

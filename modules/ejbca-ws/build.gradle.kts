@@ -18,7 +18,7 @@ dependencies {
     compileOnly(libs.commons.lang)
     compileOnly(libs.jakarta.jws.api)
     compileOnly(libs.cert.cvc)
-    compileOnly(libs.log4j.v12.api)
+    compileOnly(libs.log4j.api)
     compileOnly(libs.x509.common.util)
     compileOnly(libs.bundles.cryptotokens)
 }

@@ -15,7 +15,8 @@ package org.ejbca.ra;
 import com.keyfactor.util.CertTools;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.IOUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1InputStream;
 import org.bouncycastle.asn1.ASN1Primitive;
 import org.bouncycastle.asn1.util.ASN1Dump;
@@ -54,7 +55,7 @@ public class RaInspectBean implements Serializable {
     private static final String LABEL_UNKNOWN_TYPE = "inspect_page_unknown_type";
     private static final String ERROR_LABEL_FILE_EMPTY = "inspect_page_error_file_empty";
     private static final String ERROR_LABEL_FILE_SIZE = "inspect_page_error_file_size";
-    private static final Logger log = Logger.getLogger(RaInspectBean.class);
+    private static final Logger log = LogManager.getLogger(RaInspectBean.class);
 
     @Inject
     private RaLocaleBean raLocaleBean;

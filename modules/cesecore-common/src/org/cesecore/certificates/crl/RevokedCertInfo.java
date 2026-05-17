@@ -23,7 +23,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Holds information about a revoked certificate. The information kept here is the
@@ -34,7 +35,7 @@ public class RevokedCertInfo implements Serializable {
 	/** Version number for serialization */
 	private static final long serialVersionUID = 1L;
 	
-	private static final Logger log = Logger.getLogger(RevokedCertInfo.class);
+	private static final Logger log = LogManager.getLogger(RevokedCertInfo.class);
 
 	/** Constants defining different revocation reasons. */
     public static final int NOT_REVOKED                            = RevocationReasons.NOT_REVOKED.getDatabaseValue();

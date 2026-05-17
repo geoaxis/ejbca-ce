@@ -14,7 +14,8 @@
 package org.ejbca.config;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.configuration.ConfigurationBase;
 
 import java.io.Serializable;
@@ -37,7 +38,7 @@ public class CmpConfiguration extends ConfigurationBase implements Serializable 
 
     private static final long serialVersionUID = -2787354158199916828L;
 
-    private static final Logger log = Logger.getLogger(CmpConfiguration.class);
+    private static final Logger log = LogManager.getLogger(CmpConfiguration.class);
 
     public static final String RA_MODE = "ra";
     public static final String CLIENT_MODE = "client";

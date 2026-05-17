@@ -19,7 +19,8 @@ import java.util.List;
 
 import org.apache.commons.configuration2.Configuration;
 import org.apache.commons.configuration2.ex.ConversionException;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import com.keyfactor.util.certificate.DnComponents;
 
@@ -29,7 +30,7 @@ import com.keyfactor.util.certificate.DnComponents;
  */
 public class OcspConfiguration {
 
-    private static final Logger log = Logger.getLogger(OcspConfiguration.class);
+    private static final Logger log = LogManager.getLogger(OcspConfiguration.class);
 
     @Deprecated // Deprecated in 6.2.4, remains to allow migration from previous versions
     public static final String DEFAULT_RESPONDER = "ocsp.defaultresponder";

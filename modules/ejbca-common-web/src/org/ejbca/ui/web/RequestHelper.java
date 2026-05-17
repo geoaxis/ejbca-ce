@@ -24,7 +24,8 @@ import java.security.cert.X509Certificate;
 import java.util.LinkedList;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.cesecore.certificates.ca.CAInfo;
@@ -61,7 +62,7 @@ import jakarta.servlet.http.HttpServletResponse;
  */
 public class RequestHelper {
     
-    private static Logger log = Logger.getLogger(RequestHelper.class);
+    private static Logger log = LogManager.getLogger(RequestHelper.class);
     private AuthenticationToken administrator;
     private ServletDebug debug;
     

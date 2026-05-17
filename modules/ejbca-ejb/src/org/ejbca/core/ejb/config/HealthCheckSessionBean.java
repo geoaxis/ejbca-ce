@@ -19,7 +19,8 @@ import jakarta.ejb.TransactionAttributeType;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.ejbca.config.EjbcaConfiguration;
 
 /**
@@ -30,7 +31,7 @@ import org.ejbca.config.EjbcaConfiguration;
 @TransactionAttribute(TransactionAttributeType.SUPPORTS)
 public class HealthCheckSessionBean implements HealthCheckSessionLocal, HealthCheckSessionRemote {
 
-    private final static Logger log = Logger.getLogger(HealthCheckSessionBean.class);
+    private final static Logger log = LogManager.getLogger(HealthCheckSessionBean.class);
 
     @PersistenceContext(unitName="ejbca")
     private EntityManager entityManager;

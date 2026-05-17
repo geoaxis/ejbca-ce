@@ -26,15 +26,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.commons.io.FileUtils;
-import org.apache.log4j.AppenderSkeleton;
-import org.apache.log4j.Category;
-import org.apache.log4j.Layout;
-import org.apache.log4j.Level;
-import org.apache.log4j.LogManager;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
 import org.apache.log4j.Logger;
-import org.apache.log4j.PatternLayout;
-import org.apache.log4j.spi.LoggingEvent;
-import org.apache.logging.log4j.message.SimpleMessage;
+import org.apache.logging.log4j.core.Appender;
+import org.apache.logging.log4j.core.LogEvent;
+import org.apache.logging.log4j.core.LoggerContext;
+import org.apache.logging.log4j.core.appender.AbstractAppender;
+import org.apache.logging.log4j.core.config.Configuration;
+import org.apache.logging.log4j.core.config.Property;
+import org.apache.logging.log4j.core.layout.PatternLayout;
 import org.cesecore.CaTestUtils;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.UsernamePrincipal;
@@ -69,7 +70,7 @@ import org.junit.rules.TemporaryFolder;
  */
 public class CaImportProfilesCommandSystemTest {
 
-    private static final Logger log = LogManager.getLogger(CaImportProfilesCommandSystemTest.class);
+    private static final Logger log = Logger.getLogger(CaImportProfilesCommandSystemTest.class);
     
     /* Must be initialized somehow, otherwise the other test logger fails. */
     @Rule
@@ -590,67 +591,62 @@ public class CaImportProfilesCommandSystemTest {
         }
     }
     
-    // Uses log4j compatibility mode. Do not reuse.
-    
     static class TestLogAppenderResource extends ExternalResource {
 
         private static final String APPENDER_NAME = "log4jRuleAppender";
-        private static final Layout LAYOUT = new PatternLayout("%-4r [%t] %-5p %c %x - %m%n");
+        private static final PatternLayout LAYOUT = PatternLayout.newBuilder()
+                .withPattern("%-4r [%t] %-5p %c %x - %m%n").build();
 
         private final Logger logger;
-        
-        private static TestAppender appender = new TestAppender(); 
+
+        private static TestAppender appender = new TestAppender(APPENDER_NAME, LAYOUT);
 
         public TestLogAppenderResource(final Logger logger) {
             this.logger = logger;
-            logger.setLevel(Level.DEBUG);
+            ((org.apache.logging.log4j.core.Logger) LogManager.getLogger(logger.getName())).setLevel(Level.DEBUG);
         }
 
         @Override
         protected void before() {
-            appender.setName(APPENDER_NAME);
-            appender.setLayout(LAYOUT);
-            appender.setThreshold(Level.DEBUG);
-            // Add the Appender to the root logger
-            Category cat = logger;
-            while (cat.getParent() != null) {
-                cat.setAdditivity(true); // pass log entries to parent also
-                cat = cat.getParent();
-            }
-            cat.addAppender(appender);
+            appender.start();
+            // Add the Appender to the root logger so all log events bubble up to it (matches the original
+            // behavior of walking up the Category hierarchy and attaching at the root).
+            final LoggerContext ctx = (LoggerContext) LogManager.getContext(false);
+            final Configuration config = ctx.getConfiguration();
+            config.getRootLogger().addAppender(appender, Level.DEBUG, null);
+            ctx.updateLoggers();
             appender.clear();
         }
 
         @Override
         protected void after() {
-            logger.removeAppender(APPENDER_NAME);
+            final LoggerContext ctx = (LoggerContext) LogManager.getContext(false);
+            final Configuration config = ctx.getConfiguration();
+            config.getRootLogger().removeAppender(APPENDER_NAME);
+            ctx.updateLoggers();
         }
 
         public TestAppender getAppender() {
             return appender;
         }
-        
+
     }
 
-    static class TestAppender extends AppenderSkeleton {
-        
-        private final List<LoggingEvent> events = new ArrayList<>();
+    static class TestAppender extends AbstractAppender {
+
+        private final List<LogEvent> events = new ArrayList<>();
         private final List<String> messages = new ArrayList<>();
 
-        @Override
-        public boolean requiresLayout() {
-            return false;
+        protected TestAppender(final String name, final org.apache.logging.log4j.core.Layout<?> layout) {
+            super(name, null, layout, true, Property.EMPTY_ARRAY);
         }
 
         @Override
-        protected void append(final LoggingEvent loggingEvent) {
-            final String logMessage = loggingEvent.getLevel() + " - " + ((SimpleMessage) loggingEvent.getMessage()).getFormattedMessage();
+        public void append(final LogEvent loggingEvent) {
+            final LogEvent immutable = loggingEvent.toImmutable();
+            final String logMessage = immutable.getLevel() + " - " + immutable.getMessage().getFormattedMessage();
             messages.add(logMessage);
-            events.add(loggingEvent);
-        }
-
-        @Override
-        public void close() {
+            events.add(immutable);
         }
 
         public List<String> getMessages() {

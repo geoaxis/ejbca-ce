@@ -33,7 +33,8 @@ import com.keyfactor.util.keys.KeyTools;
 import com.keyfactor.util.string.StringConfigurationCache;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1Encoding;
 import org.bouncycastle.asn1.ASN1InputStream;
 import org.bouncycastle.asn1.ASN1OutputStream;
@@ -101,7 +102,7 @@ import static org.junit.Assert.assertNotNull;
  */
 public class DefaultProfileSystemTest extends CmpTestCase {
     
-    private static final Logger log = Logger.getLogger(AuthenticationModulesSystemTest.class);
+    private static final Logger log = LogManager.getLogger(AuthenticationModulesSystemTest.class);
 
     private static final String USERNAME = "DefaultProfileTestUser";
     private static final X500Name USERDN = new X500Name("CN=" + USERNAME);

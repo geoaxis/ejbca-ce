@@ -13,7 +13,8 @@
 package org.ejbca.ui.cli;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.x509.BasicConstraints;
 import org.bouncycastle.asn1.x509.Extension;
 import org.bouncycastle.cert.X509CertificateHolder;
@@ -93,7 +94,7 @@ import static org.junit.Assert.*;
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class PKCS11HSMKeyToolCommandSystemTest {
 
-    private static final Logger log = Logger.getLogger(PKCS11HSMKeyToolCommandSystemTest.class);
+    private static final Logger log = LogManager.getLogger(PKCS11HSMKeyToolCommandSystemTest.class);
 
     /** 15 second timeout per test case, in case some test case freezes */
     @Rule

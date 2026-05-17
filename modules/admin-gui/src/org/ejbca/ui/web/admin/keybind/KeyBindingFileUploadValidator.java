@@ -20,12 +20,13 @@ import jakarta.faces.validator.Validator;
 import jakarta.faces.validator.ValidatorException;
 import jakarta.servlet.http.Part;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 @FacesValidator(value = "keyBindingFileUploadValidator")
 public class KeyBindingFileUploadValidator implements Validator<Object> {
 
-    private static final Logger log = Logger.getLogger(KeyBindingFileUploadValidator.class);
+    private static final Logger log = LogManager.getLogger(KeyBindingFileUploadValidator.class);
 
     private static final int MAX_FILE_SIZE_MEGABYTES = 10; // In megabytes
     private static final int MAX_FILE_SIZE = MAX_FILE_SIZE_MEGABYTES * 1024 * 1024; // In bytes

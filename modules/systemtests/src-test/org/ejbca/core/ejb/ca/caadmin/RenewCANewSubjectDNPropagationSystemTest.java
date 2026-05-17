@@ -21,7 +21,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.UsernamePrincipal;
 import org.cesecore.authorization.control.StandardRules;
@@ -52,7 +53,7 @@ import org.junit.Test;
  */
 public class RenewCANewSubjectDNPropagationSystemTest extends CaTestCase {
 
-    private static final Logger log = Logger.getLogger(RenewCANewSubjectDNPropagationSystemTest.class);
+    private static final Logger log = LogManager.getLogger(RenewCANewSubjectDNPropagationSystemTest.class);
     private static final AuthenticationToken internalAdmin = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal("RenewCASystemTest"));
     private static boolean backupEnableIcaoCANameChangeValue = false;
 

@@ -23,7 +23,8 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.Query;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.audit.enums.EventStatus;
 import org.cesecore.audit.enums.EventType;
 import org.cesecore.audit.enums.ModuleType;
@@ -46,7 +47,7 @@ import com.keyfactor.util.CryptoProviderTools;
 @TransactionAttribute(TransactionAttributeType.REQUIRED)
 public class IntegrityProtectedLoggerSessionBean implements IntegrityProtectedLoggerSessionLocal {
 
-    private static final Logger log = Logger.getLogger(IntegrityProtectedLoggerSessionBean.class);
+    private static final Logger log = LogManager.getLogger(IntegrityProtectedLoggerSessionBean.class);
     private static final int MAX_AUTH_TOKEN_SIZE = 250;
 
     @PersistenceContext(unitName = CesecoreConfiguration.PERSISTENCE_UNIT)

@@ -22,7 +22,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 import com.keyfactor.util.certificate.DnComponents;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.ca.CADoesntExistsException;
 import org.cesecore.certificates.certificate.CertificateCreateException;
 import org.cesecore.configuration.LogRedactionConfiguration;
@@ -35,7 +36,7 @@ import com.keyfactor.ErrorCode;
 
 public class LogRedactionUtilsUnitTest {
     
-    private static final Logger log = Logger.getLogger(LogRedactionUtilsUnitTest.class);
+    private static final Logger log = LogManager.getLogger(LogRedactionUtilsUnitTest.class);
     
     private static final String EEP_REDACT_NAME = "EEP_REDACT";
     private static final int EEP_REDACT_ID = 1000;

@@ -46,7 +46,8 @@ import com.keyfactor.util.crypto.algorithm.AlgorithmTools;
 
 import com.keyfactor.util.crypto.algorithm.SignatureParameter;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1BitString;
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.ASN1EncodableVector;
@@ -123,7 +124,7 @@ import org.ejbca.core.model.InternalEjbcaResources;
  */
 public class CmpMessageHelper {
 
-    private static Logger LOG = Logger.getLogger(CmpMessageHelper.class);
+    private static Logger LOG = LogManager.getLogger(CmpMessageHelper.class);
     private static final InternalEjbcaResources INTRES = InternalEjbcaResources.getInstance();
     private static final SecureRandom secureRandom = RandomHelper.getInstance(CesecoreConfiguration.getCaSerialNumberAlgorithm());
 

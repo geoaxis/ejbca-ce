@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Appenders>
+        <Console name="console" target="SYSTEM_OUT">
+            <ThresholdFilter level="INFO" onMatch="ACCEPT" onMismatch="DENY"/>
+            <PatternLayout pattern="%d %-5p [%c] %m%n"/>
+        </Console>
+        <RollingFile name="full" fileName="ctb.log" filePattern="ctb.log.%i" append="false">
+            <PatternLayout pattern="%d %-5p [%c] %m%n" charset="UTF-8"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="32 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="1"/>
+        </RollingFile>
+    </Appenders>
+    <Loggers>
+        <!-- Make sure we get all to info when running tests. -->
+        <Logger name="org.ejbca.ui.cli.TestOcspMonitoringTool" level="TRACE"/>
+        <!-- Limit Hibernate's output to INFO and log-file only -->
+        <Logger name="org.hibernate" level="INFO"/>
+        <Logger name="org.apache.commons.beanutils" level="ERROR"/>
+        <!-- Avoid that these chatty classes' output appear in the console -->
+        <Logger name="org.ejbca.config.EjbcaConfigurationHolder" level="DEBUG" additivity="false">
+            <AppenderRef ref="full"/>
+        </Logger>
+        <Logger name="org.cesecore.config.ConfigurationHolder" level="DEBUG" additivity="false">
+            <AppenderRef ref="full"/>
+        </Logger>
+        <Root level="DEBUG">
+            <AppenderRef ref="console"/>
+            <AppenderRef ref="full"/>
+        </Root>
+    </Loggers>
+</Configuration>

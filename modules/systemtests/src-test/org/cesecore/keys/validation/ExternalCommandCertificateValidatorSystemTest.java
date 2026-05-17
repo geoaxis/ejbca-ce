@@ -24,7 +24,8 @@ import java.util.List;
 
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.SystemUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.internal.UpgradeableDataHashMap;
 import org.cesecore.util.ExternalScriptsAllowlist;
 import org.junit.Before;
@@ -51,7 +52,7 @@ import com.keyfactor.util.keys.KeyTools;
 public class ExternalCommandCertificateValidatorSystemTest {
 
     /** Class logger. */
-    private static final Logger log = Logger.getLogger(ExternalCommandCertificateValidatorSystemTest.class);
+    private static final Logger log = LogManager.getLogger(ExternalCommandCertificateValidatorSystemTest.class);
 
     @Before
     public void setUp() throws Exception {

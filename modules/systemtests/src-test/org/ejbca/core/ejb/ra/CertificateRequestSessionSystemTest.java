@@ -35,7 +35,8 @@ import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1EncodableVector;
 import org.bouncycastle.asn1.DERSequence;
 import org.bouncycastle.asn1.DERSet;
@@ -89,7 +90,7 @@ import com.keyfactor.util.keys.KeyTools;
  */
 public class CertificateRequestSessionSystemTest extends CaTestCase {
 
-    private static final Logger log = Logger.getLogger(CertificateRequestSessionSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CertificateRequestSessionSystemTest.class);
     private static final AuthenticationToken admin = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal("CertificateRequestSessionSystemTest"));
     private final Random random = new Random();
 

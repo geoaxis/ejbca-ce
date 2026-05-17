@@ -23,7 +23,8 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.io.IOUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.mock.authentication.tokens.TestAlwaysAllowLocalAuthenticationToken;
 import org.cesecore.util.EjbRemoteHelper;
@@ -56,7 +57,7 @@ import static org.junit.Assert.fail;
 public class UpdatePublicKeyBlacklistCommandSystemTest {
 
     /** Class logger. */
-    private static final Logger log = Logger.getLogger(UpdatePublicKeyBlacklistCommandSystemTest.class);
+    private static final Logger log = LogManager.getLogger(UpdatePublicKeyBlacklistCommandSystemTest.class);
 
     // Directory and file constants (see ${project.dir}/resources)
     private static File emptyFolder;

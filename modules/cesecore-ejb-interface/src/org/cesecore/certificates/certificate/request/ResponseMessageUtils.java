@@ -21,14 +21,15 @@ import java.util.Random;
 
 import com.keyfactor.util.Base64;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Response message utilities.
  */
 public abstract class ResponseMessageUtils {
 
-    private static final Logger log = Logger.getLogger(ResponseMessageUtils.class);
+    private static final Logger log = LogManager.getLogger(ResponseMessageUtils.class);
 
     public static CertificateResponseMessage createResponseMessage(Class<? extends ResponseMessage> responseClass, RequestMessage req,
             Collection<Certificate> certs, PrivateKey signPriv, String sigAlg, String provider) {

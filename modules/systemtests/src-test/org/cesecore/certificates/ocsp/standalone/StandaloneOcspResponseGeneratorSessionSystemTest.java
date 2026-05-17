@@ -43,7 +43,8 @@ import com.keyfactor.util.keys.KeyTools;
 import com.keyfactor.util.keys.token.KeyGenParams;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.DEROctetString;
 import org.bouncycastle.asn1.ocsp.OCSPObjectIdentifiers;
@@ -155,7 +156,7 @@ public class StandaloneOcspResponseGeneratorSessionSystemTest {
     }
 
     private static final String TESTCLASSNAME = StandaloneOcspResponseGeneratorSessionSystemTest.class.getSimpleName();
-    private static final Logger log = Logger.getLogger(StandaloneOcspResponseGeneratorSessionSystemTest.class);
+    private static final Logger log = LogManager.getLogger(StandaloneOcspResponseGeneratorSessionSystemTest.class);
 
     private String originalSigningTruststoreValidTime;
 

@@ -25,7 +25,8 @@ import java.security.Key;
 import java.security.KeyStore;
 
 import org.apache.commons.io.FileUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.edec.EdECObjectIdentifiers;
 import org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers;
 import org.bouncycastle.asn1.pkcs.PrivateKeyInfo;
@@ -55,7 +56,7 @@ import org.junit.runners.MethodSorters;
  */
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class BatchMakeP12CommandSystemTest extends CaTestCase {
-    private static final Logger log = Logger.getLogger(BatchMakeP12CommandSystemTest.class);
+    private static final Logger log = LogManager.getLogger(BatchMakeP12CommandSystemTest.class);
     private static final AuthenticationToken admin = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal("BatchMakeP12Test"));
     private int caid = getTestCAId();
 

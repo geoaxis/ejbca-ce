@@ -22,7 +22,8 @@ import java.security.cert.X509Certificate;
 import java.util.Arrays;
 import java.util.Random;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.DERSet;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.UsernamePrincipal;
@@ -88,7 +89,7 @@ import com.keyfactor.util.keys.KeyTools;
  */
 public class CertificateRequestThrowAwaySystemTest {
 
-    private static final Logger LOG = Logger.getLogger(CertificateRequestThrowAwaySystemTest.class);
+    private static final Logger LOG = LogManager.getLogger(CertificateRequestThrowAwaySystemTest.class);
     private static final AuthenticationToken admin = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal(
             "CertificateRequestThrowAwaySystemTest"));
     private static final Random random = RandomHelper.getInstance(CesecoreConfiguration.getCaSerialNumberAlgorithm());

@@ -26,7 +26,8 @@ import java.security.cert.X509Certificate;
 import java.security.spec.InvalidKeySpecException;
 import java.util.Date;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.util.Properties;
 import org.cesecore.authentication.tokens.AlwaysAllowLocalAuthenticationToken;
 import org.cesecore.authentication.tokens.AuthenticationToken;
@@ -89,7 +90,7 @@ import jakarta.ejb.TransactionAttributeType;
 @TransactionAttribute(TransactionAttributeType.REQUIRED)
 public class KeyStoreCreateSessionBean implements KeyStoreCreateSessionLocal, KeyStoreCreateSessionRemote {
     
-    private static final Logger log = Logger.getLogger(KeyStoreCreateSessionBean.class);
+    private static final Logger log = LogManager.getLogger(KeyStoreCreateSessionBean.class);
 
     private static final InternalEjbcaResources intres = InternalEjbcaResources.getInstance();
 

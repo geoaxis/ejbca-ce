@@ -27,7 +27,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authorization.AuthorizationSessionLocal;
 import org.cesecore.authorization.control.StandardRules;
@@ -51,7 +52,7 @@ import org.ejbca.core.ejb.rest.EjbcaRestHelperSessionLocal;
  * unaltered.
  */
 public class ServiceControlFilter implements Filter {
-    private static final Logger log = Logger.getLogger(ServiceControlFilter.class);
+    private static final Logger log = LogManager.getLogger(ServiceControlFilter.class);
     
     private static final String REST_PROTOCOL_INDICATOR = "REST";
     private static final String[] BROWSER_FORBIDDEN_HEADERS = new String[] {"Sec-Fetch-Mode", "Sec-Fetch-Dest"};

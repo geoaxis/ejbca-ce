@@ -33,7 +33,8 @@ import jakarta.servlet.annotation.WebInitParam;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Use this filter to synchronize requests to your web application and
@@ -74,7 +75,7 @@ import org.apache.log4j.Logger;
 })
 public class RequestControlFilter implements Filter {
 
-    private static final Logger log = Logger.getLogger(RequestControlFilter.class);
+    private static final Logger log = LogManager.getLogger(RequestControlFilter.class);
 
     /**
      * Initialize this filter by reading its configuration parameters

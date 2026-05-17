@@ -34,7 +34,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ocsp.OCSPObjectIdentifiers;
 import org.bouncycastle.cert.CertIOException;
 import org.bouncycastle.operator.OperatorCreationException;
@@ -138,7 +139,7 @@ import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
 @SuppressWarnings("deprecation")
 public class UpgradeSessionBeanSystemTest {
 
-    private static final Logger log = Logger.getLogger(UpgradeSessionBeanSystemTest.class);
+    private static final Logger log = LogManager.getLogger(UpgradeSessionBeanSystemTest.class);
     private static final String TESTCLASS = UpgradeSessionBeanSystemTest.class.getSimpleName();
     private static final String TEST_ENDENTITY1 = UpgradeSessionBeanSystemTest.class.getSimpleName() + "1";
     private static final String TEST_ENDENTITY2 = UpgradeSessionBeanSystemTest.class.getSimpleName() + "2";

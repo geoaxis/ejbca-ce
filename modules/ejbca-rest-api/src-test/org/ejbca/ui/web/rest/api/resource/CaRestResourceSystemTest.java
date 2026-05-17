@@ -29,7 +29,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.CaTestUtils;
 import org.cesecore.certificates.ca.X509CAInfo;
 import org.cesecore.certificates.certificate.CertificateConstants;
@@ -62,7 +63,7 @@ import jakarta.ws.rs.core.Response.Status;
  */
 public class CaRestResourceSystemTest extends RestResourceSystemTestBase {
     
-    private static final Logger log = Logger.getLogger(CaRestResourceSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CaRestResourceSystemTest.class);
         
     private static String TEST_ISSUER_DN1 = "CN=CaRestResourceSystemTest1";
     private static String TEST_ISSUER_DN2 = "CN=CaRestResourceSystemTest2";

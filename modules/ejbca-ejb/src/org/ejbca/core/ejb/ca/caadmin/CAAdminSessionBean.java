@@ -55,7 +55,8 @@ import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang.math.IntRange;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.its.ITSCertificate;
 import org.bouncycastle.jce.X509KeyUsage;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
@@ -238,7 +239,7 @@ import jakarta.xml.bind.DatatypeConverter;
 @TransactionAttribute(TransactionAttributeType.REQUIRED)
 public class CAAdminSessionBean implements CAAdminSessionLocal, CAAdminSessionRemote {
 
-    private static final Logger log = Logger.getLogger(CAAdminSessionBean.class);
+    private static final Logger log = LogManager.getLogger(CAAdminSessionBean.class);
 
     @PersistenceContext(unitName = "ejbca")
     private EntityManager entityManager;

@@ -19,7 +19,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.x509.Extension;
 import org.bouncycastle.asn1.x509.SubjectKeyIdentifier;
@@ -42,7 +43,7 @@ import com.keyfactor.util.CertTools;
  */
 public class AuthorityKeyIdentifier extends StandardCertificateExtension implements CustomCertificateExtension {
     private static final long serialVersionUID = 1L;
-    private static final Logger log = Logger.getLogger(AuthorityKeyIdentifier.class);
+    private static final Logger log = LogManager.getLogger(AuthorityKeyIdentifier.class);
 
     public AuthorityKeyIdentifier() {
         super.setDisplayName("AuthorityKeyIdentifier");

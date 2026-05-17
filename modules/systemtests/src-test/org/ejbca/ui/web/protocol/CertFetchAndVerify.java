@@ -30,7 +30,8 @@ import jakarta.activation.DataSource;
 import jakarta.mail.Multipart;
 import jakarta.mail.internet.MimeMultipart;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.SystemTestsConfiguration;
 import org.cesecore.certificates.certificate.HashID;
 import org.cesecore.util.EjbRemoteHelper;
@@ -45,7 +46,7 @@ import org.junit.Assert;
  * The test is started by calling {@link #doIt(X509Certificate, Set)}
  */
 public class CertFetchAndVerify {
-	private static final Logger log = Logger.getLogger(CertFetchAndVerify.class);
+	private static final Logger log = LogManager.getLogger(CertFetchAndVerify.class);
 	private final CertificateFactory cf;
 	CertFetchAndVerify() throws CertificateException {
 		this.cf = CertificateFactory.getInstance("X.509");

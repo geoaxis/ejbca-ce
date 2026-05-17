@@ -32,7 +32,8 @@ import com.keyfactor.util.CertTools;
 import com.keyfactor.util.crypto.algorithm.AlgorithmConstants;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.configuration.ConfigurationBase;
 import org.ejbca.core.model.UsernameGenerateMode;
 
@@ -43,7 +44,7 @@ public class ScepConfiguration extends ConfigurationBase implements Serializable
 
     private static final long serialVersionUID = -2051789798029184421L;
 
-    private static final Logger log = Logger.getLogger(ScepConfiguration.class);
+    private static final Logger log = LogManager.getLogger(ScepConfiguration.class);
 
     // Caches the Intune secrets.
     private Map<String, String> decryptedIntuneAadAppKey = new HashMap<>();

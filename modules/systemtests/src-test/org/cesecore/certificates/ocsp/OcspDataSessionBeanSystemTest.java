@@ -19,7 +19,8 @@ import static org.junit.Assert.assertTrue;
 
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.oscp.OcspResponseData;
 import org.cesecore.util.EjbRemoteHelper;
 import org.ejbca.core.ejb.ocsp.OcspDataSessionRemote;
@@ -27,7 +28,7 @@ import org.junit.After;
 import org.junit.Test;
 
 public class OcspDataSessionBeanSystemTest {
-    private static final Logger log = Logger.getLogger(OcspDataSessionBeanSystemTest.class);
+    private static final Logger log = LogManager.getLogger(OcspDataSessionBeanSystemTest.class);
 
     private final static EjbRemoteHelper ejbRemoteHelper = EjbRemoteHelper.INSTANCE;
     private final static OcspDataSessionRemote ocspDataSessionRemote = ejbRemoteHelper.getRemoteSession(OcspDataSessionRemote.class);

@@ -23,7 +23,8 @@ import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.util.encoders.Base64;
 import org.cesecore.certificates.certificate.certextensions.standard.QcStatement;
 import org.cesecore.internal.UpgradeableDataHashMap;
@@ -42,7 +43,7 @@ import static org.junit.Assert.fail;
  */
 public class ExtendedInformationUnitTest {
 
-    private final static Logger log = Logger.getLogger(ExtendedInformationUnitTest.class);
+    private final static Logger log = LogManager.getLogger(ExtendedInformationUnitTest.class);
 
     /** A test P10 encoded as a single line of Base64 */
     public static final String pkcs10 =

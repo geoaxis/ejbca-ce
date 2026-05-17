@@ -27,7 +27,8 @@ import jakarta.transaction.RollbackException;
 import jakarta.transaction.SystemException;
 import jakarta.transaction.UserTransaction;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.util.LogRedactionUtils;
 import org.ejbca.core.ejb.ra.UserData;
 
@@ -41,7 +42,7 @@ import org.ejbca.core.ejb.ra.UserData;
 @TransactionManagement(TransactionManagementType.BEAN)
 public class ApplicationManagedTransactionsBean {
 
-    private static final Logger log = Logger.getLogger(ApplicationManagedTransactionsBean.class);
+    private static final Logger log = LogManager.getLogger(ApplicationManagedTransactionsBean.class);
 
     @PersistenceUnit
     private EntityManagerFactory entityManagerFactory;

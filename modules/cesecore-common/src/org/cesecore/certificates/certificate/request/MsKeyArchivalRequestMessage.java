@@ -32,7 +32,8 @@ import com.keyfactor.util.CertTools;
 import com.keyfactor.util.crypto.algorithm.AlgorithmTools;
 
 import org.apache.commons.lang3.ArrayUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.ASN1Set;
@@ -73,7 +74,7 @@ import org.cesecore.certificates.certificate.CertificateCreateException;
 public class MsKeyArchivalRequestMessage extends PKCS10RequestMessage {
 
     private static final long serialVersionUID = -6190846421248462160L;
-    private static final Logger log = Logger.getLogger(MsKeyArchivalRequestMessage.class);
+    private static final Logger log = LogManager.getLogger(MsKeyArchivalRequestMessage.class);
     
     public static final ASN1ObjectIdentifier szOID_ARCHIVED_KEY_ATTR = new ASN1ObjectIdentifier("1.3.6.1.4.1.311.21.13");
     public static final ASN1ObjectIdentifier szOID_ENCRYPTED_KEY_HASH = new ASN1ObjectIdentifier("1.3.6.1.4.1.311.21.21");

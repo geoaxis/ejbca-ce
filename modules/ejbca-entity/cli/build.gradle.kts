@@ -8,7 +8,7 @@ dependencies {
     compileOnly(project(":modules:cesecore-common"))
     compileOnly(project(":modules:cesecore-entity"))
     compileOnly(libs.jakartaee.api)
-    compileOnly(libs.log4j.v12.api)
+    compileOnly(libs.log4j.api)
     compileOnly(libs.xstream)
     compileOnly(libs.bundles.bouncy.castle)
     compileOnly(libs.commons.configuration2)

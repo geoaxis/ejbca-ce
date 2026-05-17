@@ -37,7 +37,8 @@ import java.util.Set;
 import com.keyfactor.util.certificate.DnComponents;
 import com.keyfactor.util.certificate.SimpleCertGenerator;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.audit.AuditLogEntry;
 import org.cesecore.audit.impl.integrityprotected.IntegrityProtectedDevice;
 import org.cesecore.authentication.tokens.AuthenticationSubject;
@@ -112,7 +113,7 @@ import com.keyfactor.util.keys.KeyTools;
  */
 public class ApprovalSessionSystemTest extends CaTestCase {
 
-    private static final Logger log = Logger.getLogger(ApprovalSessionSystemTest.class);
+    private static final Logger log = LogManager.getLogger(ApprovalSessionSystemTest.class);
     private static final AuthenticationToken intadmin = new TestAlwaysAllowLocalAuthenticationToken(ApprovalSessionSystemTest.class.getSimpleName());
 
     private static final String P12_FOLDER_NAME = "p12";

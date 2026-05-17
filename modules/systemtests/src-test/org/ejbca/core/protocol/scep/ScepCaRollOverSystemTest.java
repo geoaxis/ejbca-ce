@@ -35,7 +35,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Random;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.cms.ContentInfo;
 import org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers;
 import org.bouncycastle.asn1.smime.SMIMECapability;
@@ -125,7 +126,7 @@ public class ScepCaRollOverSystemTest extends ScepTestBase {
     private static final String CERTIFICATE_PROFILE_NAME = "TestScepCARollover";
     private static final String END_ENTITY_NAME = "TestScepCARollover";
 
-    private static final Logger log = Logger.getLogger(ScepCaRollOverSystemTest.class);
+    private static final Logger log = LogManager.getLogger(ScepCaRollOverSystemTest.class);
 
     private static final AuthenticationToken admin = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal("ScepCaRollOverSystemTest"));
 

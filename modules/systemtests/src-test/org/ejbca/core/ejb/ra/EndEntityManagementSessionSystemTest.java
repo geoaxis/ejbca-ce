@@ -40,7 +40,8 @@ import java.util.Set;
 import javax.security.auth.x500.X500Principal;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.jce.X509KeyUsage;
 import org.cesecore.CaTestUtils;
 import org.cesecore.authentication.tokens.AuthenticationSubject;
@@ -134,7 +135,7 @@ import org.cesecore.keys.validation.KeyValidatorSessionRemote;
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class EndEntityManagementSessionSystemTest extends CaTestCase {
 
-    private static final Logger log = Logger.getLogger(EndEntityManagementSessionSystemTest.class);
+    private static final Logger log = LogManager.getLogger(EndEntityManagementSessionSystemTest.class);
     
     private static final AuthenticationToken admin = new TestAlwaysAllowLocalAuthenticationToken("EndEntityManagementSessionSystemTest");
     private static final BigInteger THROWAWAY_CERT_SERIAL = new BigInteger("123456788A43197E", 16);

@@ -14,7 +14,8 @@ package org.ejbca.ra;
 
 import com.keyfactor.util.EJBTools;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.cesecore.certificates.ca.CADoesntExistsException;
 import org.cesecore.certificates.ca.CAInfo;
@@ -67,7 +68,7 @@ import java.util.TimeZone;
 public class RaSearchCertsBean implements Serializable {
 
     private static final long serialVersionUID = 1L;
-    private static final Logger log = Logger.getLogger(RaSearchCertsBean.class);
+    private static final Logger log = LogManager.getLogger(RaSearchCertsBean.class);
     private static final String EXPIRED_STATUS = "EXPIRED";
     private static final int KEY_UP_DELAY = 400; // milliseconds
 

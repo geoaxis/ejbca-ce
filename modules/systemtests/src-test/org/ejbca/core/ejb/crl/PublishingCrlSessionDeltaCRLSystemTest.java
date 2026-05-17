@@ -28,7 +28,8 @@ import java.util.Date;
 import java.util.Iterator;
 import java.util.Set;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.CaTestUtils;
 import org.cesecore.RoleUsingTestCase;
 import org.cesecore.authentication.tokens.AuthenticationToken;
@@ -71,7 +72,7 @@ import com.keyfactor.util.keys.KeyTools;
  */
 public class PublishingCrlSessionDeltaCRLSystemTest extends RoleUsingTestCase {
 
-    private static final Logger log = Logger.getLogger(PublishingCrlSessionDeltaCRLSystemTest.class);
+    private static final Logger log = LogManager.getLogger(PublishingCrlSessionDeltaCRLSystemTest.class);
     
     private static final String X509CADN = "CN=" + PublishingCrlSessionDeltaCRLSystemTest.class.getSimpleName();
     private static CA testx509ca;

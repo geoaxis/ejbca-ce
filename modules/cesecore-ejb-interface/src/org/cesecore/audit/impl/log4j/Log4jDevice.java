@@ -14,14 +14,16 @@ package org.cesecore.audit.impl.log4j;
 
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.Enumeration;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 
-import org.apache.log4j.Appender;
-import org.apache.log4j.Logger;
-import org.apache.log4j.spi.ErrorHandler;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.core.Appender;
+import org.apache.logging.log4j.core.ErrorHandler;
+import org.apache.logging.log4j.core.appender.AbstractAppender;
+import org.apache.logging.log4j.core.appender.DefaultErrorHandler;
 import org.cesecore.audit.AuditLogDevice;
 import org.cesecore.audit.AuditLogEntry;
 import org.cesecore.audit.audit.AuditExporter;
@@ -43,117 +45,128 @@ import org.cesecore.util.query.QueryCriteria;
 import com.keyfactor.util.keys.token.CryptoToken;
 
 /**
- * Simple implementation of (secure) audit that writes all log to Log4J.
- * 
+ * Simple implementation of (secure) audit that writes all log to Log4j.
+ *
  * This implementation does not comply to the CESeCore TSF regarding log protection and only provided as a compliment
  * to monitor operations or for use in high performance environments where compliance is not an issue.
- * 
- * @version $Id$
+ *
+ * <p>Replicates the legacy Log4j 1.x behavior of only wrapping appenders that
+ * carry an explicitly configured (non-default) {@link ErrorHandler}; Log4j 2
+ * appenders always have a {@link DefaultErrorHandler} attached, which is
+ * skipped here.
  */
 public class Log4jDevice implements AuditLogDevice {
 
-	private static final Logger LOG = Logger.getLogger(Log4jDevice.class);
-	private static final String UNSUPPORTED = Log4jDevice.class.getSimpleName() + " does not support query, verification or export operations.";
-	private final List<Log4jDeviceErrorHandler> errorHandlers = new ArrayList<Log4jDeviceErrorHandler>();
-	
-	public Log4jDevice() {
-		@SuppressWarnings("unchecked")
-        final Enumeration<Appender> enumeration = LOG.getAllAppenders();
-		while (enumeration.hasMoreElements()) {
-			final Appender appender = enumeration.nextElement();
-			final ErrorHandler errorHandler = appender.getErrorHandler();
-			if (errorHandler != null) {
-				final Log4jDeviceErrorHandler wrappedErrorHandler = new Log4jDeviceErrorHandler(errorHandler);
-				errorHandlers.add(wrappedErrorHandler);
-				appender.setErrorHandler(wrappedErrorHandler);
-			}
-		}
-	}
-	
-	private void assertNoErrors() throws AuditRecordStorageException {
-		for (final Log4jDeviceErrorHandler errorHandler : errorHandlers) {
-			if (!errorHandler.isOk()) {
-				throw new AuditRecordStorageException("A log4j device failed to log.");
-			}
-		}
-	}
+    private static final Logger LOG = LogManager.getLogger(Log4jDevice.class);
+    private static final String UNSUPPORTED = Log4jDevice.class.getSimpleName() + " does not support query, verification or export operations.";
+    private final List<Log4jDeviceErrorHandler> errorHandlers = new ArrayList<>();
 
-	@Override
-	public boolean isSupportingQueries() {
-		return false;
-	}
+    public Log4jDevice() {
+        if (LOG instanceof org.apache.logging.log4j.core.Logger) {
+            final org.apache.logging.log4j.core.Logger coreLogger = (org.apache.logging.log4j.core.Logger) LOG;
+            final Map<String, Appender> appenders = coreLogger.getAppenders();
+            for (final Appender appender : appenders.values()) {
+                if (!(appender instanceof AbstractAppender)) {
+                    continue;
+                }
+                final AbstractAppender abstractAppender = (AbstractAppender) appender;
+                final ErrorHandler current = abstractAppender.getHandler();
+                // Skip the default handler installed by AbstractAppender's constructor;
+                // only wrap explicitly-configured handlers, matching the legacy 1.x semantic.
+                if (current == null || current instanceof DefaultErrorHandler) {
+                    continue;
+                }
+                final Log4jDeviceErrorHandler wrappedErrorHandler = new Log4jDeviceErrorHandler(current);
+                errorHandlers.add(wrappedErrorHandler);
+                abstractAppender.setHandler(wrappedErrorHandler);
+            }
+        }
+    }
 
-	@Override
-	public void setEjbs(final Map<Class<?>, ?> ejbs) {
-		// Does not use any beans
-	}
+    private void assertNoErrors() throws AuditRecordStorageException {
+        for (final Log4jDeviceErrorHandler errorHandler : errorHandlers) {
+            if (!errorHandler.isOk()) {
+                throw new AuditRecordStorageException("A log4j device failed to log.");
+            }
+        }
+    }
 
-	@Override
-	public AuditLogExportReport exportAuditLogs(final AuthenticationToken token, final CryptoToken cryptoToken, final Date timestamp,
-			final boolean deleteAfterExport, final Map<String, Object> signatureDetails, final Properties properties, final Class<? extends AuditExporter> c) throws AuditLogExporterException {
-		throw new UnsupportedOperationException(UNSUPPORTED);
-	}
+    @Override
+    public boolean isSupportingQueries() {
+        return false;
+    }
 
-	@Override
-	public List<? extends AuditLogEntry> selectAuditLogs(final AuthenticationToken token, final int startIndex, final int max, final QueryCriteria criteria, final Properties properties) {
-		throw new UnsupportedOperationException(UNSUPPORTED);
-	}
+    @Override
+    public void setEjbs(final Map<Class<?>, ?> ejbs) {
+        // Does not use any beans
+    }
 
-	@Override
-	public AuditLogValidationReport verifyLogsIntegrity(final AuthenticationToken token, final Date date, final Properties properties) throws AuditLogValidatorException {
-		throw new UnsupportedOperationException(UNSUPPORTED);
-	}
+    @Override
+    public AuditLogExportReport exportAuditLogs(final AuthenticationToken token, final CryptoToken cryptoToken, final Date timestamp,
+            final boolean deleteAfterExport, final Map<String, Object> signatureDetails, final Properties properties, final Class<? extends AuditExporter> c) throws AuditLogExporterException {
+        throw new UnsupportedOperationException(UNSUPPORTED);
+    }
 
-	@Override
-	public void log(final TrustedTime trustedTime, final EventType eventType, final EventStatus eventStatus, final ModuleType module, final ServiceType service,
-			final String authToken, final String customId, final String searchDetail1, final String searchDetail2, final Map<String, Object> additionalDetails, Properties properties)
-			throws AuditRecordStorageException {
-	    // Log lines are usually between 117 and 1700 bytes. An initial length of 1024 will cover most of them, speeding things up.
-		final StringBuilder sb = new StringBuilder(1024);
-		if (trustedTime != null) {
-			sb.append(ValidityDate.formatAsISO8601(trustedTime.getTime(), ValidityDate.TIMEZONE_SERVER));
-		}
-		appendIfNotNull(sb, eventType);
-		appendIfNotNull(sb, eventStatus);
-		appendIfNotNull(sb, module);
-		appendIfNotNull(sb, service);
-		appendIfNotNull(sb, authToken);
-		appendIfNotNull(sb, customId);
-		appendIfNotNull(sb, searchDetail1);
-		appendIfNotNull(sb, searchDetail2);
-		if (additionalDetails != null) {
-			for (final String detail : additionalDetails.keySet()) {
-				if (sb.length()!=0) {
-					sb.append(';');
-				}
-				sb.append(detail).append('=');
-				final Object o = additionalDetails.get(detail);
-				if (o != null) {
-					sb.append(o.toString());
-				}
-			}
-		}
-		LOG.info(sb.toString());
-		assertNoErrors();
-	}
-	
-	// TODO: Not perfect for parsing, since any of the appended values might contain a ';' char
-	private void appendIfNotNull(final StringBuilder sb, final Object o) {
-		if (sb.length()!=0) {
-			sb.append(';');
-		}
-		if (o != null) {
-			sb.append(o.toString());
-		}
-	}
+    @Override
+    public List<? extends AuditLogEntry> selectAuditLogs(final AuthenticationToken token, final int startIndex, final int max, final QueryCriteria criteria, final Properties properties) {
+        throw new UnsupportedOperationException(UNSUPPORTED);
+    }
 
-	@Override
-	public void prepareReset() throws AuditLogResetException {
-		// No action required
-	}
+    @Override
+    public AuditLogValidationReport verifyLogsIntegrity(final AuthenticationToken token, final Date date, final Properties properties) throws AuditLogValidatorException {
+        throw new UnsupportedOperationException(UNSUPPORTED);
+    }
 
-	@Override
-	public void reset() throws AuditLogResetException {
-		// No action required
-	}
+    @Override
+    public void log(final TrustedTime trustedTime, final EventType eventType, final EventStatus eventStatus, final ModuleType module, final ServiceType service,
+            final String authToken, final String customId, final String searchDetail1, final String searchDetail2, final Map<String, Object> additionalDetails, Properties properties)
+            throws AuditRecordStorageException {
+        // Log lines are usually between 117 and 1700 bytes. An initial length of 1024 will cover most of them, speeding things up.
+        final StringBuilder sb = new StringBuilder(1024);
+        if (trustedTime != null) {
+            sb.append(ValidityDate.formatAsISO8601(trustedTime.getTime(), ValidityDate.TIMEZONE_SERVER));
+        }
+        appendIfNotNull(sb, eventType);
+        appendIfNotNull(sb, eventStatus);
+        appendIfNotNull(sb, module);
+        appendIfNotNull(sb, service);
+        appendIfNotNull(sb, authToken);
+        appendIfNotNull(sb, customId);
+        appendIfNotNull(sb, searchDetail1);
+        appendIfNotNull(sb, searchDetail2);
+        if (additionalDetails != null) {
+            for (final String detail : additionalDetails.keySet()) {
+                if (sb.length()!=0) {
+                    sb.append(';');
+                }
+                sb.append(detail).append('=');
+                final Object o = additionalDetails.get(detail);
+                if (o != null) {
+                    sb.append(o.toString());
+                }
+            }
+        }
+        LOG.info(sb.toString());
+        assertNoErrors();
+    }
+
+    // TODO: Not perfect for parsing, since any of the appended values might contain a ';' char
+    private void appendIfNotNull(final StringBuilder sb, final Object o) {
+        if (sb.length()!=0) {
+            sb.append(';');
+        }
+        if (o != null) {
+            sb.append(o.toString());
+        }
+    }
+
+    @Override
+    public void prepareReset() throws AuditLogResetException {
+        // No action required
+    }
+
+    @Override
+    public void reset() throws AuditLogResetException {
+        // No action required
+    }
 }

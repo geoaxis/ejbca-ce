@@ -49,7 +49,8 @@ import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.MutablePair;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.util.encoders.Hex;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authorization.AuthorizationDeniedException;
@@ -118,7 +119,7 @@ import org.ejbca.util.cert.OID;
 public class CAInterfaceBean implements Serializable {
 
 	private static final long serialVersionUID = 3L;
-	private static final Logger log = Logger.getLogger(CAInterfaceBean.class);
+	private static final Logger log = LogManager.getLogger(CAInterfaceBean.class);
 	private static final String LIST_SEPARATOR = ";";
 
 	public static final int PLACEHOLDER_CRYPTO_TOKEN_ID = 0;

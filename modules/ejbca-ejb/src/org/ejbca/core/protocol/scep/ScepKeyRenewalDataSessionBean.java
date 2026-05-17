@@ -20,7 +20,8 @@ import java.util.concurrent.TimeUnit;
 
 import com.keyfactor.util.CertTools;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AlwaysAllowLocalAuthenticationToken;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.UsernamePrincipal;
@@ -44,7 +45,7 @@ import jakarta.persistence.PersistenceContext;
 @TransactionAttribute(TransactionAttributeType.REQUIRED)
 public class ScepKeyRenewalDataSessionBean implements ScepKeyRenewalDataSessionLocal, ScepKeyRenewalDataSessionRemote {
 
-	private static final Logger log = Logger.getLogger(ScepKeyRenewalDataSessionBean.class);
+	private static final Logger log = LogManager.getLogger(ScepKeyRenewalDataSessionBean.class);
 
 	@PersistenceContext(unitName = CesecoreConfiguration.PERSISTENCE_UNIT)
 	private EntityManager entityManager;

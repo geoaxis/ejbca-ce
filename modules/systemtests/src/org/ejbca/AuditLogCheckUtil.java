@@ -18,13 +18,14 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.audit.AuditLogEntry;
 import org.cesecore.audit.enums.EventTypes;
 
 public class AuditLogCheckUtil {
     
-    private static final Logger log = Logger.getLogger(AuditLogCheckUtil.class);
+    private static final Logger log = LogManager.getLogger(AuditLogCheckUtil.class);
     
     // different params for server and audit log
     // case insensitive: do not use 'CA' here as too short

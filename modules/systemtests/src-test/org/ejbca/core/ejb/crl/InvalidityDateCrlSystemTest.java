@@ -28,7 +28,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1GeneralizedTime;
 import org.bouncycastle.asn1.x509.Extension;
 import org.cesecore.authentication.tokens.AuthenticationToken;
@@ -74,7 +75,7 @@ import com.keyfactor.util.keys.KeyTools;
 
 public class InvalidityDateCrlSystemTest {
 
-    private static final Logger log = Logger.getLogger(InvalidityDateCrlSystemTest.class);
+    private static final Logger log = LogManager.getLogger(InvalidityDateCrlSystemTest.class);
 
     private static final String TEST_NAME = "InvalidityDateCrlSystemTest";
     private static final String TEST_CA = TEST_NAME + "_CA";

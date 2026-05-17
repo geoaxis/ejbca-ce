@@ -46,7 +46,8 @@ import org.apache.http.client.methods.CloseableHttpResponse;
 import org.apache.http.client.methods.HttpPost;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.message.BasicNameValuePair;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.json.simple.JSONObject;
 import org.json.simple.JSONValue;
 
@@ -56,7 +57,7 @@ import org.json.simple.JSONValue;
  * registrations/<client ID>/Certificates & Secrets"
  */
 public class AzureCertificateAuthenticator extends AzureAuthenticator {
-    private Logger logger = Logger.getLogger(getClass());
+    private Logger logger = LogManager.getLogger(getClass());
 
     private final String tenantID;
     private final String clientID;

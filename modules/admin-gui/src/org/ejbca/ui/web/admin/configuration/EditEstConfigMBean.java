@@ -27,7 +27,8 @@ import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
 import org.apache.commons.lang3.math.NumberUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.cesecore.certificates.ca.CAInfo;
@@ -56,7 +57,7 @@ public class EditEstConfigMBean extends BaseManagedBean implements Serializable 
 
     private static final String HIDDEN_PWD = "**********";
 
-    private static Logger log = Logger.getLogger(EditEstConfigMBean.class);
+    private static Logger log = LogManager.getLogger(EditEstConfigMBean.class);
 
     // UniqueIdentifier is left out, because we don't want people to use that
     private static final List<String> dnfields = Arrays.asList("CN", "UID", "OU", "O", "L", "ST", "DC", "C", "emailAddress", "SN", "givenName", "initials", "surname", "title",

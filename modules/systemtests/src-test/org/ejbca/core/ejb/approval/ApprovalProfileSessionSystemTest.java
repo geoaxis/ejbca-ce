@@ -20,7 +20,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.UsernamePrincipal;
 import org.cesecore.authorization.AuthorizationDeniedException;
@@ -40,7 +41,7 @@ import org.junit.Test;
 
 public class ApprovalProfileSessionSystemTest {
 
-    private static final Logger LOG = Logger.getLogger(ApprovalProfileSessionSystemTest.class);
+    private static final Logger LOG = LogManager.getLogger(ApprovalProfileSessionSystemTest.class);
 
     private final AuthenticationToken alwaysAllowToken = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal("ApprovalProfileTest"));
 

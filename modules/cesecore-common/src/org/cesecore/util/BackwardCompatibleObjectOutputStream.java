@@ -19,14 +19,15 @@ import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * An extended ObjectOutputStream that allows classes to be renamed before serializing them.
  */
 public class BackwardCompatibleObjectOutputStream extends ObjectOutputStream {
 
-    private static final Logger log = Logger.getLogger(BackwardCompatibleObjectOutputStream.class);
+    private static final Logger log = LogManager.getLogger(BackwardCompatibleObjectOutputStream.class);
 
     private SerializedStringReplacingOutputStream replacingOutputStream;
     private Map<String, String> renameMap = null;

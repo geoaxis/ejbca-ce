@@ -19,7 +19,8 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 
 import org.apache.commons.io.FileUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.SystemTestsConfiguration;
 import org.cesecore.util.EjbRemoteHelper;
 import org.ejbca.config.WebConfiguration;
@@ -38,7 +39,7 @@ import org.junit.rules.Timeout;
  */
 public class HealthCheckTestCommandSystemTest {
 
-    private static final Logger log = Logger.getLogger(HealthCheckTestCommandSystemTest.class);
+    private static final Logger log = LogManager.getLogger(HealthCheckTestCommandSystemTest.class);
 
     private static final int HEAD_ERROR_LOG_LINES = 20;
 

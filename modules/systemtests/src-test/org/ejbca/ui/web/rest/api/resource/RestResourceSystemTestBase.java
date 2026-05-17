@@ -44,7 +44,8 @@ import jakarta.ws.rs.client.WebTarget;
 import org.apache.http.client.HttpClient;
 import org.apache.http.conn.ssl.NoopHostnameVerifier;
 import org.apache.http.impl.client.HttpClients;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.CaTestUtils;
 import org.cesecore.SystemTestsConfiguration;
 import org.cesecore.authentication.tokens.AuthenticationToken;
@@ -128,7 +129,7 @@ import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
  */
 public class RestResourceSystemTestBase {
 
-    private static final Logger log = Logger.getLogger(RestResourceSystemTestBase.class);
+    private static final Logger log = LogManager.getLogger(RestResourceSystemTestBase.class);
     // Shared EJB instances
     protected static final ApprovalExecutionSessionRemote approvalExecutionSession = EjbRemoteHelper.INSTANCE.getRemoteSession(ApprovalExecutionSessionRemote.class);
     protected static final ApprovalSessionRemote approvalSession = EjbRemoteHelper.INSTANCE.getRemoteSession(ApprovalSessionRemote.class);

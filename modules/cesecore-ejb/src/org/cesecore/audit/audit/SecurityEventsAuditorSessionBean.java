@@ -26,7 +26,8 @@ import jakarta.ejb.Stateless;
 import jakarta.ejb.TransactionAttribute;
 import jakarta.ejb.TransactionAttributeType;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.audit.AuditDevicesConfig;
 import org.cesecore.audit.AuditLogEntry;
 import org.cesecore.audit.impl.integrityprotected.IntegrityProtectedAuditorSessionLocal;
@@ -49,7 +50,7 @@ import com.keyfactor.util.keys.token.CryptoToken;
 @TransactionAttribute(TransactionAttributeType.REQUIRED)
 public class SecurityEventsAuditorSessionBean implements SecurityEventsAuditorSessionLocal, SecurityEventsAuditorSessionRemote {
 	
-	private static final Logger LOG = Logger.getLogger(SecurityEventsAuditorSessionBean.class);
+	private static final Logger LOG = LogManager.getLogger(SecurityEventsAuditorSessionBean.class);
 
     @EJB
     private AuthorizationSessionLocal authorizationSession;

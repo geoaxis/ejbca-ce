@@ -34,7 +34,8 @@ import org.apache.http.entity.BasicHttpEntity;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.message.BasicHeader;
 import org.apache.http.message.BasicStatusLine;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.easymock.Capture;
 import org.easymock.EasyMock;
 import org.junit.Before;
@@ -45,7 +46,7 @@ import org.junit.Test;
  */
 public class OAuthUserInfoRequestUnitTest {
 
-    private static final Logger log = Logger.getLogger(OAuthUserInfoRequestUnitTest.class);
+    private static final Logger log = LogManager.getLogger(OAuthUserInfoRequestUnitTest.class);
 
     private static final String USERINFO_ENDPOINT_URI = "https://authserver.test/userinfo";
     private static final String RESPONSE_MIMETYPE = "application/json; charset=UTF-8";

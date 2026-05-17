@@ -19,7 +19,8 @@ import static org.junit.Assert.assertTrue;
 import java.util.ArrayList;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.jce.X509KeyUsage;
 import org.cesecore.CaTestUtils;
 import org.cesecore.certificates.ca.CaSessionRemote;
@@ -41,7 +42,7 @@ import com.keyfactor.util.CryptoProviderTools;
  */
 public class CmpUpdateCommandSystemTest extends CmpTestCase{
     
-    private static final Logger log = Logger.getLogger(CmpUpdateCommandSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CmpUpdateCommandSystemTest.class);
     private  CmpConfiguration cmpConfiguration;
     private final static String ALIAS = "DefaultProfileSystemTestConfAlias";
 

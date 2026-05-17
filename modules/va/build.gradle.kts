@@ -14,7 +14,7 @@ dependencies {
     compileOnly(libs.bcprov)
     compileOnly(libs.bctls)
     compileOnly(libs.bcutil)
-    compileOnly(libs.log4j.v12.api)
+    compileOnly(libs.log4j.api)
     compileOnly(libs.commons.lang)
     compileOnly(libs.x509.common.util)
 }

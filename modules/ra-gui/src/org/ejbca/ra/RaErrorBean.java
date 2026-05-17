@@ -22,7 +22,8 @@ import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.ejbca.core.model.era.RaMasterBackendUnavailableException;
 import org.ejbca.ra.jsfext.RaExceptionHandlerFactory;
 
@@ -35,7 +36,7 @@ import org.ejbca.ra.jsfext.RaExceptionHandlerFactory;
 public class RaErrorBean implements Serializable {
 
     private static final long serialVersionUID = 1L;
-    private static final Logger log = Logger.getLogger(RaErrorBean.class);
+    private static final Logger log = LogManager.getLogger(RaErrorBean.class);
 
     @Inject
     private RaLocaleBean raLocaleBean;

@@ -31,7 +31,8 @@ import com.keyfactor.util.keys.token.CryptoTokenAuthenticationFailedException;
 import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
 import com.keyfactor.util.string.StringConfigurationCache;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.x509.Extension;
 import org.bouncycastle.asn1.x509.Extensions;
 import org.bouncycastle.asn1.x509.ExtensionsGenerator;
@@ -80,7 +81,7 @@ import static org.junit.Assume.assumeTrue;
  */
 public class EstRAModeBasicSystemTest extends EstTestCase {
 
-    private static final Logger log = Logger.getLogger(EstRAModeBasicSystemTest.class);
+    private static final Logger log = LogManager.getLogger(EstRAModeBasicSystemTest.class);
 
     private static final String TESTCA_NAME = EstRAModeBasicSystemTest.class.getSimpleName();
     protected static final String EEP_NAME_FOR_SAN_TEST = "EST_TEST_EEP_NAME_FOR_SAN";

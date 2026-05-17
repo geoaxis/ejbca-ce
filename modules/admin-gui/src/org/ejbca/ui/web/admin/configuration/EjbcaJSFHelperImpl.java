@@ -15,7 +15,8 @@ package org.ejbca.ui.web.admin.configuration;
 import java.nio.charset.StandardCharsets;
 import java.time.Year;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.ejbca.config.GlobalConfiguration;
@@ -44,7 +45,7 @@ public class EjbcaJSFHelperImpl implements EjbcaJSFHelper {
 
 	private static final long serialVersionUID = 1L;
 
-    private static final Logger log = Logger.getLogger(EjbcaJSFHelperImpl.class);
+    private static final Logger log = LogManager.getLogger(EjbcaJSFHelperImpl.class);
 		
 	private EjbcaJSFLanguageResource text = null;
 	private EjbcaJSFImageResource image = null;

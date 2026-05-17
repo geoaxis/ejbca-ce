@@ -16,7 +16,8 @@ import static org.junit.Assert.assertEquals;
 
 import java.security.cert.Certificate;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.junit.Test;
 
 import com.keyfactor.util.Base64;
@@ -27,7 +28,7 @@ import com.keyfactor.util.CertTools;
  */
 public class SubjectDirAttrExtensionUnitTest {
     
-    private static Logger log = Logger.getLogger(SubjectDirAttrExtensionUnitTest.class);
+    private static Logger log = LogManager.getLogger(SubjectDirAttrExtensionUnitTest.class);
 
 
     private static byte[] subjDirAttrCert = Base64.decode(("MIIGmTCCBYGgAwIBAgIQGMYCpWmOBXXOL2ODrM8FHzANBgkqhkiG9w0BAQUFADBx"

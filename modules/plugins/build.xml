@@ -76,7 +76,7 @@
 
     <target name="tests-compile" depends="compile">
         <mkdir dir="${plugins.build-test.dir}" />
-        <copy file="${log4j.test.file}" tofile="${plugins.build-test.dir}/log4j.xml" failonerror="true"/>
+        <copy file="${log4j.test.file}" tofile="${plugins.build-test.dir}/log4j2.xml" failonerror="true"/>
         <copy todir="${plugins.build-test.dir}" failonerror="true">
             <fileset dir="${ejbca.home}/src" includes="intresources/**"/>
             <fileset dir="${ejbca.home}/src/java/" includes="defaultvalues.properties"/>

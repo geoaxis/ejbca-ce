@@ -37,7 +37,8 @@ import com.keyfactor.util.crypto.algorithm.AlgorithmTools;
 import com.keyfactor.util.crypto.algorithm.SignatureParameter;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.ASN1EncodableVector;
 import org.bouncycastle.asn1.ASN1InputStream;
@@ -103,7 +104,7 @@ public class CmpResponseMessage implements CertificateResponseMessage {
      */
     static final long serialVersionUID = 10003L;
 
-    private static final Logger log = Logger.getLogger(CmpResponseMessage.class);
+    private static final Logger log = LogManager.getLogger(CmpResponseMessage.class);
 
     /** The encoded response message */
     private byte[] responseMessage = null;

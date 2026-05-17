@@ -20,8 +20,10 @@ import static org.junit.Assert.fail;
 
 import java.util.Random;
 
-import org.apache.log4j.Level;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.core.config.Configurator;
 import org.junit.Test;
 
 /**
@@ -30,7 +32,7 @@ import org.junit.Test;
  */
 public final class ConcurrentCacheUnitTest {
 
-    private static final Logger log = Logger.getLogger(ConcurrentCacheUnitTest.class);
+    private static final Logger log = LogManager.getLogger(ConcurrentCacheUnitTest.class);
 
     // Internal IDs for threads
     private static final int THREAD_ONE = 101;
@@ -185,8 +187,8 @@ public final class ConcurrentCacheUnitTest {
     public void testRandomMultiThreaded() throws InterruptedException {
         log.trace(">testRandomMultiThreaded");
         // This tests outputs as LOT of debug/trace messages. JUnit even runs out of heap space if those are enabled.
-        Logger.getRootLogger().setLevel(Level.INFO);
-        Logger.getLogger(ConcurrentCache.class).setLevel(Level.INFO);
+        Configurator.setRootLevel(Level.INFO);
+        Configurator.setLevel(ConcurrentCache.class.getName(), Level.INFO);
         try {
             final ConcurrentCache<String,Integer> cache = new ConcurrentCache<>();
             cache.setMaxEntries(20);
@@ -232,8 +234,8 @@ public final class ConcurrentCacheUnitTest {
             // Preferably, the log level should be restored to the original value,
             // but neither of the getLevel/getEffectiveLevel methods return the correct value
             // so we hard-code Level.TRACE here.
-            Logger.getRootLogger().setLevel(Level.TRACE);
-            Logger.getLogger(ConcurrentCache.class).setLevel(Level.TRACE);
+            Configurator.setRootLevel(Level.TRACE);
+            Configurator.setLevel(ConcurrentCache.class.getName(), Level.TRACE);
             log.trace("<testRandomMultiThreaded");
         }
     }
@@ -251,7 +253,7 @@ public final class ConcurrentCacheUnitTest {
         ConcurrentCache<String,Integer>.Entry entry;
         
         try {
-            Logger.getLogger(ConcurrentCache.class).setLevel(Level.INFO);
+            Configurator.setLevel(ConcurrentCache.class.getName(), Level.INFO);
             // Create initial entries
             log.debug("Creating initial entries");
             for (int i = 0; i < MAXENTRIES; i++) {
@@ -292,7 +294,7 @@ public final class ConcurrentCacheUnitTest {
             // Cleanup should have run now
             cache.checkNumberOfEntries(MIN_ENTRIES_AFTER_CLEANUP, MAXENTRIES-1);
         } finally {
-            Logger.getLogger(ConcurrentCache.class).setLevel(Level.TRACE);
+            Configurator.setLevel(ConcurrentCache.class.getName(), Level.TRACE);
             log.trace("<testMaxEntries");
         }
     }

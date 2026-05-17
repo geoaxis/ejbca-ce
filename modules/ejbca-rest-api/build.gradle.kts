@@ -14,7 +14,7 @@ dependencies {
     compileOnly(libs.bctls)
     compileOnly(libs.bcutil)
     compileOnly(libs.commons.fileupload2)
-    compileOnly(libs.log4j.v12.api)
+    compileOnly(libs.log4j.api)
     compileOnly(libs.jakartaee.api)
     compileOnly(libs.x509.common.util)
     implementation(project(path = ":modules:ejbca-rest-common", configuration = "archives"))

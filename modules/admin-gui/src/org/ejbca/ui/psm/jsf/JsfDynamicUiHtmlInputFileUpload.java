@@ -19,14 +19,15 @@ import java.beans.PropertyChangeListener;
 
 import jakarta.faces.component.html.HtmlInputFile;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.util.ui.DynamicUiComponent;
 import org.cesecore.util.ui.DynamicUiProperty;
 
 public class JsfDynamicUiHtmlInputFileUpload extends HtmlInputFile implements DynamicUiComponent, PropertyChangeListener {
 
     /** Class logger. */
-    private static final Logger log = Logger.getLogger(JsfDynamicUiHtmlInputFileUpload.class);
+    private static final Logger log = LogManager.getLogger(JsfDynamicUiHtmlInputFileUpload.class);
 
     /** DynamicUIProperty reference. */
     private DynamicUiProperty<?> dynamicUiProperty;

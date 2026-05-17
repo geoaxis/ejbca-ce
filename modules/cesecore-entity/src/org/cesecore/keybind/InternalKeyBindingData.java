@@ -29,7 +29,8 @@ import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.dbprotection.DatabaseProtectionException;
 import org.cesecore.dbprotection.ProtectedData;
 import org.cesecore.dbprotection.ProtectionStringBuilder;
@@ -49,7 +50,7 @@ import com.keyfactor.util.StringTools;
 public class InternalKeyBindingData extends ProtectedData implements Serializable {
 
     private static final long serialVersionUID = 1L;
-    private static final Logger log = Logger.getLogger(InternalKeyBindingData.class);
+    private static final Logger log = LogManager.getLogger(InternalKeyBindingData.class);
 
     private int id;                 // Internal and static over time representation when referencing this object
     private String name;            // A human friendly representation of this object

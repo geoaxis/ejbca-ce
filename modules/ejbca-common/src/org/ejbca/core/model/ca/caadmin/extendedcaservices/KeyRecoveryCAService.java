@@ -22,7 +22,8 @@ import java.util.LinkedHashMap;
 import java.util.Optional;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.KeyEncryptionPaddingAlgorithm;
 import org.cesecore.certificates.ca.CA;
 import org.cesecore.certificates.ca.catoken.CATokenConstants;
@@ -51,7 +52,7 @@ import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
 public class KeyRecoveryCAService extends ExtendedCAService implements Serializable {
 
 	private static final long serialVersionUID = 2400252746958812175L;
-    private static Logger log = Logger.getLogger(KeyRecoveryCAService.class);
+    private static Logger log = LogManager.getLogger(KeyRecoveryCAService.class);
 	/** Internal localization of logs and errors */
 	private static final InternalEjbcaResources intres = InternalEjbcaResources.getInstance();
 

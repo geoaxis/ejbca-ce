@@ -18,7 +18,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.config.CesecoreConfiguration;
 import org.cesecore.internal.InternalResources;
 
@@ -69,7 +70,7 @@ import com.keyfactor.util.RandomHelper;
  */
 public class SernoGeneratorRandom implements SernoGenerator {
     /** Log4j instance */
-    private static final Logger log = Logger.getLogger(SernoGeneratorRandom.class);
+    private static final Logger log = LogManager.getLogger(SernoGeneratorRandom.class);
     /** Internal localization of logs and errors */
     private static final InternalResources intres = InternalResources.getInstance();
 

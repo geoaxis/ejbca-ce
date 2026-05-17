@@ -13,7 +13,8 @@
 
 package org.ejbca.core.ejb.ra;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.audit.AuditLogEntry;
 import org.cesecore.audit.impl.integrityprotected.IntegrityProtectedDevice;
 import org.cesecore.authentication.tokens.AuthenticationToken;
@@ -69,7 +70,7 @@ import static org.junit.Assert.fail;
  */
 public class EndEntityManagementSystemTest extends CaTestCase {
 
-    private static final Logger log = Logger.getLogger(EndEntityManagementSystemTest.class);
+    private static final Logger log = LogManager.getLogger(EndEntityManagementSystemTest.class);
     private static final AuthenticationToken admin = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal("UserDataTest"));
 
     private static final String PROFILE_CACHE_NAME_1 = "TESTEEPROFCACHE1";

@@ -25,12 +25,13 @@ import org.apache.http.client.methods.CloseableHttpResponse;
 import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.utils.URIBuilder;
 import org.apache.http.impl.client.CloseableHttpClient;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.json.simple.JSONObject;
 import org.json.simple.JSONValue;
 
 public class AzureManagedIdentityAuthenticator extends AzureAuthenticator {
-    private Logger logger = Logger.getLogger(getClass());
+    private Logger logger = LogManager.getLogger(getClass());
     final private HttpClientWithProxySupport client;
 
     public AzureManagedIdentityAuthenticator(String azureLoginUrl, HttpClientWithProxySupport client) {

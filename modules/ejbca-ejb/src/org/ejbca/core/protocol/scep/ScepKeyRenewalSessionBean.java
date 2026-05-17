@@ -26,7 +26,8 @@ import jakarta.ejb.TimerService;
 import jakarta.ejb.TransactionAttribute;
 import jakarta.ejb.TransactionAttributeType;
 import jakarta.transaction.SystemException;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.configuration.GlobalConfigurationSessionLocal;
 import org.ejbca.config.AvailableProtocolsConfiguration;
 
@@ -34,7 +35,7 @@ import org.ejbca.config.AvailableProtocolsConfiguration;
 @TransactionAttribute(TransactionAttributeType.REQUIRED)
 public class ScepKeyRenewalSessionBean implements ScepKeyRenewalSessionLocal, ScepKeyRenewalSessionRemote{
 
-	private static final Logger log = Logger.getLogger(ScepKeyRenewalSessionBean.class);
+	private static final Logger log = LogManager.getLogger(ScepKeyRenewalSessionBean.class);
 
 	private static final String JOB_NAME = "ScepKeyRenewal";
 

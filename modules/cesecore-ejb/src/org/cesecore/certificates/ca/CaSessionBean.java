@@ -33,7 +33,8 @@ import java.util.TreeSet;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.util.encoders.Hex;
 import org.cesecore.audit.enums.EventStatus;
 import org.cesecore.audit.enums.EventTypes;
@@ -89,7 +90,7 @@ import jakarta.persistence.TypedQuery;
 @TransactionAttribute(TransactionAttributeType.REQUIRED)
 public class CaSessionBean implements CaSessionLocal, CaSessionRemote {
 
-    private static final Logger log = Logger.getLogger(CaSessionBean.class);
+    private static final Logger log = LogManager.getLogger(CaSessionBean.class);
 
     /* Internal localization of logs and errors */
     private static final InternalResources intres = InternalResources.getInstance();

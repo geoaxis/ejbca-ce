@@ -31,7 +31,8 @@ import java.io.UnsupportedEncodingException;
 import java.security.SecureRandom;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.config.CesecoreConfiguration;
 
 import com.keyfactor.util.RandomHelper;
@@ -85,7 +86,7 @@ import com.keyfactor.util.RandomHelper;
  * @version $Id$
  */
 public class BCrypt {
-	private static final Logger log = Logger.getLogger(BCrypt.class);
+	private static final Logger log = LogManager.getLogger(BCrypt.class);
 
 	// BCrypt parameters
 	private static final int GENSALT_DEFAULT_LOG2_ROUNDS = 10;

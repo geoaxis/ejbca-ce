@@ -38,7 +38,8 @@ import com.keyfactor.util.Base64;
 import com.keyfactor.util.CertTools;
 import com.keyfactor.util.crypto.algorithm.AlgorithmTools;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.DERNull;
 import org.bouncycastle.asn1.DEROctetString;
@@ -92,7 +93,7 @@ public class ScepResponseMessage implements CertificateResponseMessage {
      */
     static final long serialVersionUID = 2016710353393853879L;
 
-    private static Logger log = Logger.getLogger(ScepResponseMessage.class);
+    private static Logger log = LogManager.getLogger(ScepResponseMessage.class);
 
     /** The encoded response message */
     private byte[] responseMessage = null;

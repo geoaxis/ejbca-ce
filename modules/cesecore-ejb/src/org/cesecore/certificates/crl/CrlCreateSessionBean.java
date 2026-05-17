@@ -25,7 +25,8 @@ import jakarta.ejb.Stateless;
 import jakarta.ejb.TransactionAttribute;
 import jakarta.ejb.TransactionAttributeType;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.cert.X509CRLHolder;
 import org.bouncycastle.util.encoders.Hex;
 import org.cesecore.audit.enums.EventStatus;
@@ -58,7 +59,7 @@ import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
 @TransactionAttribute(TransactionAttributeType.REQUIRED)
 public class CrlCreateSessionBean implements CrlCreateSessionLocal, CrlCreateSessionRemote {
 
-    private static final Logger log = Logger.getLogger(CrlCreateSessionBean.class);
+    private static final Logger log = LogManager.getLogger(CrlCreateSessionBean.class);
     /** Internal localization of logs and errors */
     private static final InternalResources intres = InternalResources.getInstance();
     

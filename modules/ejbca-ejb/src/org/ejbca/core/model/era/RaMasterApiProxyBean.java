@@ -49,7 +49,8 @@ import java.util.Set;
 import java.util.TreeMap;
 
 import org.apache.commons.lang.ArrayUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.bouncycastle.operator.OperatorCreationException;
@@ -171,7 +172,7 @@ import jakarta.ejb.TransactionManagementType;
 @Lock(LockType.READ)
 public class RaMasterApiProxyBean implements RaMasterApiProxyBeanLocal {
 
-    private static final Logger log = Logger.getLogger(RaMasterApiProxyBean.class);
+    private static final Logger log = LogManager.getLogger(RaMasterApiProxyBean.class);
 
     @EJB
     private RaMasterApiSessionLocal raMasterApiSession;

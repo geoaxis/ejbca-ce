@@ -24,7 +24,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.audit.AuditLogEntry;
 import org.cesecore.audit.impl.integrityprotected.IntegrityProtectedDevice;
 import org.cesecore.authentication.tokens.AuthenticationToken;
@@ -73,7 +74,7 @@ import com.keyfactor.util.keys.KeyTools;
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class EndEntityManagementSessionAuditLogRedactSystemTest extends CaTestCase {
     
-    private static final Logger log = Logger.getLogger(EndEntityManagementSessionAuditLogRedactSystemTest.class);
+    private static final Logger log = LogManager.getLogger(EndEntityManagementSessionAuditLogRedactSystemTest.class);
     
     private final static String DEVICE_NAME = IntegrityProtectedDevice.class.getSimpleName();
     private static final EjbcaAuditorTestSessionRemote ejbcaAuditorSession = EjbRemoteHelper.INSTANCE.getRemoteSession(EjbcaAuditorTestSessionRemote.class, EjbRemoteHelper.MODULE_TEST);

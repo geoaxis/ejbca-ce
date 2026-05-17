@@ -12,66 +12,48 @@
  *************************************************************************/
 package org.cesecore.audit.impl.log4j;
 
-import org.apache.log4j.Appender;
-import org.apache.log4j.Logger;
-import org.apache.log4j.spi.ErrorHandler;
-import org.apache.log4j.spi.LoggingEvent;
+import org.apache.logging.log4j.core.ErrorHandler;
+import org.apache.logging.log4j.core.LogEvent;
 
 /**
- * Custom wrapper for Log4J ErrorHandler, so we can check if logging was successful or not.
- * 
- * @version $Id$
+ * Wraps a Log4j 2 {@link ErrorHandler} so the audit device can detect that an
+ * appender failed to log. After a write, {@link #isOk()} reports (and resets)
+ * whether any error path was invoked since the last check.
  */
 public class Log4jDeviceErrorHandler implements ErrorHandler {
-	
-	private boolean ok = true;
-	
-	private final ErrorHandler errorHandler;
-	
-	public Log4jDeviceErrorHandler(final ErrorHandler errorHandler) {
-		this.errorHandler = errorHandler;
-	}
-	
-	/** @return true if this error handler has not been invoked since last call to this method. */
-	public boolean isOk() {
-		if (ok) {
-			return true;
-		}
-		ok = true;	// Reset
-		return false;
-	}
 
-	@Override
-	public void error(final String arg0) {
-		errorHandler.error(arg0);
-		ok = false;
-	}
+    private boolean ok = true;
 
-	@Override
-	public void error(final String arg0, final Exception arg1, final int arg2) {
-		errorHandler.error(arg0, arg1, arg2);
-		ok = false;
-	}
+    private final ErrorHandler delegate;
 
-	@Override
-	public void error(final String arg0, final Exception arg1, final int arg2, final LoggingEvent arg3) {
-		errorHandler.error(arg0, arg1, arg2, arg3);
-		ok = false;
-	}
+    public Log4jDeviceErrorHandler(final ErrorHandler delegate) {
+        this.delegate = delegate;
+    }
 
-	@Override
-	public void setAppender(final Appender arg0) {
-		errorHandler.setAppender(arg0);
-	}
+    /** @return true if no error has been reported since the previous call to this method. */
+    public boolean isOk() {
+        if (ok) {
+            return true;
+        }
+        ok = true; // reset
+        return false;
+    }
 
-	@Override
-	public void setBackupAppender(final Appender arg0) {
-		errorHandler.setBackupAppender(arg0);
-	}
+    @Override
+    public void error(final String msg) {
+        delegate.error(msg);
+        ok = false;
+    }
 
-	@Override
-	public void setLogger(final Logger arg0) {
-		errorHandler.setLogger(arg0);
-	}
+    @Override
+    public void error(final String msg, final Throwable t) {
+        delegate.error(msg, t);
+        ok = false;
+    }
 
+    @Override
+    public void error(final String msg, final LogEvent event, final Throwable t) {
+        delegate.error(msg, event, t);
+        ok = false;
+    }
 }

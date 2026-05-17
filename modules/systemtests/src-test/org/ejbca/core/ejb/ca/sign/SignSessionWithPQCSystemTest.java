@@ -25,7 +25,8 @@ import com.keyfactor.util.certificate.SimpleCertGenerator;
 import com.keyfactor.util.crypto.algorithm.AlgorithmConstants;
 import com.keyfactor.util.keys.KeyTools;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1Encoding;
 import org.bouncycastle.asn1.ASN1OutputStream;
 import org.bouncycastle.asn1.DERSet;
@@ -83,7 +84,7 @@ import static org.junit.Assert.fail;
  */
 public class SignSessionWithPQCSystemTest extends SignSessionCommon {
 
-    private static final Logger log = Logger.getLogger(SignSessionWithPQCSystemTest.class);
+    private static final Logger log = LogManager.getLogger(SignSessionWithPQCSystemTest.class);
 
     private static final AuthenticationToken internalAdmin = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal(
             "PQCSignSessionTest"));

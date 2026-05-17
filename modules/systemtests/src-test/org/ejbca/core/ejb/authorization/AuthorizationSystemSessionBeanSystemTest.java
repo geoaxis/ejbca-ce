@@ -22,7 +22,8 @@ import java.security.cert.X509Certificate;
 import java.util.Arrays;
 import java.util.Random;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.WebTestUtils;
 import org.cesecore.authentication.AuthenticationFailedException;
 import org.cesecore.authorization.AuthorizationDeniedException;
@@ -52,7 +53,7 @@ import com.keyfactor.util.keys.KeyTools;
  */
 public class AuthorizationSystemSessionBeanSystemTest {
 
-    private static final Logger log = Logger.getLogger(AuthorizationSystemSessionBeanSystemTest.class);
+    private static final Logger log = LogManager.getLogger(AuthorizationSystemSessionBeanSystemTest.class);
 
     private AuthorizationSystemSessionRemote authorizationSystemSession = EjbRemoteHelper.INSTANCE.getRemoteSession(AuthorizationSystemSessionRemote.class);
     private RoleInitializationSessionRemote roleInitializationSession = EjbRemoteHelper.INSTANCE.getRemoteSession(RoleInitializationSessionRemote.class,

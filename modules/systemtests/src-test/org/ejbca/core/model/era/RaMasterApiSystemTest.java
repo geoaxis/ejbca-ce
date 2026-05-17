@@ -35,7 +35,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -51,7 +52,7 @@ import com.keyfactor.util.test.MethodApiDescriptor;
  */
 public class RaMasterApiSystemTest {
 
-    private static final Logger log = Logger.getLogger(RaMasterApiSystemTest.class);
+    private static final Logger log = LogManager.getLogger(RaMasterApiSystemTest.class);
 
     private enum EjbcaVersion implements ApiVersion {
         EJBCA_8_3_0("classes_in_8_3_0.txt"),

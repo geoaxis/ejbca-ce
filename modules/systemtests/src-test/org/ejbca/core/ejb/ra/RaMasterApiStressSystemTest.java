@@ -23,7 +23,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
 import org.apache.commons.lang.time.StopWatch;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1EncodableVector;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.DEROctetString;
@@ -72,7 +73,7 @@ import com.keyfactor.util.keys.KeyTools;
 @Ignore("Takes a very long time to complete")
 public class RaMasterApiStressSystemTest extends CaTestCase {
 
-	private static final Logger log = Logger.getLogger(RaMasterApiStressSystemTest.class);
+	private static final Logger log = LogManager.getLogger(RaMasterApiStressSystemTest.class);
 
 	private static final String USERNAME_PREFIX = "RaMasterApiStressSystemTest";
     private static final String PASSWORD = USERNAME_PREFIX;

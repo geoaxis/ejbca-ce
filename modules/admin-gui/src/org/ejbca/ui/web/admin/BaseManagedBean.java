@@ -34,7 +34,8 @@ import jakarta.faces.model.SelectItem;
 import jakarta.servlet.http.HttpServletRequest;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.ejbca.core.ejb.approval.ApprovalProfileSession;
@@ -49,7 +50,7 @@ import org.ejbca.util.SelectItemComparator;
 public abstract class BaseManagedBean implements Serializable {
 
     private static final long serialVersionUID = -8019234011853194880L;
-    private static final Logger log = Logger.getLogger(BaseManagedBean.class);
+    private static final Logger log = LogManager.getLogger(BaseManagedBean.class);
 
     private static final Map<String, Map<String, Object>> publicConstantCache = new ConcurrentHashMap<>();
 

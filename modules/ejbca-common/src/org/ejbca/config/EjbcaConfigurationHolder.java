@@ -40,7 +40,8 @@ import org.apache.commons.configuration2.event.EventListener;
 import org.apache.commons.configuration2.ex.ConfigurationException;
 import org.apache.commons.configuration2.reloading.ReloadingController;
 import org.apache.commons.lang3.concurrent.BasicThreadFactory;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.config.ConfigurationHolder;
 
 /**
@@ -57,7 +58,7 @@ import org.cesecore.config.ConfigurationHolder;
  */
 public final class EjbcaConfigurationHolder {
 
-	private static final Logger log = Logger.getLogger(EjbcaConfigurationHolder.class);
+	private static final Logger log = LogManager.getLogger(EjbcaConfigurationHolder.class);
 
 	private static CompositeConfiguration config = null;
 	private static CompositeConfiguration configBackup = null;

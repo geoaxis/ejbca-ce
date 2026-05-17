@@ -14,7 +14,8 @@
 package org.ejbca.ui.web.admin.ca.validators;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.ejbca.ui.web.jsf.configuration.EjbcaJSFHelper;
 
 import com.keyfactor.util.StringTools;
@@ -33,7 +34,7 @@ import java.net.URISyntaxException;
  */
 @FacesValidator("org.ejbca.ui.web.admin.ca.validators.CrlDistributionPointUrlValidator")
 public class CrlDistributionPointUrlValidator implements Validator<Object> {
-    private static final Logger log = Logger.getLogger(CrlDistributionPointUrlValidator.class);
+    private static final Logger log = LogManager.getLogger(CrlDistributionPointUrlValidator.class);
 
     @Override
     public void validate(FacesContext facesContext, UIComponent uiComponent, Object o) throws ValidatorException {

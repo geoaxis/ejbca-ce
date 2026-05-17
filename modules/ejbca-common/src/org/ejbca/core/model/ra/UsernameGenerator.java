@@ -16,7 +16,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.util.LogRedactionUtils;
 import org.ejbca.core.model.UsernameGenerateMode;
 import org.ejbca.util.passgen.IPasswordGenerator;
@@ -47,7 +48,7 @@ import com.keyfactor.util.certificate.DnComponents;
  */
 public class UsernameGenerator {
 
-    private static final Logger log = Logger.getLogger(UsernameGenerator.class);
+    private static final Logger log = LogManager.getLogger(UsernameGenerator.class);
 
     // Generator configuration parameters, with good default values
     private UsernameGeneratorParams params;

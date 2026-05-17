@@ -16,7 +16,6 @@ dependencies {
     compileOnly(libs.bcprov)
     compileOnly(libs.bctls)
     compileOnly(libs.bcutil)
-    compileOnly(libs.log4j.v12.api)
     compileOnly(libs.log4j.api)
     compileOnly(libs.log4j.core)
     compileOnly(libs.commons.lang)
@@ -82,8 +81,8 @@ tasks.jar {
 
 tasks.processTestResources {
     from("${rootProject.projectDir}/modules/common/resources"){
-        include("log4j-test.xml")
-        rename("log4j-test.xml", "log4j.xml")
+        include("log4j2-test.xml")
+        rename("log4j2-test.xml", "log4j2.xml")
     }
     into("build/resources/test/")
 }

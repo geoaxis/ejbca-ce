@@ -26,7 +26,8 @@ import com.keyfactor.util.keys.KeyTools;
 
 import org.apache.commons.lang.ArrayUtils;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.ASN1Sequence;
 import org.bouncycastle.asn1.pkcs.PrivateKeyInfo;
@@ -41,7 +42,7 @@ import org.bouncycastle.util.encoders.Base64;
  * Constants for CAs.
  */
 public final class CAConstants {
-    public static final Logger log = Logger.getLogger(CAConstants.class);
+    public static final Logger log = LogManager.getLogger(CAConstants.class);
 
     /**
      * The state of a node-local CA with a keypair which is neither expired nor revoked.

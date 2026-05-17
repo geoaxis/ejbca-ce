@@ -30,10 +30,10 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
-import java.util.logging.LogManager;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.cesecore.audit.AuditDevicesConfig;
 import org.cesecore.audit.enums.EventStatus;
@@ -106,7 +106,7 @@ import jakarta.ejb.TransactionManagementType;
 @TransactionManagement(TransactionManagementType.BEAN)  // By legacy we create a global config here this way
 public class StartupSingletonBean {
 
-    private static final Logger log = Logger.getLogger(StartupSingletonBean.class);
+    private static final Logger log = LogManager.getLogger(StartupSingletonBean.class);
     private final AuthenticationToken authenticationToken = new AlwaysAllowLocalAuthenticationToken("Application internal");
 
     @EJB
@@ -205,9 +205,9 @@ public class StartupSingletonBean {
         //
         // Run all "safe" initializations first,
         // i.e. those that does not depend on other running beans, components etc
-        LogManager.getLogManager().getLogger("com.keyfactor").addHandler(new Log4jLogRedactionRedactHandler());
-        LogManager.getLogManager().getLogger("org.ejbca").addHandler(new Log4jLogRedactionRedactHandler());
-        LogManager.getLogManager().getLogger("org.cesecore").addHandler(new Log4jLogRedactionRedactHandler());
+        java.util.logging.LogManager.getLogManager().getLogger("com.keyfactor").addHandler(new Log4jLogRedactionRedactHandler());
+        java.util.logging.LogManager.getLogManager().getLogger("org.ejbca").addHandler(new Log4jLogRedactionRedactHandler());
+        java.util.logging.LogManager.getLogManager().getLogger("org.cesecore").addHandler(new Log4jLogRedactionRedactHandler());
 
         // Log a startup message
         String iMsg = InternalEjbcaResources.getInstance().getLocalizedMessage("startservice.startup", GlobalConfiguration.EJBCA_VERSION);

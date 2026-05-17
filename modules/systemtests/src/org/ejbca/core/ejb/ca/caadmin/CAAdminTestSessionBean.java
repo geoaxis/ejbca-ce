@@ -27,7 +27,8 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.Query;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.util.encoders.Hex;
 import org.cesecore.certificates.ca.CACommon;
 import org.cesecore.certificates.ca.CAData;
@@ -54,7 +55,7 @@ import com.keyfactor.util.keys.token.CryptoTokenOfflineException;
 @TransactionAttribute(TransactionAttributeType.REQUIRED)
 public class CAAdminTestSessionBean implements CAAdminTestSessionRemote {
 
-    private static final Logger log = Logger.getLogger(CAAdminTestSessionBean.class);
+    private static final Logger log = LogManager.getLogger(CAAdminTestSessionBean.class);
     
     @EJB
     private CaSessionLocal caSession;

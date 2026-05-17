@@ -29,7 +29,8 @@ import org.apache.commons.codec.binary.Hex;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.oauth.OAuthKeyInfo;
 import org.cesecore.authentication.tokens.OAuth2AuthenticationToken;
 import org.cesecore.authorization.AuthorizationDeniedException;
@@ -126,7 +127,7 @@ import java.util.zip.ZipInputStream;
 public class SystemConfigMBean extends BaseManagedBean implements Serializable {
 
     private static final long serialVersionUID = -6653610614851741905L;
-    private static final Logger log = Logger.getLogger(SystemConfigMBean.class);
+    private static final Logger log = LogManager.getLogger(SystemConfigMBean.class);
     
     private static final long MAX_HEADER_FILE_SIZE = 250 * 1024L; // 1 MB
     private static final String[] ALLOWED_HEADER_FILE_EXTENSIONS = {"jpg", "jpeg", "png"};

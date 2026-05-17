@@ -14,7 +14,8 @@ package org.ejbca.core.model.util.msae;
 
 import java.util.Objects;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.ejbca.config.MSAutoEnrollmentConfiguration;
 import org.ejbca.core.model.util.EjbLocalHelper;
 
@@ -23,7 +24,7 @@ import org.ejbca.core.model.util.EjbLocalHelper;
  */
 public final class MsaeUtil {
     
-    private static final Logger log = Logger.getLogger(MsaeUtil.class);
+    private static final Logger log = LogManager.getLogger(MsaeUtil.class);
 
 
     private MsaeUtil() {

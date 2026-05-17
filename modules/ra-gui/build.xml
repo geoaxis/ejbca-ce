@@ -66,7 +66,7 @@
 		<mkdir dir="${ra-gui.build-test.dir}" />
 		<javac srcdir="${ra-gui.src-test.dir}" destdir="${ra-gui.build-test.dir}" debug="on" includeantruntime="no"
 			   encoding="UTF-8" target="${java.target.version}" classpathref="test.classpath"/>
-		<copy file="${log4j.test.file}" tofile="${ra-gui.build-test.dir}/log4j.xml" failonerror="true"/>
+		<copy file="${log4j.test.file}" tofile="${ra-gui.build-test.dir}/log4j2.xml" failonerror="true"/>
 	</target>
 
 	<target name="test:unit" depends="compile-tests">

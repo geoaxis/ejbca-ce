@@ -28,7 +28,8 @@ import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.Query;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.config.CesecoreConfiguration;
 import org.cesecore.internal.InternalResources;
 import org.cesecore.util.QueryResultWrapper;
@@ -43,7 +44,7 @@ import com.keyfactor.util.RandomHelper;
 @TransactionAttribute(TransactionAttributeType.REQUIRED)
 public class InternalKeyBindingDataSessionBean implements InternalKeyBindingDataSessionLocal {
 
-    private static final Logger log = Logger.getLogger(InternalKeyBindingDataSessionBean.class);
+    private static final Logger log = LogManager.getLogger(InternalKeyBindingDataSessionBean.class);
     private static final InternalResources intres = InternalResources.getInstance();
     private static final Random rnd = RandomHelper.getInstance(CesecoreConfiguration.getCaSerialNumberAlgorithm());
 

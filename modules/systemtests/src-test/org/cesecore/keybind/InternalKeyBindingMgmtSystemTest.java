@@ -28,7 +28,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.pkcs.jcajce.JcaPKCS10CertificationRequest;
 import org.cesecore.authentication.tokens.AuthenticationToken;
@@ -87,7 +88,7 @@ public class InternalKeyBindingMgmtSystemTest {
        return CryptoTokenRunner.defaultRunners;
     }
     
-    private static final Logger log = Logger.getLogger(InternalKeyBindingMgmtSystemTest.class);
+    private static final Logger log = LogManager.getLogger(InternalKeyBindingMgmtSystemTest.class);
     private static final AuthenticationToken alwaysAllowToken = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal(InternalKeyBindingMgmtSystemTest.class.getSimpleName()));
     private static final CryptoTokenManagementSessionRemote cryptoTokenManagementSession = EjbRemoteHelper.INSTANCE.getRemoteSession(CryptoTokenManagementSessionRemote.class);
     private static final InternalKeyBindingMgmtSessionRemote internalKeyBindingMgmtSession = EjbRemoteHelper.INSTANCE.getRemoteSession(InternalKeyBindingMgmtSessionRemote.class);

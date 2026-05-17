@@ -26,7 +26,8 @@ import java.util.Set;
 import com.keyfactor.util.certificate.DnComponents;
 
 import org.apache.commons.lang.time.FastDateFormat;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.certificateprofile.CertificateProfile;
 import org.cesecore.certificates.certificateprofile.CertificateProfileConstants;
 import org.cesecore.certificates.endentity.ExtendedInformation;
@@ -45,7 +46,7 @@ import static org.junit.Assert.fail;
  *
  */
 public class UserFulfillEndEntityProfileUnitTest {
-    private static final Logger log = Logger.getLogger(UserFulfillEndEntityProfileUnitTest.class);
+    private static final Logger log = LogManager.getLogger(UserFulfillEndEntityProfileUnitTest.class);
 
     private static final String STANDARD_DN = "CN=John Smith,OU=DEP1_1,OU=DEP2_1,C=SE";
     private static final int TEST_CA_1 = 2;

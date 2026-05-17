@@ -32,7 +32,8 @@ import jakarta.persistence.Query;
 import org.apache.commons.configuration2.Configuration;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ocsp.OCSPObjectIdentifiers;
 import org.cesecore.audit.log.SecurityEventsLoggerSessionLocal;
 import org.cesecore.authentication.oauth.OAuthKeyInfo;
@@ -169,7 +170,7 @@ public class UpgradeSessionBean implements UpgradeSessionLocal, UpgradeSessionRe
     private static final int PARTITIONED_CRLS_NORMALIZE_BATCH_SIZE = 1000;
     private static final String MSSQL = "mssql";
 
-    private final AppendingLogger log = new AppendingLogger(Logger.getLogger(UpgradeSessionBean.class));
+    private final AppendingLogger log = new AppendingLogger(LogManager.getLogger(UpgradeSessionBean.class));
 
     private static final AuthenticationToken authenticationToken = new AlwaysAllowLocalAuthenticationToken("Internal upgrade");
     

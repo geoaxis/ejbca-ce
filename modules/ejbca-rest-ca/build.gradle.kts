@@ -16,7 +16,7 @@ dependencies {
     compileOnly(libs.commons.fileupload2)
     compileOnly(libs.commons.fileupload2.core)
     compileOnly(libs.commons.io)
-    compileOnly(libs.log4j.v12.api)
+    compileOnly(libs.log4j.api)
     compileOnly(libs.jakartaee.api)
     compileOnly(libs.x509.common.util)
 }

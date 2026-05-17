@@ -18,14 +18,15 @@ import java.util.Map;
 
 import jakarta.ejb.EJB;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Creates a session bean with mocked &amp;EJB injections
  */
 public class EjbMocker<T> {
     
-    private static final Logger log = Logger.getLogger(EjbMocker.class);
+    private static final Logger log = LogManager.getLogger(EjbMocker.class);
 
     private final Class<T> sessionBeanClass;
     private final Map<Class<?>, Object> mockedInjections = new HashMap<>();

@@ -23,7 +23,8 @@ import jakarta.faces.validator.Validator;
 import jakarta.faces.validator.ValidatorException;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.util.SimpleTime;
 import org.cesecore.util.TimeUnitFormat;
 import org.cesecore.util.ValidityDate;
@@ -38,7 +39,7 @@ import com.keyfactor.util.StringTools;
 @FacesValidator("validityDateValidator")
 public class ValidityDateValidator implements Validator<Object> {
 
-    private static final Logger log = Logger.getLogger(ValidityDateValidator.class);
+    private static final Logger log = LogManager.getLogger(ValidityDateValidator.class);
 
     @Override
     public void validate(FacesContext facesContext, UIComponent component, Object object) throws ValidatorException {

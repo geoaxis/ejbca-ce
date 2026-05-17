@@ -33,7 +33,8 @@ import java.security.cert.X509Certificate;
 import java.util.Arrays;
 
 import jakarta.ejb.EJBTransactionRolledbackException;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.DERSet;
 import org.bouncycastle.operator.OperatorCreationException;
 import org.bouncycastle.pkcs.PKCS10CertificationRequest;
@@ -95,7 +96,7 @@ import com.keyfactor.util.keys.KeyTools;
 @Ignore("Requires a unique index in the database to work")
 public class CustomCertSerialnumberSystemTest extends CaTestCase {
 
-    private static final Logger log = Logger.getLogger(CustomCertSerialnumberSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CustomCertSerialnumberSystemTest.class);
 
     private AuthenticationToken internalAdmin;
 

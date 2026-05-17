@@ -37,7 +37,8 @@ import jakarta.inject.Named;
 
 import org.apache.commons.lang.math.NumberUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authorization.AuthorizationDeniedException;
 import org.cesecore.authorization.AuthorizationSessionLocal;
 import org.cesecore.authorization.control.AuditLogRules;
@@ -177,7 +178,7 @@ public class AccessRulesBean extends BaseManagedBean implements Serializable {
     }
 
     private static final long serialVersionUID = 1L;
-    private static final Logger log = Logger.getLogger(AccessRulesBean.class);
+    private static final Logger log = LogManager.getLogger(AccessRulesBean.class);
 
     private static final String TEMPLATE_NAME_CUSTOM = "CUSTOM";
 

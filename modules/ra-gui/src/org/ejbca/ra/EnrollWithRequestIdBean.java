@@ -27,7 +27,8 @@ import java.util.LinkedList;
 import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.cms.CMSException;
 import org.cesecore.authentication.tokens.AlwaysAllowLocalAuthenticationToken;
 import org.cesecore.authentication.tokens.AuthenticationToken;
@@ -90,7 +91,7 @@ import jakarta.servlet.http.HttpServletRequest;
 public class EnrollWithRequestIdBean implements Serializable {
 
     private static final long serialVersionUID = 1L;
-    private static final Logger log = Logger.getLogger(EnrollWithRequestIdBean.class);
+    private static final Logger log = LogManager.getLogger(EnrollWithRequestIdBean.class);
 
     protected String requestId;
     

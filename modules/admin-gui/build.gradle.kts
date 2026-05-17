@@ -26,7 +26,7 @@ dependencies {
     compileOnly(libs.guava)
     compileOnly(libs.cert.cvc)
     compileOnly(libs.commons.lang3)
-    compileOnly(libs.log4j.v12.api)
+    compileOnly(libs.log4j.api)
     compileOnly(libs.snakeyaml)
     compileOnly(libs.nimbus.jose.jwt)
     compileOnly(libs.x509.common.util)

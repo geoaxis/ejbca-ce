@@ -26,7 +26,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.jce.X509KeyUsage;
 import org.cesecore.CaTestUtils;
 import org.cesecore.authorization.AuthorizationDeniedException;
@@ -70,7 +71,7 @@ import jakarta.ws.rs.core.Response;
 
 public class CertificateRestResourceEnrollKeyStoreSystemTest extends RestResourceSystemTestBase {
     
-    private static final Logger log = Logger.getLogger(CertificateRestResourceEnrollKeyStoreSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CertificateRestResourceEnrollKeyStoreSystemTest.class);
     
     private static final JSONParser jsonParser = new JSONParser();
     

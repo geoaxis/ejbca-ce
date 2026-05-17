@@ -20,7 +20,8 @@ import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
 import java.util.Date;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.cert.CertIOException;
 import org.bouncycastle.operator.OperatorCreationException;
 import org.cesecore.authentication.tokens.AuthenticationToken;
@@ -47,7 +48,7 @@ import com.keyfactor.util.keys.KeyTools;
 
 public class EjbcaRestHelperSessionBeanSystemTest {
     private final EjbcaRestHelperProxySessionRemote ejbcaRestHelperProxySessionRemote = EjbRemoteHelper.INSTANCE.getRemoteSession(EjbcaRestHelperProxySessionRemote.class, EjbRemoteHelper.MODULE_TEST);
-    private static final Logger log = Logger.getLogger(EjbcaRestHelperSessionBeanSystemTest.class);
+    private static final Logger log = LogManager.getLogger(EjbcaRestHelperSessionBeanSystemTest.class);
 
     private final CertificateStoreSessionRemote certificateStoreSession = EjbRemoteHelper.INSTANCE.getRemoteSession(CertificateStoreSessionRemote.class);
     private final InternalCertificateStoreSessionRemote internalCertificateStoreSession = EjbRemoteHelper.INSTANCE.getRemoteSession(InternalCertificateStoreSessionRemote.class, EjbRemoteHelper.MODULE_TEST);

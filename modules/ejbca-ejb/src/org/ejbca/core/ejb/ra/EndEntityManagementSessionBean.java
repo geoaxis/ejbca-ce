@@ -52,7 +52,8 @@ import jakarta.transaction.TransactionSynchronizationRegistry;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.asn1.x500.X500NameStyle;
 import org.bouncycastle.asn1.x509.GeneralNames;
@@ -175,7 +176,7 @@ import com.keyfactor.util.certificate.DnComponents;
 @Stateless
 @TransactionAttribute(TransactionAttributeType.REQUIRED)
 public class EndEntityManagementSessionBean implements EndEntityManagementSessionLocal, EndEntityManagementSessionRemote {
-    private static final Logger log = Logger.getLogger(EndEntityManagementSessionBean.class);
+    private static final Logger log = LogManager.getLogger(EndEntityManagementSessionBean.class);
     private static final InternalEjbcaResources intres = InternalEjbcaResources.getInstance();
     public static final String INVALID_SYMBOLS_INUSERNAME = "Only characters, numbers, whitespace, comma, period, ', _, @, *, -, :, /, =, (, ), +, &, and vertical bar are allowed in Username";
 

@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.TimeZone;
 
-import org.apache.log4j.Level;
+import org.apache.logging.log4j.Level;
 import org.cesecore.authorization.AuthorizationSessionLocal;
 import org.cesecore.util.ValidityDate;
 import org.ejbca.core.ejb.upgrade.UpgradeLogEvent;
@@ -47,9 +47,9 @@ public class UpgradeBean extends BaseManagedBean implements Serializable {
         }
 
         /** @return true for FATAL and ERROR level messages */
-        public boolean isLevelError() { return loggingEvent.getLevel().isGreaterOrEqual(Level.ERROR); }
+        public boolean isLevelError() { return loggingEvent.getLevel().isMoreSpecificThan(Level.ERROR); }
         public boolean isLevelWarning() { return loggingEvent.getLevel().equals(Level.WARN); }
-        public boolean isLevelInfo() { return !loggingEvent.getLevel().isGreaterOrEqual(Level.WARN); }
+        public boolean isLevelInfo() { return !loggingEvent.getLevel().isMoreSpecificThan(Level.WARN); }
 
         public String getLevel() { return loggingEvent.getLevel().toString(); }
 
@@ -140,7 +140,7 @@ public class UpgradeBean extends BaseManagedBean implements Serializable {
     public List<LogEvent> getLogged() {
         final List<LogEvent> ret = new ArrayList<>();
         for (final UpgradeLogEvent loggingEvent: new ArrayList<>(upgradeStatusSingleton.getLogged())) {
-            if (loggingEvent.getLevel().isGreaterOrEqual(Level.INFO)) {
+            if (loggingEvent.getLevel().isMoreSpecificThan(Level.INFO)) {
                 ret.add(new LogEvent(loggingEvent));
             }
         }

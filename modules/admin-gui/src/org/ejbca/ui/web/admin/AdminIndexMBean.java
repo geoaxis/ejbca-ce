@@ -24,7 +24,8 @@ import jakarta.ejb.EJB;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Named;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.ca.CAConstants;
 import org.cesecore.certificates.ca.CAInfo;
 import org.cesecore.certificates.ca.CaSessionLocal;
@@ -43,7 +44,7 @@ import org.ejbca.core.model.authorization.AccessRulesConstants;
 @ViewScoped
 public class AdminIndexMBean extends CheckAdmin implements Serializable {
     private static final long serialVersionUID = 1L;
-    private static final Logger log = Logger.getLogger(AdminIndexMBean.class);
+    private static final Logger log = LogManager.getLogger(AdminIndexMBean.class);
 
     @EJB
     private CaSessionLocal caSession;

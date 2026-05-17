@@ -31,7 +31,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.CaTestUtils;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.UsernamePrincipal;
@@ -95,7 +96,7 @@ import com.keyfactor.util.keys.KeyTools;
  */
 public class ApprovalEnforcedByCertificateProfileSystemTest extends CaTestCase {
 
-    private static final Logger log = Logger.getLogger(ApprovalEnforcedByCertificateProfileSystemTest.class);
+    private static final Logger log = LogManager.getLogger(ApprovalEnforcedByCertificateProfileSystemTest.class);
 
     private static final String P12_FOLDER_NAME = "p12";
     

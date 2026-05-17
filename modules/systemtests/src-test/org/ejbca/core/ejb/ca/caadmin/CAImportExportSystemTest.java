@@ -29,7 +29,8 @@ import java.security.cert.X509Certificate;
 import java.util.Date;
 import java.util.Properties;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.operator.OperatorCreationException;
 import org.cesecore.CaTestUtils;
 import org.cesecore.authentication.tokens.AuthenticationToken;
@@ -71,7 +72,7 @@ import com.keyfactor.util.keys.token.KeyGenParams;
  * @version $Id$
  */
 public class CAImportExportSystemTest  {
-    private static Logger log = Logger.getLogger(CAImportExportSystemTest.class);
+    private static Logger log = LogManager.getLogger(CAImportExportSystemTest.class);
     
     private static final String RSA_1024 = "RSA1024";
     

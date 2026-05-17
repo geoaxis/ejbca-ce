@@ -36,7 +36,8 @@ import java.util.TreeSet;
 import javax.crypto.IllegalBlockSizeException;
 import javax.crypto.NoSuchPaddingException;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 
 import com.keyfactor.util.CertTools;
@@ -60,7 +61,7 @@ public class PublicCryptoToken implements CryptoToken {
 
 	private static final long serialVersionUID = 1L;
 	private int id;
-	private static final Logger log = Logger.getLogger(PublicCryptoToken.class);
+	private static final Logger log = LogManager.getLogger(PublicCryptoToken.class);
 	private PublicKey pk;
 	private final static String providerName = BouncyCastleProvider.PROVIDER_NAME;
 	private String tokenName = "not available";

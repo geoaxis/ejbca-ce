@@ -20,7 +20,8 @@ import jakarta.faces.context.FacesContext;
 import jakarta.faces.validator.FacesValidator;
 import jakarta.faces.validator.Validator;
 import jakarta.faces.validator.ValidatorException;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.internal.InternalResources;
 
 /**
@@ -28,7 +29,7 @@ import org.cesecore.internal.InternalResources;
  */
 @FacesValidator("nonEmptySelectItemsValidator")
 public class NonEmptySelectItemsValidator implements Validator<List<Object>> {
-    private static final Logger log = Logger.getLogger(NonEmptySelectItemsValidator.class);
+    private static final Logger log = LogManager.getLogger(NonEmptySelectItemsValidator.class);
     private static final InternalResources intres = InternalResources.getInstance();
     
 	@Override

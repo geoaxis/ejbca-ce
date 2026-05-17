@@ -40,7 +40,8 @@ import com.keyfactor.util.keys.KeyTools;
 
 import org.apache.commons.lang3.Strings;
 import org.apache.http.HttpResponse;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers;
 import org.bouncycastle.asn1.smime.SMIMECapability;
@@ -110,7 +111,7 @@ public class ProtocolScepHttpSystemTest extends ScepTestBase {
        return Arrays.asList(new PKCS12TestRunner());
     }
     
-    private static final Logger log = Logger.getLogger(ProtocolScepHttpSystemTest.class);
+    private static final Logger log = LogManager.getLogger(ProtocolScepHttpSystemTest.class);
 
     private static final byte[] openscep = Base64.decode(("MIIGqwYJKoZIhvcNAQcCoIIGnDCCBpgCAQExDjAMBggqhkiG9w0CBQUAMIICuwYJ"
             + "KoZIhvcNAQcBoIICrASCAqgwggKkBgkqhkiG9w0BBwOgggKVMIICkQIBADGB1TCB" + "0gIBADA7MC8xDzANBgNVBAMTBlRlc3RDQTEPMA0GA1UEChMGQW5hVG9tMQswCQYD"
@@ -1040,7 +1041,7 @@ public class ProtocolScepHttpSystemTest extends ScepTestBase {
     static class InternalResourcesStub extends InternalEjbcaResources {
 
         private static final long serialVersionUID = 1L;
-        private static final Logger log = Logger.getLogger(InternalResourcesStub.class);
+        private static final Logger log = LogManager.getLogger(InternalResourcesStub.class);
 
         private InternalResourcesStub() {
 

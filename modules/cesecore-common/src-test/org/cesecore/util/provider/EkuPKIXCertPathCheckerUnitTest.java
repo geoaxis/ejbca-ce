@@ -27,7 +27,8 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.ASN1Sequence;
 import org.bouncycastle.asn1.x509.ExtendedKeyUsage;
@@ -47,7 +48,7 @@ import com.keyfactor.util.keys.KeyTools;
  */
 public class EkuPKIXCertPathCheckerUnitTest {
 
-    private static final Logger log = Logger.getLogger(EkuPKIXCertPathCheckerUnitTest.class);
+    private static final Logger log = LogManager.getLogger(EkuPKIXCertPathCheckerUnitTest.class);
     private static KeyPair keyPair;
     private static final boolean CA = true;
     private static final boolean LEAF = false;

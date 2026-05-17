@@ -31,7 +31,8 @@ import org.apache.http.client.config.RequestConfig;
 import org.apache.http.conn.ssl.TrustStrategy;
 import org.apache.http.impl.client.HttpClientBuilder;
 import org.apache.http.ssl.SSLContextBuilder;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import com.keyfactor.util.StringTools;
 
@@ -46,7 +47,7 @@ import jakarta.servlet.http.Part;
  */
 public class HttpTools {
 
-    private static final Logger log = Logger.getLogger(HttpTools.class);
+    private static final Logger log = LogManager.getLogger(HttpTools.class);
 
     public static final String AUTHORIZATION_HEADER = "Authorization";
     public static final String AUTHORIZATION_SCHEME_BEARER = "Bearer";

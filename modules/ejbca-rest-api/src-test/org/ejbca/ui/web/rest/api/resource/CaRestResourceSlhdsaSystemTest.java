@@ -13,7 +13,8 @@
 package org.ejbca.ui.web.rest.api.resource;
 
 import com.keyfactor.util.crypto.algorithm.AlgorithmConstants;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.jce.X509KeyUsage;
 import org.cesecore.CaTestUtils;
 import org.cesecore.certificates.ca.X509CA;
@@ -35,7 +36,7 @@ import java.util.Random;
 
 public class CaRestResourceSlhdsaSystemTest extends RestResourceSystemTestBase {
 
-    private static final Logger log = Logger.getLogger(CaRestResourceSlhdsaSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CaRestResourceSlhdsaSystemTest.class);
     
     private static final String TEST_ISSUER_SLHDSA = "CN=CaRestResourceSystemTestSLHSDA-" + new Random().nextInt();
     private static String CRL_FILENAME = "CaRestResourceSystemTestCrlFile-" + new Random().nextInt();

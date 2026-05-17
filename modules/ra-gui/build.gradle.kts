@@ -22,7 +22,7 @@ dependencies {
     compileOnly(libs.jldap)
     compileOnly(libs.cert.cvc)
     compileOnly(libs.commons.lang3)
-    compileOnly(libs.log4j.v12.api)
+    compileOnly(libs.log4j.api)
     compileOnly(libs.snakeyaml)
     compileOnly(libs.x509.common.util)
     compileOnly(libs.bundles.cryptotokens)

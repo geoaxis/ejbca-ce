@@ -15,7 +15,8 @@ package org.ejbca.core.ejb.ca.caadmin;
 
 import static org.junit.Assert.assertFalse;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.authentication.tokens.AuthenticationToken;
 import org.cesecore.authentication.tokens.UsernamePrincipal;
 import org.cesecore.authorization.AuthorizationDeniedException;
@@ -35,7 +36,7 @@ import com.keyfactor.util.certificate.DnComponents;
  * 
  */
 public class RemoveCASystemTest extends CaTestCase {
-    private static final Logger log = Logger.getLogger(RemoveCASystemTest.class);
+    private static final Logger log = LogManager.getLogger(RemoveCASystemTest.class);
     private static final AuthenticationToken alwaysAllowAuthenticationToken = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal(RemoveCASystemTest.class.getSimpleName()));
 
     private CaSessionRemote caSession = EjbRemoteHelper.INSTANCE.getRemoteSession(CaSessionRemote.class);

@@ -18,7 +18,8 @@ import static org.junit.Assert.assertTrue;
 import java.lang.reflect.Method;
 import java.util.regex.Pattern;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.junit.Test;
 
 /** 
@@ -28,7 +29,7 @@ import org.junit.Test;
  */
 public class PatternLoggerUnitTest {
 
-    private static final Logger log = Logger.getLogger(PatternLoggerUnitTest.class);
+    private static final Logger log = LogManager.getLogger(PatternLoggerUnitTest.class);
 
     /** Try out some interpolation with focus on different date formats. */
     @Test 

@@ -25,7 +25,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.cert.CertIOException;
 import org.bouncycastle.operator.OperatorCreationException;
 import org.cesecore.certificates.pinning.TrustEntry;
@@ -49,7 +50,7 @@ import com.keyfactor.util.keys.KeyTools;
  */
 public class ClientX509TrustManagerUnitTest {
 
-    private static final Logger log = Logger.getLogger(ClientX509TrustManagerUnitTest.class);
+    private static final Logger log = LogManager.getLogger(ClientX509TrustManagerUnitTest.class);
 
     @Rule
     public final TestWatcher traceLogMethodsRule = new TestWatcher() {

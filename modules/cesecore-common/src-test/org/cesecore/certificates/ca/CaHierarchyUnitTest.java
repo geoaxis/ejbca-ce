@@ -35,8 +35,8 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import org.apache.commons.codec.binary.StringUtils;
-import org.apache.log4j.Level;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.core.config.Configurator;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
@@ -49,7 +49,7 @@ public class CaHierarchyUnitTest {
 
     @BeforeClass
     public static void enableTrace() {
-        Logger.getRootLogger().setLevel(Level.TRACE);
+        Configurator.setRootLevel(Level.TRACE);
     }
 
     /**

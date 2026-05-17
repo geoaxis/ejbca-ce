@@ -32,7 +32,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpServletResponseWrapper;
 
 import org.apache.commons.io.output.ByteArrayOutputStream;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.util.LogRedactionUtils;
 import org.ejbca.config.AvailableProtocolsConfiguration.AvailableProtocols;
 
@@ -134,7 +135,7 @@ public class RestLoggingFilter implements Filter {
         }       
     }
     
-    private static final Logger log = Logger.getLogger(RestLoggingFilter.class);
+    private static final Logger log = LogManager.getLogger(RestLoggingFilter.class);
 
     @Override
     public void init(final FilterConfig filterConfig) throws ServletException {}

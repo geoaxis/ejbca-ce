@@ -31,7 +31,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.ASN1IA5String;
 import org.bouncycastle.asn1.ASN1Set;
@@ -68,7 +69,7 @@ import com.keyfactor.util.certificate.DnComponents;
  */
 public class PKCS10RequestMessage implements RequestMessage {
     private static final long serialVersionUID = 3597275157018205137L;
-    private static final Logger log = Logger.getLogger(PKCS10RequestMessage.class);
+    private static final Logger log = LogManager.getLogger(PKCS10RequestMessage.class);
     /** Raw form of the PKCS10 message */
     protected byte[] p10msg;
     /** manually set password */

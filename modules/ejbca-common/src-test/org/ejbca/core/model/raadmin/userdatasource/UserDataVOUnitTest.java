@@ -27,7 +27,8 @@
 
 package org.ejbca.core.model.raadmin.userdatasource;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.endentity.EndEntityType;
 import org.cesecore.certificates.endentity.EndEntityTypes;
 import org.cesecore.certificates.endentity.PSD2RoleOfPSPStatement;
@@ -50,7 +51,7 @@ import static junit.framework.TestCase.assertTrue;
 
 @SuppressWarnings("deprecation")
 public class UserDataVOUnitTest {
-    private final static Logger log = Logger.getLogger(UserDataVOUnitTest.class);
+    private final static Logger log = LogManager.getLogger(UserDataVOUnitTest.class);
 
     @Test
     public void testBasicEncodeDecodeXml() throws Exception {

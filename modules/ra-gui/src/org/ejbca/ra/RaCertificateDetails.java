@@ -44,7 +44,8 @@ import jakarta.faces.event.ComponentSystemEvent;
 import jakarta.faces.model.SelectItem;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1GeneralizedTime;
 import org.bouncycastle.asn1.ASN1Primitive;
 import org.bouncycastle.asn1.util.ASN1Dump;
@@ -126,7 +127,7 @@ public class RaCertificateDetails implements Serializable {
         UIComponent getConfirmPasswordComponent();
     }
 
-    private static final Logger log = Logger.getLogger(RaCertificateDetails.class);
+    private static final Logger log = LogManager.getLogger(RaCertificateDetails.class);
     private static final InternalEjbcaResources intres = InternalEjbcaResources.getInstance();
 
     public static String PARAM_REQUESTID = "requestId";

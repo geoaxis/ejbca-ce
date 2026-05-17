@@ -21,7 +21,8 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.SystemTestsConfiguration;
 import org.cesecore.configuration.GlobalConfigurationSession;
 import org.cesecore.configuration.GlobalConfigurationSessionRemote;
@@ -40,7 +41,7 @@ import org.junit.Test;
 
 public class CmpAliasSystemTest extends CmpTestCase {
     
-    private static final Logger log = Logger.getLogger(CmpAliasSystemTest.class);
+    private static final Logger log = LogManager.getLogger(CmpAliasSystemTest.class);
 
     private final GlobalConfigurationSession globalConfigurationSession = EjbRemoteHelper.INSTANCE.getRemoteSession(GlobalConfigurationSessionRemote.class);
 

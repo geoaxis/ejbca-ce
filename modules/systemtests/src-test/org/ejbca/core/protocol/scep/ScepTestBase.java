@@ -42,7 +42,8 @@ import java.util.Iterator;
 
 import jakarta.servlet.http.HttpServletResponse;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.ASN1OctetString;
 import org.bouncycastle.asn1.ASN1PrintableString;
@@ -104,7 +105,7 @@ public abstract class ScepTestBase {
     
     private static final AuthenticationToken admin = new TestAlwaysAllowLocalAuthenticationToken(new UsernamePrincipal("ScepTestBase"));
     
-    private static final Logger log = Logger.getLogger(ScepTestBase.class);
+    private static final Logger log = LogManager.getLogger(ScepTestBase.class);
 
     
     private final ConfigurationSessionRemote configurationSessionRemote = EjbRemoteHelper.INSTANCE.getRemoteSession(ConfigurationSessionRemote.class,

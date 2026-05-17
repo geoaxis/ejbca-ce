@@ -35,7 +35,8 @@ import com.keyfactor.util.crypto.algorithm.AlgorithmConstants;
 import com.keyfactor.util.crypto.algorithm.SignatureParameter;
 import com.keyfactor.util.keys.KeyTools;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.DEROctetString;
 import org.bouncycastle.asn1.cmp.CMPCertificate;
 import org.bouncycastle.asn1.cmp.PKIBody;
@@ -115,7 +116,7 @@ import static org.junit.Assert.assertTrue;
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class P10CrRequestSystemTest extends CmpTestCase {
 
-    private static final Logger log = Logger.getLogger(P10CrRequestSystemTest.class);
+    private static final Logger log = LogManager.getLogger(P10CrRequestSystemTest.class);
 
     private static final String USER = "abc123rry" + new Random().nextLong();
     private static final X500Name USER_DN = new X500Name("CN=" + USER + ", O=PrimeKey Solutions AB, C=SE");

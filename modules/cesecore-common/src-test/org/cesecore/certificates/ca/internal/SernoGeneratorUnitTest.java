@@ -18,7 +18,8 @@ import java.math.BigInteger;
 import java.util.Date;
 import java.util.HashMap;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1Integer;
 import org.junit.After;
 import org.junit.Before;
@@ -33,7 +34,7 @@ import static org.junit.Assert.fail;
  * Tests generation of serial numbers.
  */
 public class SernoGeneratorUnitTest {
-    private static final Logger log = Logger.getLogger(SernoGeneratorUnitTest.class);
+    private static final Logger log = LogManager.getLogger(SernoGeneratorUnitTest.class);
 
     @Before
     public void before() { cleanup(); }

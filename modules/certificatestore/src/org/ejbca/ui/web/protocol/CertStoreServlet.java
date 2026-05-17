@@ -30,7 +30,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import org.apache.commons.lang.ArrayUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.cesecore.certificates.certificate.CertificateStoreSessionLocal;
 import org.cesecore.certificates.certificate.HashID;
 import org.ejbca.util.HTMLTools;
@@ -51,7 +52,7 @@ public class CertStoreServlet extends StoreServletBase {
     @EJB
     private CertificateStoreSessionLocal certificateStoreSession;
 
-	private static final Logger log = Logger.getLogger(CertStoreServlet.class);
+	private static final Logger log = LogManager.getLogger(CertStoreServlet.class);
 
 	@Override
 	public void init(ServletConfig config) throws ServletException {

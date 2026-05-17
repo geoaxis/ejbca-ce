@@ -31,7 +31,8 @@ import com.keyfactor.util.certificate.DnComponents;
 import com.keyfactor.util.crypto.algorithm.AlgorithmTools;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.bouncycastle.asn1.ASN1BitString;
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.ASN1Encoding;
@@ -81,7 +82,7 @@ import org.ejbca.core.protocol.cmp.authentication.RegTokenPasswordExtractor;
  */
 public class CrmfRequestMessage extends BaseCmpMessage implements ICrmfRequestMessage {
 
-	private static final Logger log = Logger.getLogger(CrmfRequestMessage.class);
+	private static final Logger log = LogManager.getLogger(CrmfRequestMessage.class);
 
     /**
      * Determines if a de-serialized file is compatible with this class.
